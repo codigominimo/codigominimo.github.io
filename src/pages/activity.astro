@@ -1,11 +1,9 @@
 ---
+import ActivityCard from '../components/ActivityCard.astro';
 import { activity } from '../lib/data.ts';
-import { formatDate } from '../lib/format.ts';
-import { href } from '../lib/url.ts';
 import Layout from '../layouts/Layout.astro';
 
 const LIMIT = 100;
-const labels = { commit: 'Commit', release: 'Release', repository: 'Nuevo repositorio' };
 
 // Las releases y los repositorios nuevos no se pierden bajo el volumen de commits.
 const milestones = activity.filter((a) => a.type !== 'commit');
@@ -18,22 +16,19 @@ const sections = [
 ---
 
 <Layout title="Actividad" description="Commits, releases y repositorios nuevos de Código Mínimo.">
+  <p class="eyebrow">Registro</p>
   <h1>Actividad</h1>
-  <p class="meta">Se recogen hasta 20 commits y 20 releases por proyecto.</p>
+  <p class="lead">Se recogen de GitHub hasta 20 commits y 20 releases por proyecto.</p>
   {sections.map((section) => (
     <Fragment>
-      <h2>{section.title}</h2>
-      <ul class="rows">
-        {section.items.map((item) => (
-          <li>
-            <div class="meta">
-              <time datetime={item.date}>{formatDate(item.date)}</time> ·{' '}
-              <a href={href(`/projects/${item.slug}`)}>{item.project}</a> · {labels[item.type]}
-            </div>
-            <a href={item.url}>{item.title}</a>
-          </li>
-        ))}
+      <h2 class="section-title">{section.title}</h2>
+      <ul>
+        {section.items.map((item) => <li><ActivityCard item={item} /></li>)}
       </ul>
     </Fragment>
   ))}
 </Layout>
+
+<style>
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); max-width: 52rem; }
+</style>

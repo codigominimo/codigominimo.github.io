@@ -1,9 +1,8 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE } from '../config.ts';
-import { generatedAt } from '../lib/data.ts';
-import { formatDate } from '../lib/format.ts';
 import { href } from '../lib/url.ts';
 
 interface Props {
@@ -37,7 +36,7 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Project
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_ES" />
-    <meta name="theme-color" content="#0c0d0e" />
+    <meta name="theme-color" content="#090d16" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
   </head>
   <body>
@@ -46,13 +45,10 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Project
     <main class="wrap" id="contenido">
       <slot />
     </main>
-    <footer class="wrap meta">
-      Datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time> · <a href={href('/status')}>Estado</a>
-    </footer>
+    <Footer />
   </body>
 </html>
 
 <style>
-  main { padding-block: 2rem; }
-  footer { border-top: 1px solid var(--border); padding-block: 1rem 2rem; }
+  main { padding-block: clamp(1.5rem, 4vw, 3rem) var(--space-5); }
 </style>

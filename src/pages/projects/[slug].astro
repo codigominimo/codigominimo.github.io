@@ -21,7 +21,6 @@ const history = commitsOf(p.name);
 const readme = p.readme ? renderMarkdown(p.readme, p.url) : null;
 
 const facts = [
-  ['Categoría', CATEGORIES[p.category]],
   ['Fase', p.stage],
   ['Lenguajes', p.languages.join(', ')],
   ['Creado', formatDate(p.createdAt)],
@@ -47,15 +46,18 @@ const facts = [
   }}
 >
   <p class="meta"><a href={href('/projects')}>← Proyectos</a></p>
-  <div class="title">
-    <h1>{p.name}</h1>
-    <StatusBadge status={p.status} />
-  </div>
-  <p class="lead">{p.description ?? 'Sin descripción.'}</p>
-  {p.archived && <p class="meta">Repositorio archivado en GitHub.</p>}
-  <p><a href={p.url}>Ver repositorio en GitHub</a></p>
+  <header class="card">
+    <p class="eyebrow">{CATEGORIES[p.category]}</p>
+    <div class="title">
+      <h1>{p.name}</h1>
+      <StatusBadge status={p.status} />
+    </div>
+    <p class="lead">{p.description ?? 'Sin descripción.'}</p>
+    {p.archived && <p class="meta">Repositorio archivado en GitHub.</p>}
+    <p class="repo"><a class="btn" href={p.url}>Ver repositorio en GitHub ↗</a></p>
+  </header>
 
-  <dl>
+  <dl class="card">
     {facts.map(([term, value]) => (
       <div><dt>{term}</dt><dd>{value || 'Sin información'}</dd></div>
     ))}
@@ -63,7 +65,7 @@ const facts = [
 
   {p.lastCommit && (
     <Fragment>
-      <h2>Último commit</h2>
+      <h2 class="section-title">Último commit</h2>
       <div class="meta"><time datetime={p.lastCommit.date}>{formatDate(p.lastCommit.date)}</time></div>
       <a href={p.lastCommit.url}>{p.lastCommit.message}</a>
     </Fragment>
@@ -85,20 +87,20 @@ const facts = [
 
   {p.goals.length > 0 && (
     <Fragment>
-      <h2>Objetivos</h2>
+      <h2 class="section-title">Objetivos</h2>
       <ul>{p.goals.map((goal) => <li>{goal}</li>)}</ul>
     </Fragment>
   )}
 
   {(p.roadmap.current || p.roadmap.next) && (
     <Fragment>
-      <h2>Hoja de ruta</h2>
+      <h2 class="section-title">Hoja de ruta</h2>
       {p.roadmap.current && <p><strong>Actual:</strong> {p.roadmap.current}</p>}
       {p.roadmap.next && <p><strong>Siguiente:</strong> {p.roadmap.next}</p>}
     </Fragment>
   )}
 
-  <h2>Releases</h2>
+  <h2 class="section-title">Releases</h2>
   {p.releases.length === 0 ? <p class="meta">No hay releases publicadas.</p> : (
     <ul class="rows">
       {p.releases.map((release) => (
@@ -125,22 +127,28 @@ const facts = [
 
   {readme && (
     <section>
-      <h2>README</h2>
-      <div class="readme" set:html={readme} />
+      <h2 class="section-title">README</h2>
+      <div class="readme card" set:html={readme} />
     </section>
   )}
 </Layout>
 
 <style>
-  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-  .title h1 { margin: 0; font-family: var(--mono); }
-  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
-  dt { font: 0.75rem var(--mono); color: var(--muted); }
+  header { background: linear-gradient(145deg, rgb(0 217 255 / 0.08), transparent 55%), var(--bg-card); }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .title h1 { margin: 0; }
+  .repo { margin: 0; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: var(--space-3); margin: var(--space-3) 0; background: var(--bg-secondary); }
+  dt { font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
   dd { margin: 0; }
-  .rows .meta { margin-left: 0.6rem; }
-  summary { cursor: pointer; margin-top: 2rem; }
-  .readme :global(pre) { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem; overflow-x: auto; overflow-wrap: normal; }
-  .readme :global(code) { font: 0.85em var(--mono); }
+  .rows .meta { margin-left: var(--space-2); }
+  details { margin-top: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: var(--space-2) var(--space-3); background: var(--bg-secondary); }
+  summary { cursor: pointer; font-weight: 600; }
+  .readme { line-height: 1.7; }
+  .readme :global(:is(h3, h4, h5, h6)) { margin-block: 1.6em 0.6em; }
+  .readme > :global(:first-child) { margin-top: 0; }
+  .readme :global(pre) { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: var(--space-3); overflow-x: auto; overflow-wrap: normal; }
+  .readme :global(code) { font: 0.85em var(--font-mono); }
   .readme :global(table) { display: block; overflow-x: auto; border-collapse: collapse; overflow-wrap: normal; }
-  .readme :global(:is(th, td)) { border: 1px solid var(--border); padding: 0.3rem 0.6rem; text-align: left; }
+  .readme :global(:is(th, td)) { border: 1px solid var(--border-subtle); padding: 0.35rem 0.65rem; text-align: left; }
 </style>

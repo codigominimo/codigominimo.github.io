@@ -53,10 +53,15 @@ roadmap:
 - **Caché:** sin cambios en `pushed_at` se reutilizan commits, lenguajes, README, documentación y metadatos. Releases e issues se consultan siempre.
 - **Recorte:** 20 commits y 20 releases por repositorio; README hasta 200 000 caracteres.
 
-## Diseño
+## Diseño: «Minimal Retro Cyberpunk» (2026-12-27)
 
-- **Sin fuentes web ni JavaScript:** pilas tipográficas del sistema; tema oscuro único.
-- **Estilos** globales en `src/styles/global.css`; el resto, por componente.
+- **Tokens** en `src/styles/tokens.css` (color, tipografía, espaciado, radios, sombras, transiciones). Primitivas compartidas en `global.css`; el resto, en cada componente. Puntos de corte: 40rem y 64rem.
+- **Sin fuentes web:** pilas del sistema, sans y monoespaciada. Ilustración en SVG propio.
+- **Componentes:** `ProjectCard`, `FeaturedProjectCard`, `StatCard`, `ActivityCard`, `StatusBadge`, `HeroGraphic`, `Header`, `Footer`.
+- **Menú móvil** con el atributo `popover`, sin JavaScript. El único script sigue siendo el de `/projects`.
+- **Contraste:** `--text-muted` se aclara de `#748197` a `#8a97ad` para cumplir AA; el texto violeta usa `#c592fc`; el magenta, solo en bordes. `tests/contrast.test.ts` lo comprueba.
+- **Estados:** color y texto; punto hueco si no hay clasificación, cuadrado si está en pausa.
+- **Actividad:** commits, releases y altas. No se recogen issues individuales, solo su número.
 - **Inicio:** sin proyectos `featured` muestra los actualizados recientemente, rotulados como tales.
 
 ## Catálogo
@@ -90,6 +95,8 @@ roadmap:
 - **Límite:** GitHub desactiva los `schedule` tras 60 días sin actividad en el repositorio; se reactivan desde la pestaña Actions.
 - Acciones oficiales fijadas a versión mayor.
 
+El repositorio se llama `codigominimo.github.io` para publicar en la raíz (renombrado el 2026-12-27).
+
 Puesta en marcha: Settings → Pages → Source: **GitHub Actions**, y después subir `main`.
 
 ## Auditoría final (fase 9, 2026-12-27)
@@ -101,5 +108,4 @@ Puesta en marcha: Settings → Pages → Source: **GitHub Actions**, y después 
 ## Pendiente
 
 - Medir con Lighthouse sobre el sitio publicado.
-- `robots.txt` en un sitio de proyecto (`/codigominimo-web/`) no lo leen los buscadores; con dominio propio sí.
 - Sin imagen para Open Graph.

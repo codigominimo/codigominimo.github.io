@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T11:46:05.754Z",
+  "generatedAt": "2026-12-27T12:18:06.341Z",
   "repos": [
     {
       "name": "Capsule-Chip8",
@@ -230,28 +230,42 @@
       "metadataSource": null
     },
     {
-      "name": "codigominimo-web",
-      "url": "https://github.com/codigominimo/codigominimo-web",
+      "name": "codigominimo.github.io",
+      "url": "https://github.com/codigominimo/codigominimo.github.io",
       "description": null,
-      "languages": {},
+      "languages": {
+        "TypeScript": 31711,
+        "Astro": 20220,
+        "CSS": 1607,
+        "JavaScript": 612
+      },
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "archived": false,
       "createdAt": "2026-12-27T09:43:05Z",
-      "updatedAt": "2026-12-27T09:43:07Z",
-      "pushedAt": "2026-12-27T09:43:07Z",
+      "updatedAt": "2026-12-27T12:09:26Z",
+      "pushedAt": "2026-12-27T12:05:48Z",
       "commits": [
+        {
+          "sha": "03a51abe964636b9872199346fcbec3a040b4cce",
+          "message": "Project Lab: portal estático con Astro, recopilador de GitHub y despliegue en Pages",
+          "date": "2026-12-27T12:05:43Z",
+          "url": "https://github.com/codigominimo/codigominimo.github.io/commit/03a51abe964636b9872199346fcbec3a040b4cce"
+        },
         {
           "sha": "7745c5bebd3438798dc7c0c8adc528775bc61904",
           "message": "Initial commit",
           "date": "2026-12-27T09:43:07Z",
-          "url": "https://github.com/codigominimo/codigominimo-web/commit/7745c5bebd3438798dc7c0c8adc528775bc61904"
+          "url": "https://github.com/codigominimo/codigominimo.github.io/commit/7745c5bebd3438798dc7c0c8adc528775bc61904"
         }
       ],
       "releases": [],
-      "readme": "# codigominimo-web",
-      "docs": [],
+      "readme": "# Código Mínimo — Project Lab\n\nPortal estático (Astro + TypeScript) de los proyectos públicos de [codigominimo](https://github.com/codigominimo). En construcción.\n\nRequiere Node >= 22.23.4.\n\n| Comando | Acción |\n|---|---|\n| `npm install` | Instalar dependencias |\n| `npm run dev` | Servidor local |\n| `npm run collect` | Actualizar datos de GitHub (`GITHUB_TOKEN` opcional) |\n| `npm test` | Tests |\n| `npm run check` | Comprobación de tipos |\n| `npm run build` | Generar `dist/` |\n\n- [Auditoría](docs/AUDIT.md)\n- [Arquitectura y decisiones](docs/DECISIONS.md)\n",
+      "docs": [
+        "docs/AUDIT.md",
+        "docs/DECISIONS.md"
+      ],
       "metadataSource": null
     },
     {

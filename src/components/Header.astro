@@ -18,21 +18,38 @@ const current = (to: string) => {
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href={href('/')}><span aria-hidden="true">&gt;_</span> {SITE.name}</a>
-    <nav aria-label="Principal">
+    <a class="logo" href={href('/')}>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke-width="2">
+        <path d="M12 2 22 12 12 22 2 12Z" stroke="#a855f7" />
+        <path d="m9 8 4 4-4 4" stroke="#00d9ff" />
+      </svg>
+      {SITE.name}
+    </a>
+    <!-- Menú móvil con la API popover: sin JavaScript. -->
+    <button type="button" popovertarget="menu">Menú</button>
+    <nav id="menu" popover aria-label="Principal">
       {links.map((link) => <a href={href(link.href)} aria-current={current(link.href)}>{link.label}</a>)}
-      <a href={SITE.githubUrl}>GitHub</a>
+      <a class="github" href={SITE.githubUrl}>GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
 
 <style>
-  header { border-bottom: 1px solid var(--border); }
-  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.8rem; }
-  .logo { font: 600 0.95rem var(--mono); color: var(--text); text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.9rem; }
-  nav a { color: var(--muted); text-decoration: none; }
-  nav a:hover, nav a[aria-current] { color: var(--text); }
-  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+  header { position: sticky; top: 0; z-index: 10; background: rgb(9 13 22 / 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 3.75rem; }
+  .logo { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); text-decoration: none; }
+  button { font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-primary); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: 0.5rem 0.8rem; cursor: pointer; }
+  nav { position: fixed; inset: 4.1rem 1rem auto auto; margin: 0; width: min(16rem, calc(100vw - 2rem)); background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: var(--radius); box-shadow: var(--shadow-hover); padding: var(--space-2); }
+  nav:popover-open { display: grid; }
+  nav a { position: relative; color: var(--text-secondary); text-decoration: none; padding: var(--space-2) var(--space-3); border-radius: var(--radius-s); font-size: 0.92rem; transition: color var(--transition), background-color var(--transition); }
+  nav a:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+  nav a[aria-current] { color: var(--text-primary); }
+  nav a[aria-current]::after { content: ''; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 0.15rem; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple)); }
+  .github { font-family: var(--font-mono); }
+
+  @media (min-width: 40rem) {
+    button { display: none; }
+    nav, nav:popover-open { display: flex; position: static; inset: auto; width: auto; height: auto; overflow: visible; background: none; border: 0; box-shadow: none; padding: 0; color: inherit; }
+    nav .github { border: 1px solid var(--border-subtle); margin-left: var(--space-2); }
+  }
 </style>

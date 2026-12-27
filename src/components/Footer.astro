@@ -1,0 +1,29 @@
+---
+import { SITE } from '../config.ts';
+import { generatedAt } from '../lib/data.ts';
+import { formatDate } from '../lib/format.ts';
+import { href } from '../lib/url.ts';
+---
+
+<footer>
+  <div class="wrap bar">
+    <div>
+      <strong>{SITE.name}</strong>
+      <div class="meta">Datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time></div>
+    </div>
+    <nav aria-label="Pie de página">
+      <a href={href('/projects')}>Proyectos</a>
+      <a href={href('/status')}>Estado</a>
+      <a href={href('/about')}>Acerca de</a>
+      <a href={SITE.githubUrl}>github.com/{SITE.owner}</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { margin-top: auto; background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding-block: var(--space-4); }
+  nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: var(--step-meta) var(--font-mono); }
+  nav a { color: var(--text-secondary); text-decoration: none; }
+  nav a:hover { color: var(--accent-cyan); }
+</style>

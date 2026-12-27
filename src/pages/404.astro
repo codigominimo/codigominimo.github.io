@@ -4,6 +4,8 @@ import { href } from '../lib/url.ts';
 ---
 
 <Layout title="Página no encontrada" description="La página solicitada no existe." noindex>
+  <p class="eyebrow">Error 404</p>
   <h1>Página no encontrada</h1>
-  <p><a href={href('/projects')}>Ver los proyectos</a></p>
+  <p class="lead">La dirección no existe o ha cambiado.</p>
+  <p><a class="btn btn-primary" href={href('/projects')}>Ver los proyectos</a></p>
 </Layout>

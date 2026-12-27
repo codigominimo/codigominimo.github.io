@@ -1,0 +1,33 @@
+---
+import type { Activity } from '../lib/activity.ts';
+import { formatDate } from '../lib/format.ts';
+import { href } from '../lib/url.ts';
+
+interface Props {
+  item: Activity;
+}
+
+const { item } = Astro.props;
+const labels = { commit: 'Commit', release: 'Release', repository: 'Nuevo repositorio' };
+---
+
+<article class="activity" data-type={item.type}>
+  <p class="meta">
+    <span class="type">{labels[item.type]}</span>
+    <a href={href(`/projects/${item.slug}`)}>{item.project}</a>
+    <time datetime={item.date}>{formatDate(item.date)}</time>
+  </p>
+  <a class="title" href={item.url}>{item.title}</a>
+</article>
+
+<style>
+  .activity { --tone: var(--border-subtle); height: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-left: 2px solid var(--tone); border-radius: var(--radius-s); padding: var(--space-2) var(--space-3); transition: background-color var(--transition); }
+  .activity:hover { background: var(--bg-card); }
+  [data-type='release'] { --tone: var(--accent-magenta); }
+  [data-type='repository'] { --tone: var(--accent-purple); }
+  p { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0 0 var(--space-1); }
+  .type { text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
+  time { margin-left: auto; }
+  .title { color: var(--text-primary); text-decoration-color: var(--border-accent); }
+  .title:hover { color: var(--accent-cyan); }
+</style>

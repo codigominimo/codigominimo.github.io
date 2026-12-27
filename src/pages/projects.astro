@@ -18,10 +18,11 @@ const filters = [
 ---
 
 <Layout title="Proyectos" description="Todos los repositorios públicos de Código Mínimo.">
+  <p class="eyebrow">Catálogo</p>
   <h1>Proyectos</h1>
 
   <!-- Sin JavaScript queda oculto y se ve la lista completa. -->
-  <form id="filters" role="search" hidden>
+  <form id="filters" class="card" role="search" hidden>
     <label class="search">Buscar<input type="search" name="text" autocomplete="off" /></label>
     {filters.map((filter) => (
       <label>
@@ -69,7 +70,8 @@ const filters = [
   const catalog = document.querySelector('#catalog')!;
   const count = document.querySelector('#count')!;
   const empty = document.querySelector<HTMLElement>('#empty')!;
-  const items = [...catalog.querySelectorAll('li')].map((element) => ({
+  // Solo los elementos directos: las tarjetas contienen sus propias listas.
+  const items = [...catalog.querySelectorAll<HTMLElement>(':scope > li')].map((element) => ({
     element,
     entry: JSON.parse(element.dataset.entry!) as CatalogEntry,
   }));
@@ -95,10 +97,10 @@ const filters = [
 </script>
 
 <style>
-  form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1rem; }
+  form { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3); margin-block: var(--space-4) var(--space-3); }
   form[hidden] { display: none; }
-  label { display: flex; flex-direction: column; gap: 0.2rem; font: 0.75rem var(--mono); color: var(--muted); flex: 1 1 9rem; }
+  label { display: flex; flex-direction: column; gap: var(--space-1); font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); flex: 1 1 9rem; }
   .search { flex: 2 1 14rem; }
-  input, select { font: 0.9rem var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.5rem; width: 100%; }
-  input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input, select { font: 0.95rem var(--font-sans); color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: 0.55rem 0.65rem; width: 100%; transition: border-color var(--transition); }
+  input:hover, select:hover { border-color: var(--border-accent); }
 </style>

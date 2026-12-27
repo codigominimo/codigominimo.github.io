@@ -11,13 +11,25 @@ const principles = [
 ---
 
 <Layout title="Acerca de" description="Filosofía y principios de Código Mínimo.">
+  <p class="eyebrow">Manifiesto</p>
   <h1>Acerca de</h1>
   <p class="lead">
     Código Mínimo es un espacio de desarrollo independiente. Este sitio reúne sus proyectos
     públicos y muestra para qué sirven y cómo evolucionan.
   </p>
-  <h2>Principios</h2>
-  <ul class="rows">
-    {principles.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}
+  <h2 class="section-title">Principios</h2>
+  <ul class="grid">
+    {principles.map(([name, text], i) => (
+      <li class="card">
+        <span class="meta" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{name}</h3>
+        <p>{text}</p>
+      </li>
+    ))}
   </ul>
 </Layout>
+
+<style>
+  h3 { font-size: var(--step-card); margin: var(--space-2) 0; }
+  p:not(.eyebrow, .lead) { margin: 0; color: var(--text-secondary); }
+</style>

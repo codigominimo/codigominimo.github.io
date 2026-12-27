@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  value: number;
+  tone?: 'cyan' | 'purple' | 'green' | 'neutral';
+}
+
+const { label, value, tone = 'neutral' } = Astro.props;
+---
+
+<div class="card stat" data-tone={tone}>
+  <dt class="meta">{label}</dt>
+  <dd>{value}</dd>
+</div>
+
+<style>
+  .stat { --tone: var(--text-muted); padding: var(--space-3); border-top: 2px solid var(--tone); }
+  [data-tone='cyan'] { --tone: var(--accent-cyan); }
+  [data-tone='purple'] { --tone: var(--accent-purple); }
+  [data-tone='green'] { --tone: var(--state-completed); }
+  dt { text-transform: uppercase; letter-spacing: 0.08em; }
+  dd { margin: var(--space-1) 0 0; font: 600 clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem)/1.1 var(--font-mono); }
+</style>

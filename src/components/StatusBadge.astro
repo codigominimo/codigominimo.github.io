@@ -9,9 +9,22 @@ interface Props {
 const { status } = Astro.props;
 ---
 
-<span class:list={['badge', { live: status === 'active' }]}>{STATUSES[status]}</span>
+<span class="badge" data-status={status}>
+  <span class="dot" aria-hidden="true"></span><span class="sr-only">Estado: </span>{STATUSES[status]}
+</span>
 
 <style>
-  .badge { font: 0.72rem var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0.05rem 0.4rem; white-space: nowrap; }
-  .live { color: var(--accent); border-color: currentColor; }
+  .badge { --tone: var(--text-muted); display: inline-flex; align-items: center; gap: 0.4rem; font: var(--step-meta) var(--font-mono); color: var(--tone); border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent); border-radius: 99px; padding: 0.05rem 0.6rem; white-space: nowrap; }
+  .dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; }
+  [data-status='active'] { --tone: var(--accent-cyan); }
+  [data-status='experimental'] { --tone: var(--accent-purple-text); }
+  [data-status='planning'] { --tone: var(--state-planning); }
+  [data-status='paused'] { --tone: var(--state-paused); }
+  [data-status='maintenance'] { --tone: var(--state-maintenance); }
+  [data-status='completed'] { --tone: var(--state-completed); }
+  [data-status='archived'] { --tone: var(--state-archived); }
+  [data-status='paused'] .dot { border-radius: 0; }
+  [data-status='unknown'] .dot { background: none; border: 1px solid currentColor; }
+  [data-status='active'] .dot { box-shadow: 0 0 8px currentColor; animation: pulse 3s ease-in-out 3; }
+  @keyframes pulse { 50% { opacity: 0.45; } }
 </style>

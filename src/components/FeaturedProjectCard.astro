@@ -1,0 +1,46 @@
+---
+import { CATEGORIES } from '../config.ts';
+import { formatDate } from '../lib/format.ts';
+import type { Project } from '../lib/types.ts';
+import { href } from '../lib/url.ts';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const commit = project.lastCommit;
+---
+
+<article class="card card-link">
+  <div class="top">
+    <p class="meta id">
+      <span aria-hidden="true">{String(index + 1).padStart(2, '0')} // </span>{CATEGORIES[project.category]}
+    </p>
+    <StatusBadge status={project.status} />
+  </div>
+  <h3><a class="stretched" href={href(`/projects/${project.slug}`)}>{project.name}</a></h3>
+  <p class="description">{project.description ?? 'Sin descripción.'}</p>
+  {commit && (
+    <p class="meta commit">
+      <time datetime={commit.date}>{formatDate(commit.date)}</time> — {commit.message}
+    </p>
+  )}
+  <ul class="tags" aria-label="Lenguajes">
+    {project.languages.slice(0, 4).map((language) => <li>{language}</li>)}
+  </ul>
+</article>
+
+<style>
+  article { height: 100%; display: flex; flex-direction: column; background: linear-gradient(145deg, rgb(0 217 255 / 0.08), rgb(168 85 247 / 0.05) 40%, transparent 70%), var(--bg-card); }
+  /* Esquina geométrica decorativa. */
+  article::before { content: ''; position: absolute; top: 0; right: 0; width: 5rem; height: 5rem; border-top-right-radius: var(--radius); background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 217 255 / 0.16) 6px 7px); clip-path: polygon(0 0, 100% 0, 100% 100%); pointer-events: none; }
+  article::after { content: ''; position: absolute; inset: 0 auto auto 0; width: 40%; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), transparent); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .id { margin: 0; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-cyan); }
+  h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: -0.02em; margin: var(--space-4) 0 var(--space-2); }
+  .description { color: var(--text-secondary); margin: 0 0 var(--space-3); flex: 1; }
+  .commit { border-left: 2px solid var(--border-subtle); padding-left: var(--space-2); margin: 0 0 var(--space-3); }
+</style>
