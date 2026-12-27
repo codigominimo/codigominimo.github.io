@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { href } from '../lib/url.ts';
+---
+
+<Layout title="Página no encontrada" description="La página solicitada no existe." noindex>
+  <h1>Página no encontrada</h1>
+  <p><a href={href('/projects')}>Ver los proyectos</a></p>
+</Layout>

@@ -1,0 +1,17 @@
+---
+import { STATUSES } from '../config.ts';
+import type { Status } from '../lib/types.ts';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={['badge', { live: status === 'active' }]}>{STATUSES[status]}</span>
+
+<style>
+  .badge { font: 0.72rem var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0.05rem 0.4rem; white-space: nowrap; }
+  .live { color: var(--accent); border-color: currentColor; }
+</style>

@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { SITE } from '../config.ts';
+import { generatedAt } from '../lib/data.ts';
+import { formatDate } from '../lib/format.ts';
+import { href } from '../lib/url.ts';
+
+interface Props {
+  title?: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, noindex, jsonLd } = Astro.props;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : null;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Project Lab`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="theme-color" content="#0c0d0e" />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main class="wrap" id="contenido">
+      <slot />
+    </main>
+    <footer class="wrap meta">
+      Datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time> · <a href={href('/status')}>Estado</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  main { padding-block: 2rem; }
+  footer { border-top: 1px solid var(--border); padding-block: 1rem 2rem; }
+</style>

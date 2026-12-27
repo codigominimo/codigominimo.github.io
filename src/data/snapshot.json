@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T11:46:05.754Z",
+  "repos": [
+    {
+      "name": "Capsule-Chip8",
+      "url": "https://github.com/codigominimo/Capsule-Chip8",
+      "description": null,
+      "languages": {
+        "Rust": 59859
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-24T09:14:28Z",
+      "updatedAt": "2026-11-24T10:55:35Z",
+      "pushedAt": "2026-11-24T16:22:29Z",
+      "commits": [
+        {
+          "sha": "690a20006e8dd7bfbcf5a8387a82bb4db8829ee8",
+          "message": "Add in-game menu to capsule executable",
+          "date": "2026-11-24T16:22:37Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/690a20006e8dd7bfbcf5a8387a82bb4db8829ee8"
+        },
+        {
+          "sha": "13aefc7f5b31cc05ef0b1bbcde16d23535a62743",
+          "message": "Persist configurable keymap inside capsule",
+          "date": "2026-11-24T14:04:28Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/13aefc7f5b31cc05ef0b1bbcde16d23535a62743"
+        },
+        {
+          "sha": "b98b0671f3985968ad93860104421929fb0cd4ab",
+          "message": "Build Windows capsule as GUI app without console",
+          "date": "2026-11-24T13:39:58Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/b98b0671f3985968ad93860104421929fb0cd4ab"
+        },
+        {
+          "sha": "2692b9ceb94657cfb098c3aa6797e540ec64e731",
+          "message": "Drive CHIP-8 cycles and timers from elapsed time",
+          "date": "2026-11-24T12:35:17Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/2692b9ceb94657cfb098c3aa6797e540ec64e731"
+        },
+        {
+          "sha": "b5dec8396d55f8470f6537ba91b9cb1fcbe8ed99",
+          "message": "Scale CHIP-8 framebuffer to 640x320",
+          "date": "2026-11-24T12:16:47Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/b5dec8396d55f8470f6537ba91b9cb1fcbe8ed99"
+        },
+        {
+          "sha": "ed17e921afd395efeaee28d17cf952c6b89943f9",
+          "message": "Validate with real Airplane.ch8 ROM and silence rodio drop warning",
+          "date": "2026-11-24T12:12:44Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/ed17e921afd395efeaee28d17cf952c6b89943f9"
+        },
+        {
+          "sha": "31b2e952b81f68bcf1f5f6e18ed9252063bf7603",
+          "message": "Remove invented disk I/O, persist only CHIP-8 machine state",
+          "date": "2026-11-24T11:41:58Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/31b2e952b81f68bcf1f5f6e18ed9252063bf7603"
+        },
+        {
+          "sha": "3a8f2c12067c42f60c494d478085e1d5416e2cf8",
+          "message": "Add 440Hz beep driven by the CHIP-8 sound timer",
+          "date": "2026-11-24T11:04:45Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/3a8f2c12067c42f60c494d478085e1d5416e2cf8"
+        },
+        {
+          "sha": "85eaa1a19caeb549f69ee198bac1e46788e9bc0b",
+          "message": "Implement capsule-chip8 self-contained CHIP-8 executable",
+          "date": "2026-11-24T10:55:30Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/85eaa1a19caeb549f69ee198bac1e46788e9bc0b"
+        },
+        {
+          "sha": "c55a87cf972bbb6fb56b2b4f3c9b157c432d31aa",
+          "message": "Initial commit",
+          "date": "2026-11-24T09:14:30Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/c55a87cf972bbb6fb56b2b4f3c9b157c432d31aa"
+        }
+      ],
+      "releases": [],
+      "readme": "# Capsule-CHIP8\n\nUn único ejecutable, `capsule-chip8`, que hace dos cosas:\n\n- con `--pack`, genera un juego ejecutable a partir de un ROM CHIP-8;\n- al ejecutar un juego generado, corre el emulador con el estado persistido\n  dentro del propio exe.\n\nEl exe contiene el intérprete, el ROM y una **cápsula** con el estado completo\nde la máquina (registros, RAM, stack, timers y pantalla). El CHIP-8 no tiene\ndisco: solo se guarda eso para que el juego continúe donde lo dejó.\n\n## Por qué se re-arranca\n\nWindows y Linux no permiten escribir el fichero que se está ejecutando. Por eso\nel juego generado arranca como *launcher*: copia su imagen a un temporal, lanza\nesa copia con `--inner <ruta original>` y la copia corre el emulador. El original\nqueda libre para reescribirse. `capsule-chip8` es esa misma imagen, así que no\nhay plantillas ni binarios auxiliares: solo un exe.\n\nEl juego generado lleva una sección inyectada, `.capsule`, con la cabecera\n`CAPSULE1` (versión 3), el mapa de controles, el ROM y dos snapshots de estado\n(A/B). Los snapshots se alternan y todo se valida con CRC32.\n\n## Compilar\n\n```sh\ncargo build --release\n```\n\nEn Linux `minifb` necesita las cabeceras de X11/Wayland y `rodio` las de ALSA\n(`libasound2-dev` en Debian/Ubuntu, `alsa-lib-devel` en Fedora).\n\n## Generar y ejecutar\n\n```sh\ntarget/release/capsule-chip8 --pack --rom roms/Airplane.ch8 --out roms/airplane.exe\nroms/airplane.exe          # abre el menú; JUGAR continúa donde se dejó\nroms/airplane.exe --reset  # aplica el reset y abre el menú\n```\n\nEn Windows el exe generado es una aplicación GUI: al abrirlo no aparece una\nventana de terminal. `--pack` y la ayuda siguen escribiendo en la consola.\n\nAl abrir la cápsula aparece un menú:\n\n- `JUGAR`: continúa la partida guardada.\n- `CONTROLES`: abre la pantalla de configuración de botones.\n- `REINICIAR`: vuelve al estado de fábrica y entra al juego.\n- `SALIR`: cierra y guarda.\n\nNavega con `Arriba`/`Abajo` y confirma con `Enter`. `F1` abre `CONTROLES` desde\nel menú o desde el juego; `Escape` cierra y guarda.\n\nTeclas por defecto: `1234 / qwer / asdf / zxcv`.\nEn la pantalla de controles:\n\n- `Izquierda`/`Derecha` eligen una de las 16 teclas CHIP-8.\n- `Arriba`/`Abajo` recorren las teclas anfitrionas; también puedes pulsar\n  directamente la tecla que quieres asignar (`0-9`, `A-Z`, espacio, `Tab`,\n  `Shift`, `Ctrl`, `Alt`, `F2`-`F12`, signos y numérico). Las flechas, `F1`,\n  `Enter` y `Escape` se usan para navegar y no se asignan pulsándolas; para\n  asignar una flecha, usa `Arriba`/`Abajo` hasta que aparezca `UP`, `DN`, `LT`\n  o `RT`.\n- Si la tecla ya estaba asignada a otra ranura, se intercambian.\n- `F1` o `Enter` guarda y vuelve a la pantalla anterior (menú o juego).\n  `F1`, `Enter` y `Escape` no se pueden asignar.\n\nEl mapa se guarda en el propio exe, en posiciones fijas de la cabecera\n`CAPSULE1`: 16 bytes en el offset 36 (uno por tecla CHIP-8) y su CRC32 en el\noffset 52. `--reset` no borra los controles.\n\nCuando el sound timer del Chip8 es mayor que cero suena un tono de 440 Hz; se\napaga en cuanto llega a cero. Si no hay dispositivo de audio, el emulador sigue\ncorriendo sin sonido.\n\n## Persistencia\n\n- `CPU/RAM/GFX`: checkpoint al final de cada frame, al salir y al arrancar con\n  `--reset`. El reloj de emulación va a ~600 instrucciones/s y los timers a\n  60 Hz mediante un acumulador de tiempo, aunque la ventana no alcance 60 fps.\n- Todo se escribe a un temporal y se reemplaza de forma atómica. Si matas el\n  proceso a mitad de escritura, el exe original sigue intacto. Los temporales\n  huérfanos (incluidos los `~RF*.TMP` de Windows) se limpian al arrancar.\n\n## Verificación\n\n```sh\ncargo run --release --example selftest -- roms/test-capsule.exe\n```\n\nComprueba que registros, RAM, stack, timers y pantalla sobreviven a dos\ncheckpoints consecutivos y que el exe no cambia de tamaño.\n\n## Limitaciones conocidas\n\n- El patrón auto-copia + exec + reescritura dispara falsos positivos de\n  antivirus. Es inherente a \"exe autocontenido\" en Windows y Linux.\n- El patcher PE respeta `VirtualSize` (debe cuadrar con la VA de la siguiente\n  sección) y solo modifica `SizeOfRawData`.\n- Un mutex nominal evita dos instancias del mismo juego a la vez.\n",
+      "docs": [],
+      "metadataSource": null
+    },
+    {
+      "name": "CapsuleOS",
+      "url": "https://github.com/codigominimo/CapsuleOS",
+      "description": null,
+      "languages": {
+        "Rust": 654676
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-20T09:43:54Z",
+      "updatedAt": "2026-11-20T10:07:31Z",
+      "pushedAt": "2026-11-21T20:33:09Z",
+      "commits": [
+        {
+          "sha": "76ccd2a6f792fbb647324dde59a9e1fe62d17292",
+          "message": "m12: add INS/OUTS and 0x82 group1 decode for SeaBIOS",
+          "date": "2026-11-21T20:33:15Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/76ccd2a6f792fbb647324dde59a9e1fe62d17292"
+        },
+        {
+          "sha": "d4d74c940bc13ed0c78112a5a26ddf4a8051e5ca",
+          "message": "m12: add AAM/AAD and update SeaBIOS blocker diagnostic",
+          "date": "2026-11-21T20:18:05Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/d4d74c940bc13ed0c78112a5a26ddf4a8051e5ca"
+        },
+        {
+          "sha": "9c050c450f0cb7b5b730015d96d25b5974af9f73",
+          "message": "m12: keep protected far-jmp on sel<<4 base heuristic",
+          "date": "2026-11-21T19:50:03Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/9c050c450f0cb7b5b730015d96d25b5974af9f73"
+        },
+        {
+          "sha": "bc5e891cb80de91e3f6899fbbcf6613579a7ef41",
+          "message": "m12: minimal protected-mode 16-bit default and far-jmp CS base",
+          "date": "2026-11-21T19:45:16Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/bc5e891cb80de91e3f6899fbbcf6613579a7ef41"
+        },
+        {
+          "sha": "d1750cef9d1e561858f093ede596a6540ecebd5f",
+          "message": "m12: fetch 0F 01/20/22 ModRM via linear CS base",
+          "date": "2026-11-21T19:33:19Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/d1750cef9d1e561858f093ede596a6540ecebd5f"
+        },
+        {
+          "sha": "36cc62e4bd605567614a0dbba7d89ea39fc0e1c2",
+          "message": "m12: use linear fetches for 0F 01/20/22 and 81/83 groups",
+          "date": "2026-11-21T18:47:29Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/36cc62e4bd605567614a0dbba7d89ea39fc0e1c2"
+        },
+        {
+          "sha": "c572008c9fb1b375ce98c4f322c356e372629a67",
+          "message": "m12: handle 32-bit real-mode far jump as flat physical transition",
+          "date": "2026-11-21T17:51:26Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/c572008c9fb1b375ce98c4f322c356e372629a67"
+        },
+        {
+          "sha": "d269abf58c208f7b9e41b9aaffd9ec68c8a8e579",
+          "message": "m12: fix 0x81/83 operand-size handling for 16-bit ops",
+          "date": "2026-11-21T17:47:18Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/d269abf58c208f7b9e41b9aaffd9ec68c8a8e579"
+        },
+        {
+          "sha": "11b61f7910fc429aa129ba9128ddbeb994000d38",
+          "message": "m12: fix 0x81/83 immediate size and size16 operand handling",
+          "date": "2026-11-21T16:35:02Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/11b61f7910fc429aa129ba9128ddbeb994000d38"
+        },
+        {
+          "sha": "7328b1cb86997829f1c21d07dde2322085ff8679",
+          "message": "m12: make IRET size-aware and preserve protected-mode CS base",
+          "date": "2026-11-21T16:18:33Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/7328b1cb86997829f1c21d07dde2322085ff8679"
+        },
+        {
+          "sha": "174d419b2654a46e691fe50903519d43a8def8d5",
+          "message": "m12: use flat CS base for minimal protected-mode far jumps",
+          "date": "2026-11-21T16:09:00Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/174d419b2654a46e691fe50903519d43a8def8d5"
+        },
+        {
+          "sha": "fb8a197e5d454f4d632a57561281e78486cb98a1",
+          "message": "m12: sync CR0.PE real_mode and bound real-mode far jump IP",
+          "date": "2026-11-21T16:03:33Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/fb8a197e5d454f4d632a57561281e78486cb98a1"
+        },
+        {
+          "sha": "cf3a18b4f2a13c38514ceb0aec904c7eb1e116c2",
+          "message": "m12: fix real-mode control flow width and push/pop segment registers",
+          "date": "2026-11-21T15:47:33Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/cf3a18b4f2a13c38514ceb0aec904c7eb1e116c2"
+        },
+        {
+          "sha": "836e337f0f5cf8c679fa425d624a3a8848855112",
+          "message": "m12: handle SeaBIOS C7/F6-F7/x87 stubs and fix real-mode addr16 segment base",
+          "date": "2026-11-21T15:20:22Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/836e337f0f5cf8c679fa425d624a3a8848855112"
+        },
+        {
+          "sha": "4f5c783f38d576a80577da1c76ca82dce2ef542a",
+          "message": "m12: advance SeaBIOS real-mode CPU execution and document reproducible blocker",
+          "date": "2026-11-21T15:12:24Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/4f5c783f38d576a80577da1c76ca82dce2ef542a"
+        },
+        {
+          "sha": "5d4971a2423ccb3d37f3db7934cad826626ae59d",
+          "message": "m12: add real-mode SeaBIOS boot probe, ROM mapping fix, and firmware diagnostics",
+          "date": "2026-11-21T13:46:46Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/5d4971a2423ccb3d37f3db7934cad826626ae59d"
+        },
+        {
+          "sha": "a2d2feb6938cbc8cd9b32760ccd2316790228d45",
+          "message": "bundle: add v3 format with sha256+hmac integrity and v1/v2 compatibility",
+          "date": "2026-11-21T13:25:39Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/a2d2feb6938cbc8cd9b32760ccd2316790228d45"
+        },
+        {
+          "sha": "50965061ca773cb42ababbcc92ee0d4e6b607709",
+          "message": "docs: update M15-M17 bundle status for v2 deflate+crc and appended boot probe",
+          "date": "2026-11-21T13:16:51Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/50965061ca773cb42ababbcc92ee0d4e6b607709"
+        },
+        {
+          "sha": "719d2c8f6719126ffb88c9fcb265717898c30a2f",
+          "message": "cpu: add minimal Jcc rel32 support for 0F 80..8F",
+          "date": "2026-11-21T13:13:02Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/719d2c8f6719126ffb88c9fcb265717898c30a2f"
+        },
+        {
+          "sha": "29fb0a177ab37279fcdae9b23bb26adfdb20cf5b",
+          "message": "cpu: add minimal PUSHF/POPF, CPUID, RDTSC and MSR stubs",
+          "date": "2026-11-21T13:11:22Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/29fb0a177ab37279fcdae9b23bb26adfdb20cf5b"
+        }
+      ],
+      "releases": [],
+      "readme": "# CapsuleOS\n\n> **Sistemas operativos completos dentro de una cápsula ejecutable portable `.exe` para Windows.**\n\nCapsuleOS es un entorno de ejecución y empaquetado para Windows escrito en Rust que permite ejecutar sistemas operativos completos (Ubuntu, Debian, Alpine, FreeBSD, Windows, etc.) como si fueran aplicaciones portables independientes de Windows.\n\n```text\nUbuntu.exe   → arranca Ubuntu\nDebian.exe   → arranca Debian\nAlpine.exe   → arranca Alpine\nFreeBSD.exe  → arranca FreeBSD\nWindows.exe  → arranca Windows\n```\n\nEl usuario final simplemente hace doble clic sobre el `.exe` y obtiene una ventana con el sistema operativo real ejecutándose dentro de una máquina virtual. **No es necesario instalar previamente VirtualBox, VMware ni QEMU.** CapsuleOS proporciona su propio runtime.\n\n---\n\n## 🏛️ Diferenciación Clave\n\n| Entorno Tradicional (VirtualBox / VMware) | CapsuleOS |\n|---|---|\n| Hipervisor externo pesado instalado en el SO | Runtime autónomo integrado en el propio `.exe` |\n| Asistentes de configuración manual de VMs | Cero configuración: doble clic y arranque directo |\n| Archivos dispersos (`.vdi`, `.vmx`, `.vbox`, etc.) | Cápsula autocontenida (`Ubuntu.exe`) |\n| Dependencia de drivers de kernel de terceros | Uso de APIs nativas de Windows (**WHPX**) o emulador software |\n\n---\n\n## ⚡ Backends de Ejecución\n\nCapsuleOS implementa una arquitectura híbrida de doble motor:\n\n```text\n                  CapsuleOS\n                      │\n          ┌───────────┴───────────┐\n          │                       │\n     Hardware VM              Emulador\n          │                       │\n     WHPX (VT-x/SVM)        Software x86_64\n          │                       │\n          └───────────┬───────────┘\n                      │\n                   Guest OS\n```\n\n1. **Aceleración por Hardware (WHPX)**: Utiliza la API nativa *Windows Hypervisor Platform* (`WinHvPlatform.dll`) cuando está habilitada en Windows, ofreciendo rendimiento casi nativo.\n2. **Emulación por Software**: Intérprete/emulador de CPU x86-64 puro para entornos donde la virtualización por hardware no esté disponible o esté deshabilitada.\n\n---\n\n## 📦 Estructura del Cargo Workspace\n\nEl proyecto está diseñado de forma estrictamente modular y desacoplada:\n\n```text\nCapsuleOS/\n├── Cargo.toml                      # Definición del Workspace\n├── docs/                           # Especificaciones y análisis técnico\n│   ├── ARCHITECTURE.md             # Arquitectura detallada de subsistemas\n│   ├── ROADMAP.md                  # Hoja de ruta completa de hitos (M0 a M21)\n│   ├── COMPATIBILITY.md            # Matriz de compatibilidad hosts y guests\n│   └── TECHNICAL_LIMITATIONS.md    # Restricciones PE, WHPX y persistencia\n├── crates/\n│   ├── capsule-core/               # Primitivas, direcciones GPA/HVA e introspección host\n│   ├── capsule-memory/             # Gestión de memoria física guest con VirtualAlloc\n│   ├── capsule-cpu/                # Registros arquitecturales x86-64 y vCPU elemental\n│   ├── capsule-devices/            # Dispositivos de plataforma (UART, PIC/PIT/RTC, PCI, IDE, virtio-net)\n│   ├── capsule-network/            # Pila NAT en modo usuario para red guest\n│   ├── capsule-storage/            # Discos RAW/VHD y overlay COW\n│   ├── capsule-vmm/                # Orquestador de la VM, ciclo de vida y dispositivos\n│   ├── capsule-whpx/               # Backend de virtualización por hardware WHPX (WinHvPlatform)\n│   └── capsule-gui/                # Aplicación ejecutable (capsule.exe) y ventana Win32\n```\n\n---\n\n## Estado Actual de Desarrollo\n\nEl desarrollo se realiza de forma estrictamente incremental por hitos comprobados y probados:\n\n* [x] **Hito M0 — Host Diagnostics & Ventana Win32**:\n  - Detección precisa de Windows x64 (Edición y Build).\n  - Detección de CPU (Nombre de modelo, fabricante, núcleos e instrucciones VT-x/SVM/Hypervisor).\n  - Detección de memoria RAM física total, disponible y porcentaje de carga.\n  - Detección dinámica en caliente de WHPX (`WinHvPlatform.dll`).\n  - Ventana nativa Win32 optimizada (ClearType, interfaz oscura, cero frameworks pesados).\n* [x] **Hito M1 — VM Mínima & Ejecución Guest**:\n  - Asignación segura de memoria física guest (`GuestMemory`).\n  - Carga de código máquina x86-64 en GPA.\n  - Ejecución de vCPU paso a paso y detección de salidas VM (`HLT`, `I/O Port Out`).\n  - Comando CLI interactivo: `capsule.exe test-guest`.\n* [x] **Hito M2 — Expansión de CPU Emulada (x86_64)**:\n  - Decodificación completa de instrucciones: aritmética, lógica, ModR/M, SIB.\n  - Prefijos REX para operaciones en modo de 64 bits completo y registros `R8`-`R15`.\n  - Banderas `RFLAGS` (`ZF`, `CF`, `SF`, `OF`, `PF`), saltos condicionales `Jcc` y pila (`CALL`/`RET`).\n* [x] **Hito M3 - Arranque Directo del Kernel Linux (bzImage direct boot)**:\n  - Parser del encabezado `SetupHeader` con firma `HdrS`.\n  - Construcción de la *Zero-Page* (`boot_params`) y mapa de memoria física E820.\n  - Creación de tablas de páginas de 4 niveles (PML4) con *identity mapping* de 1 GB en páginas de 2MB.\n  - Carga de línea de comandos del kernel e initramfs y ejecución guest vía protocolo de arranque directo.\n  - Comando CLI de validación: `capsule.exe test-boot`.\n* [x] **Hito M4 - Linux Console & Shell (base UART / earlyprintk)**:\n  - Emulación UART 16550 (COM1, 0x3F8) integrada como dispositivo virtual de la VM.\n  - Soporte de E/S por puerto para salida de consola guest (`console=ttyS0` / earlyprintk).\n  - Comando CLI de validación: `capsule.exe test-serial`.\n* [x] **Hito M5 - Virtual Disk (RAW/VHD)**:\n  - Abstracción `BlockDevice` y backends `MemoryDisk`, `RawDiskImage`, `VhdFixedDisk` (fixed).\n  - Controlador ATA/IDE PIO primario (canal maestro, LBA28): `IDENTIFY`, `READ/WRITE SECTORS` (y `READ/WRITE MULTIPLE`), `SET MULTIPLE MODE` (compat.), `FLUSH CACHE`.\n  - Modelo de IRQ simplificado (condición pendiente, `nIEN`, status vs alt-status) y software reset (`SRST`), con manejo de unidad ausente/slave y errores básicos (`IDNF`/`ABRT`).\n  - Integración VM: `attach_primary_master_disk`, E/S PIO 8/16/32-bit y arranque mínimo desde disco (`boot_from_primary_master_disk`: carga LBA0 en `0x7C00`, `RIP=0x7C00`).\n  - Validación: transferencias PIO (incl. multi-sector y `sector_count=0` => 256 sectores), guest READ/WRITE/FLUSH con persistencia en RAW/VHD fixed, y boot sector con carga multi-sector vía IDE.\n  - Comandos CLI: `capsule.exe test-storage`, `capsule.exe test-disk`, `capsule.exe test-boot-disk [path]` (self-test o arranque experimental de imagen RAW/VHD fixed 512-byte).\n  - Alcance diferido: inyección de interrupciones en la CPU software (IDT/CLI/STI/IRET) para atender IRQs del PIC/PIT/IDE; mayor compatibilidad ATA/drivers y arranque real desde disco/firmware (M12); y formatos dinámicos o `virtio-blk`.\n* [x] **Hito M6 - Copy-on-Write Persistence**:\n  - Overlay COW (`CowOverlayDisk`) sobre cualquier `BlockDevice` base (p. ej. RAW, VHD fixed), con bitmap por sector y persistencia en archivo de overlay.\n  - Lectura transparente: sectores no modificados se leen de la base; sectores escritos se resuelven desde el overlay. Las escrituras nunca modifican la imagen base.\n  - Validación de geometría base/overlay, reapertura con persistencia de cambios y operación a través del stack ATA/IDE+VM (guest READ/WRITE/FLUSH) sin alterar la base.\n  - Comando CLI de validación: `capsule.exe test-cow`.\n* [x] **Hito M7 - Virtual Platform Devices (PIC/PIT/RTC/PCI)**:\n  - PIC 8259 dual (maestro/esclavo) con ICW/OCW, IMR/ISR/IRR, cascada y EOI; IRQ0 (PIT) e IRQ14 (IDE primario, nivel según `irq_pending && !nIEN`) reflejadas en el PIC.\n  - PIT 8254 (canales 0-2, modos básicos) con avance por tick de vCPU y pulsos IRQ0 (canal 0).\n  - RTC/CMOS MC146818 mínimo (puertos `0x70/0x71`): hora/fecha básica y RAM CMOS preservada.\n  - Bus PCI extensible (mecanismo #1, `0xCF8/0xCFC`) con enrutamiento de configuración/E/S y sondeo de dispositivos con acceso a memoria guest.\n  - Integración en VM: dispositivos de plataforma registrados por defecto y refresco de timers/IRQs en el bucle de ejecución.\n  - Comando CLI de validación: `capsule.exe test-platform`.\n  - Nota: la inyección de interrupciones en la CPU software (IDT/CLI/STI/IRET) no está implementada aún; los guests deben usar sondeo (polling).\n* [x] **Hito M8 - Networking (User-mode NAT / virtio-net)**:\n  - Crate `capsule-network` con `UserModeNat`: ARP para gateway/DNS virtual, DHCP básico (OFFER/ACK), ICMP echo (gateway/DNS virtual) y reenvío UDP saliente mediante sockets del host (flujo UDP pendiente limitado).\n  - Dispositivo `VirtioNetPci` transitional PCI legacy (I/O BAR0, split virtqueues RX/TX en memoria guest) en BDF `00:03.0`, operado por sondeo desde la VM (sin MMIO ni drivers host).\n  - IRQ INTx PCI agregada señalada en nivel al PIC como IRQ11; procesamiento de virtqueues/NAT realizado en el bucle de ejecución.\n  - Comando CLI de validación: `capsule.exe test-network`.\n  - Alcance diferido: TCP, múltiples flujos/conexiones concurrentes, DNS real completo, features/offloads avanzados, inyección de IRQ en CPU (IDT/CLI/STI/IRET) y transporte moderno/MMIO.\n* [x] **Hito M9 - Framebuffer & Window Blit (VGA/Bochs VBE)**:\n  - Dispositivo `BochsVbe` (puertos DISPI `0x01CE/0x01CF`) con programación de modo/resolución/bpp y habilitación de LFB.\n  - Framebuffer lineal mapeado en RAM guest en `0x0040_0000` (modelo sin MMIO, compatible con el backend software actual) y acceso desde `GuestMemory`.\n  - Integración VMM/GUI: `step_once/run_steps` y copia de framebuffer a buffer BGRA32 para blit Win32 (`StretchDIBits`), renderizado en tiempo real en la ventana de `capsule.exe`.\n  - Comando CLI de validación: `capsule.exe test-framebuffer`.\n  - Limitaciones: LFB en RAM guest (no BAR MMIO dedicado), sin inyección de IRQ en CPU (IDT/CLI/STI/IRET), backend de render por sondeo/timer.\n* [x] **Hito M10 - GUI Input & PS/2 (i8042)**:\n  - Controlador PS/2 i8042 (`0x60/0x64`) en `capsule-devices` con teclado (scancodes Set 1) y ratón PS/2 (modo stream, paquetes de 3 bytes), integrado en la VM y expuesto mediante APIs de inyección desde `capsule-vmm`.\n  - IRQ1 (teclado) e IRQ12 (ratón) reflejadas al PIC 8259 por sondeo en `tick_platform` según datos pendientes/command byte (sin inyección de interrupciones en la CPU software).\n  - `capsule-gui` captura eventos Win32 (`WM_KEYDOWN/UP`, `WM_SYSKEY*`, `WM_MOUSEMOVE`, `WM_*BUTTON*`, foco) y los traduce a scancodes/paquetes PS/2; captura/liberación de ratón en ventana (clic para capturar, Ctrl+Esc para liberar).\n  - Comando CLI de validación: `capsule.exe test-input`.\n  - Limitaciones: sin inyección de IRQ en CPU (IDT/CLI/STI/IRET/APIC), mapeo de teclado parcial (Set 1, sin layout completo/IME), sin rueda/botones extendidos ni USB/HID, captura de ratón básica.\n* [x] **Hito M11 - WHPX Hardware Virtualization**:\n  - Crate `capsule-whpx` con carga dinámica de `WinHvPlatform.dll` y wrapper mínimo de WHPX: partición, vCPU, mapeo de `GuestMemory` como GPA, ejecución `WHvRunVirtualProcessor` y sincronización básica de registros.\n  - `capsule-vmm` soporta selección de backend (`VmBackendKind::{Software,Whpx}`) con API unificada de registros; `VirtualMachine::new()` intenta WHPX cuando se solicita y hace fallback a software si no está disponible, y `new_whpx()` fuerza WHPX para validación explícita.\n  - VM-exits de E/S por puerto (IN/OUT) se traducen al despacho de dispositivos PIO/tick de plataforma existente, preservando el modelo actual de emulación de dispositivos.\n  - `capsule-gui` intenta WHPX por defecto en la GUI/demo (con fallback y reporte de estado) y agrega `capsule.exe test-whpx` (guest mínimo HLT + IO a COM1 en WHPX, o SKIP si el host no lo soporta).\n  - Limitaciones: sin MMIO, sin inyección/entrega arquitectural de IRQ (IDT/CLI/STI/IRET/APIC), contexto inicial mínimo (sin long mode/firmware/kernel real), y fidelidad/temporización dependiente del modelo de tick/sondeo actual.\n* [x] **Hito M12 - Firmware BIOS & UEFI** (completado, scope acotado/condicionado):\n  - **M12.1**: ROM mapeada en `GuestMemory` (writes ignoradas); `capsule-vmm` mapea BIOS y hace boot firmware desde disco IDE primario con reset minimo. BIOS stub integrado 64 KiB (software) imprime banner COM1, lee LBA0 por ATA PIO a 0x7C00 y salta al boot sector. `VmConfig.firmware_bios_path` permite BIOS externa experimental. `capsule.exe test-firmware [bios.bin]`.\n  - **M12.2**: ATAPI PIO mínimo en IDE secundario maestro (0x170/IRQ15), sectores 2048, boot CD-ROM ISO. `boot_from_cdrom_secondary_master` parsea El Torito (Boot Record Volume, catalog, initial/default x86 no-emulation), carga imagen boot en 0x7C00, DL=0xE0; fallback LBA0. `capsule.exe test-cdrom [iso]`.\n  - **M12.3 (condicionado, NO soporte OVMF completo)**: `VmConfig.firmware_uefi_path`, `map_firmware_rom`/`boot_firmware_uefi_image` para mapeo ROM + reset determinista. `capsule.exe test-uefi [ovmf.fd]` valida plumbing con stub determinista; OVMF externo best-effort/no soportado sin caso reproducible validado.\n  - Limitaciones: no SeaBIOS/OVMF completo; sin modo real/segmentacion, IVT/INT BIOS, INT 13h CD, A20, PCI BIOS, DMA/UDMA, IRQ delivery arquitectural. ATAPI/El Torito mínimo. UEFI bloqueado por MMIO, IRQ/APIC/IOAPIC, CPU x86_64 completa, timers/ACPI/firmware devices.\n\n* [~] **Hito M13 - Ubuntu Minimal / Server** (completado como slice condicionado/bloqueado):\n  - `VmConfig` agrega plumbing de Linux direct boot: `linux_kernel_path`, `linux_initrd_path`, `linux_cmdline`.\n  - `capsule.exe test-linux-boot [kernel] [initrd] [cmdline]`: valida ruta Linux direct boot (`load_linux`, bzImage/setup/zero-page/cmdline/initrd). Sin args usa kernel sintético determinista; con kernel externo es best-effort.\n  - `capsule.exe test-ubuntu-server [kernel] [initrd] [cmdline]`: slice M13 condicionado. **Ubuntu Server/Minimal NO declarado soportado** sin caso reproducible validado.\n  - Bloqueadores: MMIO, IRQ/APIC/IOAPIC/IDT delivery completo, CPU x86_64 completa (long mode/paginación/excepciones/MSRs), timers ACPI/HPET/APIC, PCI/virtio/drivers completos, firmware/UEFI real.\n\n* [~] **Hito M14 - Ubuntu Desktop (GUI)** (completado como slice condicionado/bloqueado):\n  - `capsule.exe test-linux-gui [kernel] [initrd] [cmdline]`: valida plumbing GUI determinista (VBE framebuffer + blit host + PS/2 input/IRQ por sondeo) y ruta Linux direct boot sintética/best-effort.\n  - `capsule.exe test-ubuntu-desktop [kernel] [initrd] [cmdline]`: slice M14 condicionado. **Ubuntu Desktop/X11/Wayland NO declarado soportado** sin caso reproducible validado.\n  - Bloqueadores: MMIO, IRQ/APIC/IOAPIC/IDT delivery, CPU x86_64 completa, timers ACPI/HPET/APIC, GPU/virtio-gpu/drm/kms, UEFI/firmware, USB/HID y stack Linux completo.\n\n* [x] **Hito M15 - Capsule Bundle Format** (completado, scope acotado):\n  - Crate `capsule-bundle`: magic `CAPSULE\\0`, version 1, compression none, manifest UTF-8 key=value, payload bytes. Roundtrip writer/reader + validación.\n  - `capsule.exe test-bundle [path]`: self-test determinista de creación/lectura/validación.\n  - Limitaciones: sin compresión real, firma, streaming, append PE, ni carga directa de VM desde bundle.\n\n* [x] **Hito M16 - Capsule Builder CLI / M17 - Single-EXE Self-Contained** (completado, scope acotado):\n  - `capsule.exe build <input> [out.exe]` o `test-capsule-build [input] [out.exe]`: copia runtime EXE, appendea bundle con payload del input y footer `CAPSLEXE`, y valida lectura.\n  - Produce single-file EXE por append (acotado). **No** soporta boot real de OS desde payload, compresión, firma, streaming, ni empaquetado seguro/productivo completo.\n\n* [~] **Hitos M18-M21** (completados como condicionados/bloqueados, sin soporte falso):\n  - `test-windows-guest [image]`: Windows WinPE/Win10 **NO soportado**; reporte de bloqueadores/inspección metadata.\n  - `test-freebsd [image]`: FreeBSD **NO soportado**; reporte de bloqueadores/inspección metadata.\n  - `test-multiarch`: solo x86_64 actual; ARM64/RISC-V **NO implementados**.\n  - `test-studio`: checklist honesto; GUI Studio completo y Release 1.0 **NO declarados**.\n\n---\n\n## Compilación y Uso\n\n### Requisitos\n- Windows 10 o Windows 11 (x64).\n- Rust 1.80+ (`rustup default stable-x86_64-pc-windows-msvc`).\n\n### Compilar el proyecto\n```powershell\n# Compilación en modo release\ncargo build --release\n```\nEl ejecutable resultante (`target\\release\\capsule.exe`) tiene un tamaño ligero de aproximadamente **200 KB**.\n\n### Ejecutar la prueba de VM Mínima (Hito M1)\n```powershell\n.\\target\\release\\capsule.exe test-guest\n```\nSalida esperada:\n```text\nVM started\nCPU started\nGuest executed\nGuest halted\n\n--------------------------------------------------\n        Verificación de Ejecución Guest M1        \n--------------------------------------------------\n  Resultado en EAX  : 0x00000053 (83 decimal)\n  RIP final         : 0x000000000000000B\n  Estado de la VM   : Halted\n--------------------------------------------------\n```\n\n### Ejecutar la aplicación gráfica (Hito M0)\n```powershell\n.\\target\\release\\capsule.exe\n```\nAbre la ventana nativa de diagnóstico con la información del host y estado del runtime.\n\n### Verificar almacenamiento de bloques (Hito M5)\n```powershell\n.\\target\\release\\capsule.exe test-storage\n```\n\n### Verificar disco ATA/IDE adjunto a la VM (Hito M5)\n```powershell\n.\\target\\release\\capsule.exe test-disk\n```\n\n### Verificar arranque desde disco (sector de arranque + IDE PIO, Hito M5)\n```powershell\n# Self-test sintético (LBA0 -> 0x7C00, carga multi-sector LBA1-2 via ATA PIO)\n.\\target\\release\\capsule.exe test-boot-disk\n\n# Arranque experimental de una imagen externa RAW o VHD fixed (sector 512 bytes)\n.\\target\\release\\capsule.exe test-boot-disk .\\ruta\\disco.img\n```\n\n### Verificar persistencia Copy-on-Write (overlay COW, Hito M6)\n```powershell\n# Guest ATA PIO READ/WRITE/FLUSH sobre overlay COW (bases RAW y VHD fixed)\n# Valida que la imagen base permanezca intacta y los cambios persistan en el overlay\n.\\target\\release\\capsule.exe test-cow\n```\n\n### Verificar plataforma virtual (PIC/PIT/RTC/PCI, Hito M7)\n```powershell\n# Valida PIC 8259, PIT 8254, RTC/CMOS y bus PCI (config 0xCF8/0xCFC), e integración básica en VM\n.\\target\\release\\capsule.exe test-platform\n```\n\n### Verificar red en modo usuario (NAT + virtio-net PCI, Hito M8)\n```powershell\n# Valida ARP/ICMP en NAT de usuario y enumeración/configuración básica de virtio-net (00:03.0, BAR0 I/O, MAC)\n.\\target\\release\\capsule.exe test-network\n```\n\n### Verificar framebuffer VGA/Bochs VBE y blit Win32 (Hito M9)\n```powershell\n# Programa VBE por puertos I/O, escribe en LFB guest (0x0040_0000) y valida copia BGRA32 para render\n.\\target\\release\\capsule.exe test-framebuffer\n```\n\n### Verificar entrada PS/2 i8042 (teclado/ratón, Hito M10)\n```powershell\n# Valida scancodes por 0x64/0x60, secuencia D4/F4+ACK+paquete de ratón e IRQ1/IRQ12 reflejadas al PIC (vectores 0x21/0x2C) por sondeo\n.\\target\\release\\capsule.exe test-input\n```\n\n### Verificar backend WHPX (aceleración por hardware, Hito M11)\n```powershell\n# Ejecuta un guest mínimo (HLT + IO a COM1) en WHPX si el host lo soporta; si no, reporta SKIP y CapsuleOS usa backend software\n.\\target\\release\\capsule.exe test-whpx\n```\n\n### Verificar firmware BIOS y boot desde disco (Hito M12.1)\n```powershell\n# Usa BIOS stub integrado determinista (sin archivos externos): banner COM1, carga LBA0 a 0x7C00 y ejecuta boot sector\n.\\target\\release\\capsule.exe test-firmware\n\n# Experimental: probar una imagen BIOS externa (p.ej. SeaBIOS). Solo se considera soportada con caso reproducible validado.\n.\\target\\release\\capsule.exe test-firmware .\\ruta\\bios.bin\n```\n\n### Verificar CD-ROM/ISO ATAPI y El Torito (Hito M12.2)\n```powershell\n# Self-test determinista: genera ISO El Torito no-emulation, parsea catalogo y ejecuta boot sector\n.\\target\\release\\capsule.exe test-cdrom\n\n# Opcional: cargar una ISO externa (experimental/best-effort)\n.\\target\\release\\capsule.exe test-cdrom .\\ruta\\imagen.iso\n```\n\n### Verificar UEFI/OVMF plumbing (Hito M12.3, condicionado)\n```powershell\n# Self-test determinista: ROM UEFI stub 64KiB, reset 0xFFFF0, HLT+marker\n.\\target\\release\\capsule.exe test-uefi\n\n# Opcional: mapear imagen OVMF externa (best-effort, NO SOPORTADO sin caso reproducible validado)\n.\\target\\release\\capsule.exe test-uefi .\\ruta\\OVMF.fd\n```\nValida solo mapeo ROM/reset/ejecución mínima determinista. **No** valida OVMF completo, servicios UEFI, GOP, NVRAM, Secure Boot, ACPI, ni boot de OS reales.\n\n### Verificar Linux Direct Boot / Ubuntu Server slice (Hito M13, condicionado)\n```powershell\n# Ruta sintética determinista de Linux direct boot\n.\\target\\release\\capsule.exe test-linux-boot\n\n# Slice M13 condicionado (sin args = sintético; con args = best-effort externo)\n.\\target\\release\\capsule.exe test-ubuntu-server\n.\\target\\release\\capsule.exe test-ubuntu-server .\\vmlinuz .\\initrd.img \"console=ttyS0\"\n```\n**No** declara Ubuntu Server/Minimal soportado. Una imagen externa solo prueba carga/ejecución best-effort; soporte real requiere caso reproducible validado y bloqueadores de CPU/MMIO/IRQ/timers/dispositivos/firmware resueltos.\n\n### Verificar Linux GUI / Ubuntu Desktop slice (Hito M14, condicionado)\n```powershell\n# Slice GUI condicionado: VBE framebuffer + PS/2 input + Linux boot sintético\n.\\target\\release\\capsule.exe test-linux-gui\n\n# Slice M14 condicionado (sin args = sintético; con args = best-effort externo)\n.\\target\\release\\capsule.exe test-ubuntu-desktop\n.\\target\\release\\capsule.exe test-ubuntu-desktop .\\vmlinuz .\\initrd.img \"console=ttyS0 video=800x600-32\"\n```\n**No** declara Ubuntu Desktop/X11/Wayland soportado. Valida plumbing GUI existente, no desktop Linux real.\n\n### Verificar Capsule Bundle Format (Hito M15)\n```powershell\n.\\target\\release\\capsule.exe test-bundle\n# Opcional: conservar/validar un path específico\n.\\target\\release\\capsule.exe test-bundle .\\mi_capsula.cap\n```\nValida formato M15 acotado (magic/version/manifest/payload roundtrip). No valida compresión real, firma ni carga de VM desde bundle.\n\n### Verificar Capsule Builder / Single-EXE (Hito M16/M17, acotado)\n```powershell\n# Self-test determinista: genera input sintético, crea EXE con bundle appendado y lo valida\n.\\target\\release\\capsule.exe test-capsule-build\n\n# Build desde un input (payload crudo) a un EXE de salida\n.\\target\\release\\capsule.exe build .\\input.img .\\mi_capsula.exe\n```\nValida solo append/detección de bundle en EXE. **No** valida boot real de OS desde payload, compresión, firma, streaming ni packaging productivo.\n\n### Verificar slices condicionados M18-M21\n```powershell\n.\\target\\release\\capsule.exe test-windows-guest [imagen]\n.\\target\\release\\capsule.exe test-freebsd [imagen]\n.\\target\\release\\capsule.exe test-multiarch\n.\\target\\release\\capsule.exe test-studio\n```\nEstos comandos son **reportes/validaciones condicionadas**: no declaran soporte de Windows/FreeBSD/ARM64/RISC-V/Release 1.0. Solo inspección metadata opcional y checklist honesto de bloqueadores.\n\n### Ejecutar la batería de pruebas automatizadas\n```powershell\ncargo test --workspace\n```\n\n---\n\n## Documentación Técnica\n\nPara conocer más detalles sobre la arquitectura interna y los desafíos técnicos:\n- [Arquitectura de Subsistemas (docs/ARCHITECTURE.md)](docs/ARCHITECTURE.md)\n- [Hoja de Ruta Completa (docs/ROADMAP.md)](docs/ROADMAP.md)\n- [Matriz de Compatibilidad (docs/COMPATIBILITY.md)](docs/COMPATIBILITY.md)\n- [Limitaciones Técnicas y Retos de Diseño (docs/TECHNICAL_LIMITATIONS.md)](docs/TECHNICAL_LIMITATIONS.md)\n\n---\n\n## 📄 Licencia\n\nEste proyecto está bajo la licencia MIT o Apache-2.0.\n",
+      "docs": [
+        "docs/ARCHITECTURE.md",
+        "docs/COMPATIBILITY.md",
+        "docs/ROADMAP.md",
+        "docs/TECHNICAL_LIMITATIONS.md"
+      ],
+      "metadataSource": null
+    },
+    {
+      "name": "codigominimo-web",
+      "url": "https://github.com/codigominimo/codigominimo-web",
+      "description": null,
+      "languages": {},
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-27T09:43:05Z",
+      "updatedAt": "2026-12-27T09:43:07Z",
+      "pushedAt": "2026-12-27T09:43:07Z",
+      "commits": [
+        {
+          "sha": "7745c5bebd3438798dc7c0c8adc528775bc61904",
+          "message": "Initial commit",
+          "date": "2026-12-27T09:43:07Z",
+          "url": "https://github.com/codigominimo/codigominimo-web/commit/7745c5bebd3438798dc7c0c8adc528775bc61904"
+        }
+      ],
+      "releases": [],
+      "readme": "# codigominimo-web",
+      "docs": [],
+      "metadataSource": null
+    },
+    {
+      "name": "Nano-OS",
+      "url": "https://github.com/codigominimo/Nano-OS",
+      "description": null,
+      "languages": {
+        "Rust": 894372,
+        "PowerShell": 2896,
+        "Linker Script": 715
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-25T23:23:05Z",
+      "updatedAt": "2026-12-25T23:33:19Z",
+      "pushedAt": "2026-12-27T11:27:29Z",
+      "commits": [
+        {
+          "sha": "b244a59889fdbfcd90759b97cb915f46e4802970",
+          "message": "Perfiles core, server y desktop, y consola del sistema instalado",
+          "date": "2026-12-27T11:24:16Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/b244a59889fdbfcd90759b97cb915f46e4802970"
+        },
+        {
+          "sha": "d7e704dd99740ea243926d7b01d419646dd1fa6a",
+          "message": "Pantalla virtio-gpu",
+          "date": "2026-12-27T09:39:51Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/d7e704dd99740ea243926d7b01d419646dd1fa6a"
+        },
+        {
+          "sha": "0f920cfa9a397b54b9d2229b3924872a4d11b225",
+          "message": "Red USB por RNDIS para moviles Android",
+          "date": "2026-12-27T01:05:42Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/0f920cfa9a397b54b9d2229b3924872a4d11b225"
+        },
+        {
+          "sha": "f3ba3e68ba7165e8d5f4aa92ad09d995f1c5ce83",
+          "message": "Controladores de entrada virtio-input, tableta USB y raton de VMware",
+          "date": "2026-12-27T00:33:15Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/f3ba3e68ba7165e8d5f4aa92ad09d995f1c5ce83"
+        },
+        {
+          "sha": "233af26871716e977be730b62c1c8beaebd58996",
+          "message": "Apagado, reinicio, reloj y watchdog",
+          "date": "2026-12-27T00:07:14Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/233af26871716e977be730b62c1c8beaebd58996"
+        },
+        {
+          "sha": "c623977c9bd5ed11ae12b94ff443296a69b0f0e8",
+          "message": "Controladores de red pcnet, vmxnet3 y USB CDC-ECM",
+          "date": "2026-12-26T23:24:01Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/c623977c9bd5ed11ae12b94ff443296a69b0f0e8"
+        },
+        {
+          "sha": "dd9277e250cb64eb5bf678c9ed205788ac307f29",
+          "message": "Controladores de disco virtio-scsi, IDE, pvscsi, MegaRAID y LSI SAS",
+          "date": "2026-12-26T22:34:02Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/dd9277e250cb64eb5bf678c9ed205788ac307f29"
+        },
+        {
+          "sha": "ad76b57250c5d7b8c18701d18b6412c18d1e7bf3",
+          "message": "HTTPS para el repositorio y prueba de IA estable",
+          "date": "2026-12-26T21:09:16Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/ad76b57250c5d7b8c18701d18b6412c18d1e7bf3"
+        },
+        {
+          "sha": "0f1bfe98902472f9f483f2eb64736ab92cb2f33b",
+          "message": "Ingles y teclado US por defecto, documentacion en dos idiomas",
+          "date": "2026-12-26T20:08:11Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/0f1bfe98902472f9f483f2eb64736ab92cb2f33b"
+        },
+        {
+          "sha": "8be4e96c060d5c0a9489323bad0f3b3ea4e4fdde",
+          "message": "actualizar trae tambien el kernel del repositorio",
+          "date": "2026-12-26T19:32:24Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/8be4e96c060d5c0a9489323bad0f3b3ea4e4fdde"
+        },
+        {
+          "sha": "66b280d22e5003ec312495464b4f5fbcd6dca282",
+          "message": "Actualizacion con vuelta atras en x86-64",
+          "date": "2026-12-26T19:11:23Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/66b280d22e5003ec312495464b4f5fbcd6dca282"
+        },
+        {
+          "sha": "60fbc8b6268f3d439bf92348673761a6205f361a",
+          "message": "Cargador y disco con dos huecos de sistema en x86-64",
+          "date": "2026-12-26T18:53:36Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/60fbc8b6268f3d439bf92348673761a6205f361a"
+        },
+        {
+          "sha": "4f1cbbeed5e0d35acd2cd9573bc52bd934e70283",
+          "message": "Actualizar controladores y modulos de un sistema instalado",
+          "date": "2026-12-26T18:24:52Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/4f1cbbeed5e0d35acd2cd9573bc52bd934e70283"
+        },
+        {
+          "sha": "2087e697c19e8a3809d6663a42386c02726b12bf",
+          "message": "Mensajes del arranque en pantalla para diagnosticar en un PC real",
+          "date": "2026-12-26T18:04:59Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/2087e697c19e8a3809d6663a42386c02726b12bf"
+        },
+        {
+          "sha": "6110d65ccfda9c06f6e1407a537debc445b2cb7d",
+          "message": "README: estado actual por arquitectura e instalacion en ARM64 y RISC-V",
+          "date": "2026-12-26T17:45:56Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/6110d65ccfda9c06f6e1407a537debc445b2cb7d"
+        },
+        {
+          "sha": "37bb090e5187964406a5ff37e56f211f6ca94012",
+          "message": "Instalador con confirmacion en ARM64 y RISC-V",
+          "date": "2026-12-26T17:45:14Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/37bb090e5187964406a5ff37e56f211f6ca94012"
+        },
+        {
+          "sha": "757daf0c659ec37a5eae6f14ac4b5573fa4eb8f2",
+          "message": "Comando para generar el disco de instalacion de ARM64 y RISC-V",
+          "date": "2026-12-26T17:00:11Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/757daf0c659ec37a5eae6f14ac4b5573fa4eb8f2"
+        },
+        {
+          "sha": "04e86537bfdec7d606dbb4863b5d9379df72081b",
+          "message": "El cargador ARM64 arranca tambien desde EL2",
+          "date": "2026-12-26T16:50:19Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/04e86537bfdec7d606dbb4863b5d9379df72081b"
+        },
+        {
+          "sha": "edad495f4cf1b91160dbe11eaac739f75f9afd58",
+          "message": "Instalacion en disco para ARM64 y RISC-V",
+          "date": "2026-12-26T16:40:56Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/edad495f4cf1b91160dbe11eaac739f75f9afd58"
+        },
+        {
+          "sha": "6569d6b615a4012c3276e9c45ba08074c5792a6e",
+          "message": "ARM64 y RISC-V arrancan por UEFI",
+          "date": "2026-12-26T16:23:57Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/6569d6b615a4012c3276e9c45ba08074c5792a6e"
+        }
+      ],
+      "releases": [],
+      "readme": "# Nano OS\n\n**English** · [Castellano](README.es.md)\n\nA minimal, modular operating system of its own, written in Rust. It is not a Linux distribution.\n\n**Status: phase 10 complete.** Everything has been tested in QEMU only; **it has not been tested on real hardware**. On x86-64 the system can be [updated, with rollback](docs/KERNEL-UPDATE.md).\n\n| | x86-64 | ARM64 and RISC-V |\n|---|---|---|\n| UEFI boot | ISO or USB stick | FAT disk, no ACPI |\n| Installation on an empty disk | yes, with confirmation | yes, with confirmation over the serial port |\n| Drivers from the signed repository | disk | disk |\n| Disks | virtio, SATA, NVMe, SD/eMMC, USB, IDE, SCSI/SAS/RAID | virtio, SATA, NVMe, SD/eMMC, SCSI/SAS/RAID |\n| Network | virtio, Intel, Realtek, PCnet, vmxnet3, USB (CDC-ECM, RNDIS) | virtio |\n| Keyboard, mouse and screen | PS/2, USB (with hubs and tablets), virtio, VMware mouse, virtio-gpu | no |\n| Processes, HTTP server, desktop, AI | yes | no |\n\nThe system speaks English and uses a US keyboard. `NANO_LANG=es` builds the installers and the desktop in Spanish (diagnostics stay in English), and `NANO_KEYBOARD=es` selects the Spanish layout (ASCII signs only).\n\n[MIT](LICENSE) license.\n\n## Requirements\n\n- Stable Rust (tested with 1.100.1) with the `x86_64-pc-windows-msvc` target. It ships `rust-lld`; Visual Studio is not needed to build the image.\n- QEMU with its `edk2-*` UEFI firmware (tested with 11.1.0).\n- Cargo dependencies for cryptography only (`ed25519-dalek` for signatures; `embedded-tls`, `p256` and `sha2` for HTTPS, plus `rustls` in the development server); no ISO tools.\n- For ARM64 and RISC-V, also needed by `cargo xtask test`, `run` and `repo`:\n\n```powershell\nrustup target add aarch64-unknown-none-softfloat riscv64imac-unknown-none-elf\n```\n\nOn a non-Windows host: `rustup target add x86_64-pc-windows-msvc` (untested).\n\n## Usage\n\nThe ISO opens an installer that downloads the drivers and modules it needs from the repository: see [modular installation](docs/INSTALL.md), which also explains how to try it on a real PC.\n\n```powershell\ncargo xtask build\n```\n```powershell\ncargo xtask run\n```\n```powershell\ncargo xtask test\n```\n```powershell\ncargo xtask measure\n```\n```powershell\ncargo xtask installer server monitor\n```\n```powershell\ncargo xtask serve\n```\n\n- `build` leaves the installer ISO in `build/nano-setup.iso` and its contents in `build/usb`; `run` opens it with network and repository, `boot` starts the installed disk and `demo` starts the sample system without installing.\n- `repo` serves the repository on this machine; with `--lan`, on the local network.\n- `serve` starts the HTTP server at <http://127.0.0.1:8080/>. `desktop` opens the desktop in a QEMU window.\n- `installer` leaves `build/nano-install.iso`, which **installs without asking** on the first empty virtio disk.\n\nPackages are signed with a public development key unless `NANO_SIGNING_KEY` points to your own. If QEMU or the x86-64 firmware are not detected, set `NANO_QEMU` and `NANO_OVMF`.\n\n## ARM64 and RISC-V\n\nTested on QEMU's `virt` machines. `virt` boots the kernel directly:\n\n```powershell\ncargo xtask virt arm64\n```\n\nTo install, generate the disk (the address is the repository's as seen from the machine) and serve the repository:\n\n```powershell\ncargo xtask virt arm64 media 10.0.2.2:8000\n```\n```powershell\ncargo xtask repo\n```\n\nUse `riscv64` instead of `arm64` for RISC-V. Details and limits in the [phase 10 report](docs/reports/PHASE-10.md).\n\n## AI\n\nThe model is not included. Download [`stories260K.gguf`](https://huggingface.co/ggml-org/models/tree/main/tinyllamas) (1.1 MiB) into `models/` and run:\n\n```powershell\ncargo xtask ai\n```\n\nIt continues a story inside QEMU. Details and limits in the [phase 9 report](docs/reports/PHASE-9.md).\n\n## Layout\n\n| Path | Contents |\n|---|---|\n| `crates/nano-kernel` | Core (`no_std`, no `unsafe`), tested on the host |\n| `crates/nano-boot` | UEFI boot and x86-64 code |\n| `crates/nano-virt` | ARM64 and RISC-V kernel |\n| `crates/nano-efi` | ARM64 and RISC-V UEFI loader |\n| `crates/nano-loader` | Loader of installed disks on x86-64 |\n| `crates/nano-driver` | Driver contract and shared code |\n| `crates/nano-abi` | Contract between kernel and programs |\n| `crates/nano-gui` | Desktop windows and font |\n| `crates/nano-ai` | GGUF reader and inference |\n| `crates/nano-user` | User programs |\n| `crates/modules`, `crates/macro-modules` | Drivers, module and macromodule manifests |\n| `xtask` | Image building, repository, QEMU, tests and measurements |\n| `docs/` | [Architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md) and [reports](docs/reports/) |\n\nCode comments and `xtask` messages are in Spanish.\n",
+      "docs": [
+        "docs/ARCHITECTURE.es.md",
+        "docs/ARCHITECTURE.md",
+        "docs/INSTALL.es.md",
+        "docs/INSTALL.md",
+        "docs/KERNEL-UPDATE.es.md",
+        "docs/KERNEL-UPDATE.md",
+        "docs/ROADMAP.es.md",
+        "docs/ROADMAP.md",
+        "docs/reports/PHASE-1.es.md",
+        "docs/reports/PHASE-1.md",
+        "docs/reports/PHASE-10.es.md",
+        "docs/reports/PHASE-10.md",
+        "docs/reports/PHASE-2.es.md",
+        "docs/reports/PHASE-2.md",
+        "docs/reports/PHASE-3.es.md",
+        "docs/reports/PHASE-3.md",
+        "docs/reports/PHASE-4.es.md",
+        "docs/reports/PHASE-4.md",
+        "docs/reports/PHASE-5.es.md",
+        "docs/reports/PHASE-5.md",
+        "docs/reports/PHASE-6.es.md",
+        "docs/reports/PHASE-6.md",
+        "docs/reports/PHASE-7.es.md",
+        "docs/reports/PHASE-7.md",
+        "docs/reports/PHASE-8.es.md",
+        "docs/reports/PHASE-8.md",
+        "docs/reports/PHASE-9.es.md",
+        "docs/reports/PHASE-9.md"
+      ],
+      "metadataSource": null
+    },
+    {
+      "name": "NanoDNS",
+      "url": "https://github.com/codigominimo/NanoDNS",
+      "description": null,
+      "languages": {
+        "Rust": 408801,
+        "PowerShell": 5883,
+        "Shell": 1856
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-18T20:49:46Z",
+      "updatedAt": "2026-11-19T00:14:41Z",
+      "pushedAt": "2026-11-19T21:46:37Z",
+      "commits": [
+        {
+          "sha": "2e5cba8f15d4f8c88ef4c05fa2b09f59cf1b8eaa",
+          "message": "Fase 14: instalacion como servicio en Windows y Linux con builds x86/ARM",
+          "date": "2026-11-19T21:46:37Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/2e5cba8f15d4f8c88ef4c05fa2b09f59cf1b8eaa"
+        },
+        {
+          "sha": "348a28b5774b229e9dbcf86655cd7ba0708554c1",
+          "message": "Fase 13: control en caliente del bloqueador y activacion por JSON",
+          "date": "2026-11-19T20:45:59Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/348a28b5774b229e9dbcf86655cd7ba0708554c1"
+        },
+        {
+          "sha": "ad6e30e202373db0e69ed461686b4230dc16458f",
+          "message": "Fases 11 y 12: DNS sobre TLS/HTTPS y validacion DNSSEC opcional",
+          "date": "2026-11-19T00:12:58Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/ad6e30e202373db0e69ed461686b4230dc16458f"
+        },
+        {
+          "sha": "81a30827ff6dc176c4e68c4222d6d37c579697e4",
+          "message": "Stage 10",
+          "date": "2026-11-18T22:59:05Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/81a30827ff6dc176c4e68c4222d6d37c579697e4"
+        },
+        {
+          "sha": "bd9c090bc5a0bb002c3790a306692b695974d20d",
+          "message": "First commit",
+          "date": "2026-11-18T21:27:48Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/bd9c090bc5a0bb002c3790a306692b695974d20d"
+        },
+        {
+          "sha": "41e4faf4158bd2f98ca1b466346efb35f3dc678f",
+          "message": "Initial commit",
+          "date": "2026-11-18T20:49:47Z",
+          "url": "https://github.com/codigominimo/NanoDNS/commit/41e4faf4158bd2f98ca1b466346efb35f3dc678f"
+        }
+      ],
+      "releases": [],
+      "readme": "# NanoDNS\n\nNanoDNS es un servidor DNS modular y de consumo mínimo escrito en Rust. No es un clon de Pi-hole: su arquitectura separa el protocolo, la resolución, la caché, el filtrado y las integraciones opcionales detrás de interfaces propias. Todas las capacidades se compilan siempre; es el JSON quien decide cuáles se activan.\n\nEstado actual: **Fase 13 completada** (workspace, configuración, errores, modelos, interfaces, ciclo de vida, servidor DNS UDP/TCP, resolver forwarder, resolver recursivo iterativo, caché DNS en memoria, bloqueo por listas controlable en caliente, persistencia SQLite, estadísticas en memoria, API REST, capa HTTP compartida, panel web con control del bloqueador, DNS sobre TLS/HTTPS y validación DNSSEC). Cada una de esas integraciones se activa o desactiva desde `config/nano-dns.json`.\n\n## Requisitos\n\n- Rust estable (MSRV 1.90).\n- Cargo.\n\n## Estructura\n\n```\ncrates/\n  nano-dns-core/     configuración, errores, modelos, interfaces, runtime\n  nano-dns/          ejecutable y ciclo de vida\n  nano-dns-protocol/ UDP/TCP, DoT/DoH, validación de mensajes y control de acceso\n  nano-dns-resolver/ forwarder, resolver iterativo y validador DNSSEC\n  nano-dns-cache/    caché DNS en memoria y decorador de resolver\n  nano-dns-blocker/  listas de dominios y reglas de filtrado\n  nano-dns-storage/  persistencia SQLite\n  nano-dns-stats/    estadísticas en memoria\n  nano-dns-http/     servidor HTTP/1.1 mínimo compartido\n  nano-dns-api/      API REST\n  nano-dns-web/      panel web con control del bloqueador\nconfig/nano-dns.json\ndata/lists/\ndata/database/\ntests/\n```\n\nLos crates de fases futuras se crearán cuando tengan una implementación real, para evitar módulos vacíos.\n\n## Uso (Fase 13)\n\n```powershell\ncargo run -p nano-dns -- --config config/nano-dns.json --check-config\n```\n\nSin `--check-config`, el proceso valida la configuración, inicializa logging, carga las listas de bloqueo locales, abre los listeners UDP/TCP configurados y, si procede, los listeners de la API REST y del panel web; aplica las reglas de filtrado, resuelve las consultas permitidas en modo forward o recursivo, sirve las respuestas cacheadas cuando procede, escribe el historial opcional, actualiza las estadísticas en memoria y espera una señal de apagado que detiene todos los servidores a la vez. El estado del bloqueador (`blocker.enabled`) es solo el estado inicial: el panel web puede activarlo o desactivarlo en caliente, y ese cambio se mantiene únicamente en memoria hasta el reinicio.\n\nLas consultas válidas se reenvian sin modificar a `resolver.upstreams`, primero por UDP y por TCP si la respuesta llega truncada o el upstream está marcado con `tcp: true`. Si ningún upstream responde, el cliente recibe `SERVFAIL`. Las consultas malformadas, sobredimensionadas o con más de una pregunta reciben `FORMERR`; las operaciones no soportadas reciben `NOTIMP`.\n\nCuando `dns_cache.enabled` es `true`, las respuestas se guardan en una caché LRU en memoria. Las consultas repetidas se sirven desde la caché sin contactar al upstream, y los TTL devueltos se reducen con el tiempo transcurrido. Las respuestas negativas usan `negative_ttl_secs`; los TTL positivos se limitan con `max_ttl_secs`. Si la caché está desactivada, el pipeline pasa las consultas directamente al forwarder.\n\nCuando `blocker.enabled` es `true`, las consultas se evalúan contra `denylist`, `allowlist`, listas locales y reglas por cliente antes de la resolución. El allowlist global y el de cliente tienen prioridad sobre el denylist. La respuesta se elige con `blocker.block_response`: `NXDOMAIN`, `NODATA` o `SINKHOLE` (usando `sinkhole_v4`/`sinkhole_v6`). Las listas remotas no se descargan; una fuente con esquema URL se rechaza en el arranque. El bloqueador existe aunque `blocker.enabled` sea `false`, de modo que el panel pueda activarlo en caliente. Cada cambio de reglas o de estado invalida la caché de decisiones para que la siguiente consulta use el estado nuevo.\n\nCon `resolver.mode = \"recursive\"`, NanoDNS resuelve desde `resolver.root_hints` sin depender de un forwarder: sigue delegaciones NS, usa glue cuando está disponible, resuelve nombres de servidores sin glue, sigue cadenas CNAME y devuelve la respuesta autoritativa con el id original del cliente. `resolver.root_port` permite usar puertos altos en pruebas; en producción suele ser `53`. DNSSEC no se valida en modo recursivo: la combinación se rechaza con un error claro.\n\nCon `storage.enabled = true`, NanoDNS crea el esquema en `storage.path` y registra consultas completadas. Si `storage.history = true`, cada consulta permitida o bloqueada se guarda con cliente, transporte, dominio, tipo/clase, decisión, código de respuesta y TTL. El handler solo encola un evento: un hilo escritor agrupa los registros en transacciones SQLite y el apagado graceful vacía la cola antes de terminar. Si el historial está desactivado, se crea la base de datos pero no se almacenan eventos por consulta.\n\nCon `stats.enabled = true`, NanoDNS mantiene contadores en memoria para las consultas completadas en los últimos `stats.retention_secs`: totales, permitidas, bloqueadas, aciertos de caché, errores, distribución por código de respuesta, tipo y transporte, y los dominios más consultados. El collector usa un ring temporal protegido por un mutex; expirar entradas no requiere un hilo de limpieza. El flag `cache_hit` viaja desde la caché hasta el evento de estadísticas.\n\nCon `api.enabled = true`, NanoDNS expone una API REST mínima en `api.listen:api.port`. El acceso se restringe por red (solo loopback si `api.allowed_networks` está vacío) y, si se configura `api.token`, mediante `Authorization: Bearer <token>`. La identidad del cliente se toma siempre del peer del socket. Los endpoints son `GET /api/v1/status` (estado y uptime), `GET /api/v1/stats` (snapshot de estadísticas; 404 si no están activadas) y `GET /api/v1/config` (configuración saneada, sin secretos). Métodos distintos de GET devuelven `405` con cabecera `Allow`.\n\nCon `web.enabled = true`, NanoDNS sirve un panel HTML en `web.listen:web.port`. Muestra estado, uptime, modo de resolución y, si `stats.enabled` está activado, contadores y desgloses por código de respuesta, tipo, transporte y dominios más consultados. El panel muestra siempre el estado del filtro, contadores de bloqueo, reglas en memoria, listas locales cargadas y formularios para activar/desactivar el bloqueo, añadir o quitar dominios (allow/deny), vaciar reglas y recargar listas. El cambio de estado es en memoria; no se escribe en la configuración ni en SQLite. El panel es siempre loopback-only: `WebConfig` no expone lista de redes, y el peer del socket debe ser `127.0.0.0/8` o `::1/128`. Las rutas son `/` (panel), `/health` (texto plano) y, solo para `POST`, `/blocker/toggle`, `/blocker/domains` y `/blocker/reload`. Todo valor dinámico se escapa antes de renderizar y las peticiones de cambio requieren un token por proceso incluido en el formulario; sin él devuelven `403`. Si el panel se monta sin un controlador de bloqueo, los controles no se muestran y esas rutas devuelven `404`.\n\nCon `dot.enabled = true`, NanoDNS sirve DNS sobre TLS en `dot.port` (853 por defecto) para cada listener con `dot: true`. El certificado y la clave PEM se cargan de `dot.cert_path` y `dot.key_path`. Con `doh.enabled = true`, sirve DNS sobre HTTPS (HTTP/2) en `doh.port` (443 por defecto) para cada listener con `doh: true`, usando `doh.path` como ruta de consulta y `doh.cert_path`/`doh.key_path` para TLS. En ambos casos se reutiliza el mismo handler, caché, filtrado, estadísticas y control de acceso por red que en UDP/TCP; la identidad del cliente se toma del peer del socket TLS, nunca de cabeceras. Un listener no puede pedir DoT/DoH si la sección correspondiente está desactivada, y la configuración con `enabled = true` sin certificado, clave o listener que opte por el transporte se rechaza en el arranque.\n\nCon `resolver.dnssec = true`, NanoDNS valida las respuestas del upstream antes de servirlas: verifica DNSKEY/DS/RRSIG y las pruebas NSEC/NSEC3 de respuestas negativas siguiendo la cadena de confianza hasta las anclas raíz incluidas en Hickory, o hasta un archivo propio de anclas en `resolver.dnssec_trust_anchor` (registros DNSKEY en formato de presentación). Solo se admite junto con `resolver.mode = \"forward\"`. Las respuestas válidas se devuelven con el flag AD (`authentic_data`); las bogus o sin prueba de seguridad se convierten en `SERVFAIL`. La validación usa el mismo UDP/TCP del forwarder y no añade `hickory-resolver`.\n\n> En Linux, enlazar los puertos 53, 853 o 443 puede requerir privilegios. Usa puertos altos en pruebas o ejecuta el proceso con la capacitación correspondiente.\n\n## Activación de capacidades\n\nNo hay features de Cargo en NanoDNS: no existen `--features` ni `--no-default-features`. Todo el código se compila siempre y la configuración JSON decide qué se inicializa y qué escucha. Un mismo ejecutable sirve para todas las combinaciones; basta cambiar el JSON y reiniciar.\n\n| Capacidad | Interruptor en JSON |\n| --- | --- |\n| Resolución directa | `resolver.mode = \"forward\"` |\n| Resolución iterativa | `resolver.mode = \"recursive\"` (requiere `root_hints`) |\n| Validación DNSSEC | `resolver.dnssec = true` (solo en modo forward) |\n| Bloqueo de dominios | `blocker.enabled` (estado inicial; se puede cambiar en caliente desde la web) |\n| Caché DNS | `dns_cache.enabled` |\n| Caché de decisiones | `policy_cache.enabled` |\n| Persistencia SQLite | `storage.enabled` |\n| Estadísticas | `stats.enabled` |\n| API REST | `api.enabled` |\n| Panel web | `web.enabled` |\n| DNS sobre TLS | `dot.enabled` (requiere certificado, clave y un listener con `dot: true`) |\n| DNS sobre HTTPS | `doh.enabled` (requiere certificado, clave y un listener con `doh: true`) |\n\nLa validación sigue siendo estricta y se ejecuta antes de abrir cualquier socket: comprueba los valores de cada sección activada, que DoT/DoH tengan certificado, clave y listener, y que DNSSEC no se combine con modo recursivo. Ya no existen errores del tipo “compilado sin la feature X”. Las secciones desactivadas no asignan recursos ni enlazan puertos; por ejemplo, con `storage.enabled = false` no se abre la base de datos, y con `api.enabled = false` no se enlaza el puerto 8080.\n\nEjemplo: para usar solo el panel web con filtrado, deja `blocker.enabled` y `web.enabled` en `true` y mantén `storage`, `stats`, `api`, `dot` y `doh` en `false`, como en `config/nano-dns.json`. Para añadir estadísticas y SQLite, cambia esos dos interruptores a `true` y reinicia.\n\n## Instalación como servicio\n\nEl mismo ejecutable se instala y se gestiona como servicio en Windows (Service Control Manager) y en Linux (systemd). No hay compilaciones ni binarios distintos.\n\n| Subcomando | Acción |\n| --- | --- |\n| `install-service` | Copia el binario y el JSON a las rutas del sistema y registra el servicio con inicio automático. |\n| `uninstall-service` | Detiene y elimina el servicio. `--purge` también borra configuración y datos. |\n| `start` / `stop` | Inicia o detiene el servicio. |\n| `status` | Muestra el estado del servicio. |\n| `print-unit` | Imprime la unidad systemd sin instalar nada (solo Linux). |\n\nLa opción global `--config` acepta la ruta del JSON tanto antes como después del subcomando. Sin subcomando, NanoDNS sigue ejecutándose en consola como hasta ahora.\n\n### Windows\n\nDesde una terminal de **Administrador**:\n\n```powershell\nnano-dns.exe install-service --config C:\\ruta\\nano-dns.json\nnano-dns.exe start\nnano-dns.exe status\nnano-dns.exe stop\nnano-dns.exe uninstall-service --purge\n```\n\nEl instalador copia el ejecutable y la configuración a `%ProgramData%\\NanoDNS`, concede acceso a la cuenta virtual `NT SERVICE\\NanoDNS` (sin contraseña ni usuario interactivo), registra el nombre `NanoDNS` con inicio automático y reinicio tras fallos, y configura el apagado mediante eventos del SCM. Las rutas relativas del JSON se resuelven desde ese directorio: el instalador copia allí el directorio `data` que acompañe al JSON de origen. Los logs se escriben en `%ProgramData%\\NanoDNS\\nano-dns.log`, porque la salida estándar de un servicio de Windows no es visible. Para actualizar el binario, detén el servicio antes de ejecutar `install-service` de nuevo.\n\n### Linux\n\n```bash\nsudo nano-dns install-service --config config/nano-dns.json\nsudo nano-dns start\nnano-dns status\nsudo nano-dns stop\nsudo nano-dns uninstall-service --purge\n```\n\nEl instalador crea el usuario de sistema sin privilegios `nanodns`, copia el binario a `/usr/local/bin/nano-dns` y el JSON a `/etc/nanodns/nano-dns.json`, prepara `/var/lib/nanodns` y escribe `/etc/systemd/system/nano-dns.service`. Las rutas relativas del JSON se resuelven desde `/var/lib/nanodns`: el instalador copia allí el directorio `data` que acompañe al JSON de origen. La unidad ejecuta el proceso como `nanodns`, limita capacidades a `CAP_NET_BIND_SERVICE` (para poder enlazar el puerto 53 sin root), aplica aislamiento de sistema de archivos y envía la salida a journald: `journalctl -u nano-dns -f`. `print-unit` permite generar esa unidad en despliegues gestionados por plantillas.\n\n### Compilación para x86 y ARM\n\nHay dos scripts locales que producen cuatro artefactos en `dist/<target>/` (binario más JSON de ejemplo):\n\n```powershell\n# En Windows: MSVC x86_64 + ARM64 y Linux x86_64 + ARM64\npowershell -ExecutionPolicy Bypass -File scripts/build-all.ps1\n```\n\n```bash\n# En Linux o WSL: Linux x86_64 + ARM64 y Windows GNU x86_64 + ARM64\nPROFILE=release scripts/build-all.sh\nCARGO=\"cargo cross\" scripts/build-all.sh\n```\n\nRequisitos verificados en este entorno:\n\n- `rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu`.\n- LLVM (`scoop install llvm`): aporta `clang-cl` y `llvm-lib`, necesarios para compilar el código C de `ring` y SQLite en ARM64.\n- Zig y cargo-zigbuild (`scoop install zig; cargo install cargo-zigbuild --locked`): permiten generar los cuatro binarios cruzados sin WSL ni toolchains GCC por arquitectura. `build-all.ps1` y `build-all.sh` usan `cargo zigbuild` automáticamente cuando está disponible.\n- Visual Studio Build Tools con el componente `Microsoft.VisualStudio.Component.VC.Tools.ARM64` y el SDK de Windows con bibliotecas ARM64: necesario para **enlazar** el binario `aarch64-pc-windows-msvc`. Sin él, `cargo check` valida ese target pero el enlazado falla. Se instala desde el Instalador de Visual Studio o con:\n  `setup.exe modify --installPath \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\" --add Microsoft.VisualStudio.Component.VC.Tools.ARM64 --passive --norestart` (requiere administrador).\n\nCada script informa de los targets que no puede construir y devuelve error si alguno falla. En Windows, `-SkipUnavailable` permite continuar con los demás targets y devuelve 0 aunque falte alguna toolchain; sin esa opción, el script se detiene en el primer fallo.\n\nTamaños de los binarios release generados (`perfil release`, sin comprimir):\n\n| Target | Tamaño |\n| --- | --- |\n| `x86_64-pc-windows-msvc` | 6 386 176 bytes (6,09 MB) |\n| `aarch64-pc-windows-msvc` | 5 856 768 bytes (5,59 MB) |\n| `x86_64-unknown-linux-gnu` | 7 083 536 bytes (6,76 MB) |\n| `aarch64-unknown-linux-gnu` | 6 327 560 bytes (6,03 MB) |\n\nEstos valores pueden variar ligeramente con la versión del compilador y de las dependencias.\n\n## Decisiones técnicas de la Fase 1\n\n- `nano-dns-core` no depende de Hickory DNS: las librerías externas de protocolo quedan encapsuladas en crates posteriores.\n- El JSON usa `deny_unknown_fields` y validación semántica completa: nunca se aplica una configuración parcialmente válida.\n- Los clientes se identifican únicamente por la dirección `peer` del socket, nunca por cabeceras DNS.\n- La API y la web escuchan por defecto solo en loopback.\n- Las dependencias se fijan con versiones mínimas verificadas en crates.io (thiserror 2.0, serde 1.0, tokio 1.54, clap 4.6, ipnet 2.12).\n- Se descartaron `axum`, `hyper`, `tower` y `askama`: el servidor HTTP propio evita esas dependencias. Todas las integraciones se compilan; su activación es solo configuración.\n\n## Decisiones técnicas de la Fase 2\n\n- Hickory DNS 0.26.3 implementa la codificación DNS; NanoDNS no escribe su propio parser serializador.\n- `hickory-server` se compila con `default-features = false` y solo los flags `tls-ring` y `https-ring`: están disponibles para DoT/DoH, pero no se arrastran `resolver` ni SQLite.\n- Hickory queda encapsulado en `nano-dns-protocol`; `nano-dns-core` sigue sin depender de él.\n- El control de acceso usa `Server::with_access` con `listeners.allowed_networks`. Si la lista está vacía, se permite solo loopback IPv4 e IPv6.\n- La identidad del cliente se toma del `peer` del socket y se correlaciona con `clients[].networks`.\n- `listeners.max_packet_bytes` y `listeners.max_concurrent_queries` se aplican en el handler antes de cualquier trabajo de resolución.\n- Las respuestas de error conservan las preguntas y EDNS del request cuando está presente.\n- El apagado es graceful: se cancela la recepción de nuevas consultas y se espera a que terminen las tareas de los listeners.\n\n## Decisiones técnicas de la Fase 3\n\n- `nano-dns-resolver` implementa el trait `Resolver` de `nano-dns-core` con `DnsQuery`, un tipo neutro que conserva los bytes originales del request.\n- La query se reenvía sin recodificar: se preservan flags y opciones EDNS del cliente.\n- El upstream se valida antes de aceptarlo: id, tipo de mensaje, opcode y pregunta deben coincidir con la consulta original.\n- UDP usa un socket conectado por consulta para evitar respuestas de terceros; el payload se toma del EDNS del cliente o de 1232 bytes por defecto.\n- Una respuesta UDP truncada se reintenta por TCP contra el mismo upstream.\n- Los reintentos recorren todos los upstreams configurados; `resolver.retries` controla las rondas adicionales.\n- El handler del protocolo sustituye el id de la respuesta por el del cliente y reutiliza las preguntas originales al construir la respuesta.\n- `nano-dns-core` sigue sin depender de Hickory ni del resolver.\n\n## Decisiones técnicas de la Fase 4\n\n- `nano-dns-cache` implementa el trait `DnsCache` del core con claves `DnsQuery`; el id de transacción se excluye para que consultas equivalentes compartan entrada.\n- La clave incluye nombre, tipo, clase y el flag DNSSEC, de modo que respuestas con y sin registros DNSSEC no se mezclan.\n- `CachingResolver<R>` decora cualquier `Resolver`: sirve aciertos y guarda los fallos en caché tras una resolución correcta. Si `dns_cache.enabled` es falso, usa un modo pass-through y mantiene el mismo tipo concreto en el servidor.\n- La caché es LRU y respeta `max_entries` y `max_bytes` (límite blando de memoria).\n- Los TTL incrustados en el mensaje codificado se limitan al guardar y se reducen al leer, usando un reloj inyectable para pruebas deterministas.\n- Las respuestas negativas usan `negative_ttl_secs`; las positivas con TTL cero no se cachean.\n- Solo se usa `hickory-proto` para ajustar TTL; `nano-dns-core` sigue sin depender de Hickory ni de la caché.\n- La caché no incorpora dependencias nuevas: siempre está compilada y se activa con `dns_cache.enabled`.\n\n## Decisiones técnicas de la Fase 5\n\n- `nano-dns-blocker` implementa el trait `Policy` del core sin depender de Hickory.\n- El filtrado se ejecuta en el handler antes de la caché y del forwarder; una consulta bloqueada nunca contacta al upstream ni llena la caché de DNS.\n- La coincidencia es por sufijo de dominio, insensible a mayúsculas y al punto final, con soporte para `*.dominio`, `.dominio`, `||dominio^` y filas de hosts.\n- El allowlist global y el allowlist del cliente prevalecen sobre el denylist global y del cliente.\n- El id del cliente se correlaciona desde la IP peer del socket con `clients[].networks`; nunca se confía en cabeceras DNS.\n- Las listas se leen de `blocker.lists_dir` al arrancar; no hay descargas remotas ni tareas de refresco en esta fase.\n- `policy_cache.enabled` activa una caché LRU de decisiones por dominio y cliente; `policy_cache.max_entries` la acota.\n- Las respuestas bloqueadas se construyen con Hickory dentro de `nano-dns-protocol`, preservando pregunta y EDNS del request.\n- No se añadieron dependencias nuevas: solo se usan `core`, `thiserror` y `tracing`, ya presentes en el workspace.\n\n## Decisiones técnicas de la Fase 6\n\n- El resolver iterativo vive en `nano-dns-resolver` y se selecciona con `resolver.mode = \"recursive\"`; el core sigue sin depender de Hickory.\n- No se añadió `hickory-resolver`: se reutilizan `hickory-proto` y `tokio`, ya presentes, para mantener el tamaño mínimo.\n- Las consultas iterativas usan `RD=0` y un id propio; la respuesta final se reescribe con el id y la pregunta originales del cliente.\n- Se siguen delegaciones NS con glue de la sección adicional. Sin glue, los nombres de servidor se resuelven por A/AAAA desde las raíces, con límite de profundidad.\n- Se siguen cadenas CNAME acumulando todos los registros y se detectan ciclos.\n- Los límites `MAX_DEPTH` y `MAX_ITERATIONS` evitan bucles y consultas infinitas.\n- UDP reintenta por TCP cuando la respuesta está truncada; los reintentos y el timeout usan la configuración existente.\n- `resolver.root_port` permite probar con puertos altos sin privilegios.\n- El pipeline usa un enum `UpstreamResolver` para seleccionar forwarder o recursivo sin objetos trait ni GATs complejos; la caché y el handler no cambian.\n- DNSSEC no formaba parte de esta fase y se rechazaba explícitamente en la validación; la Fase 12 lo añade como capacidad activable por configuración.\n\n## Decisiones técnicas de la Fase 7\n\n- `nano-dns-storage` implementa el trait `Storage` del core sin depender de Hickory.\n- SQLite usa `rusqlite` con SQLite empaquetado para no exigir una librería del sistema; se inicializa solo cuando `storage.enabled = true`.\n- El writer es un hilo propio con una cola acotada de eventos; `record` no hace E/S de disco y nunca falla la consulta DNS.\n- Los eventos se agrupan en transacciones SQLite; `flush` se usa durante el apagado graceful.\n- El esquema guarda metadatos de versión, índices por fecha y dominio, y una tabla `query_history` con cliente, transporte, decisión, código de respuesta y TTL.\n- `storage.history = false` mantiene la base de datos y el esquema listos sin escribir una fila por consulta.\n- La identidad del cliente sigue viniendo del peer del socket; nunca se toma de cabeceras DNS.\n- Las stats agregadas se implementaron en la Fase 8; la API para consultar los datos se implementó en la Fase 9.\n\n## Decisiones técnicas de la Fase 8\n\n- `nano-dns-stats` implementa el trait `StatsSink` del core sin depender de Hickory.\n- El collector mantiene un `VecDeque` de eventos con marca de tiempo; la retención se aplica recortando por tiempo, sin tareas en segundo plano.\n- `StatsSnapshot` es un tipo del core con contadores agregados y mapas ordenados, listo para ser expuesto por la API.\n- `Response` y `QueryEvent` llevan un flag `cache_hit` que la caché introduce y el handler propaga a estadísticas y persistencia.\n- El handler alimenta storage y stats desde el mismo evento; un fallo de persistencia nunca aborta la consulta ni impide contabilizarla.\n- `DnsServer::stats_snapshot()` expone el estado actual para futuras integraciones.\n- La configuración exige `stats.retention_secs > 0` cuando las estadísticas están activadas.\n\n## Decisiones técnicas de la Fase 9\n\n- `nano-dns-http` implementa un servidor HTTP/1.1 mínimo sobre Tokio sin axum, hyper ni tower, para no añadir dependencias a la build mínima.\n- La API depende de `nano-dns-core`, `nano-dns-http` y Tokio; no conoce Hickory ni el servidor DNS.\n- El access control usa el peer del socket y una lista de redes (loopback por defecto); el token Bearer se compara en tiempo constante.\n- `stats` se comparte como `Arc<dyn StatsSink>` entre el handler DNS y la API, sin copiar datos.\n- `/api/v1/stats` devuelve 404 cuando las estadísticas están desactivadas (`stats.enabled = false`).\n- La respuesta de `/api/v1/config` es una vista saneada: nunca expone `api.token` ni rutas de certificados.\n- DNS, API y web comparten un canal de apagado `watch`: una sola señal del sistema detiene todos los servidores de forma coordinada.\n- Las peticiones se limitan por tamaño y tiempo de lectura; la API acepta solo `GET` y cada conexión atiende una petición. El panel web amplió después los métodos permitidos con `POST` acotado al bloqueador.\n\n## Decisiones técnicas de la Fase 10\n\n- La capa HTTP se extrajo a `nano-dns-http` para que API y web compartan el parser, la escritura de respuestas y el accept loop sin duplicar código ni añadir un framework.\n- `HttpServer<S>` recibe un handler sobre estado compartido: cada crate decide enrutamiento, autenticación y contenido.\n- `nano-dns-web` empezó como panel de solo lectura; en la Fase 13 añade mutación acotada al bloqueador, por lo que conserva la restricción loopback y añade un token por proceso para las peticiones `POST`.\n- El HTML se genera en el servidor con escape de todos los valores dinámicos (nombre de instancia, dominios, transportes) para evitar inyección de markup.\n- El panel reutiliza el mismo `Arc<dyn StatsSink>` que la API y el handler DNS, sin copias ni hilos adicionales.\n- Las respuestas usan `Content-Type` explícito y `X-Content-Type-Options: nosniff`; una conexión atiende una petición, con `GET` para consultas y `POST` para los controles incorporados en Fase 13.\n\n## Decisiones técnicas de la Fase 11\n\n- DoT y DoH usan los listeners nativos de `hickory-server` (`register_tls_listener_with_tls_config` y `register_https_listener`) con ALPN `dot` y `h2` respectivamente.\n- Los flags TLS/HTTPS de Hickory y la dependencia rustls están siempre disponibles; el arranque solo registra listeners TLS cuando `dot.enabled` o `doh.enabled` son `true`.\n- El material PEM se carga con `rustls`: se rechazan certificados vacíos, claves ilegibles y pares certificado/clave inválidos con errores claros antes de abrir sockets.\n- Hickory aplica la misma lista `allowed_networks` a UDP, TCP, DoT y DoH; la IP se toma siempre del peer del socket, nunca de cabeceras DNS ni HTTP.\n- DoT y DoH reutilizan `NanoRequestHandler` sin cambios: filtrado, caché, resolver, historial SQLite y estadísticas funcionan igual en los cuatro transportes.\n- Un timeout de handshake TLS acota los connection attempts lentos o maliciosos.\n- Las pruebas generan certificados autofirmados en tiempo de ejecución con `rcgen` (dev-dependency) y clientes TLS reales, sin guardar claves privadas en el repositorio.\n- Las pruebas usan puertos altos efímeros para no colisionar con los listeners fijos de otras suites.\n\n## Decisiones técnicas de la Fase 12\n\n- La validación DNSSEC se implementa en `nano-dns-resolver` y se activa con `resolver.dnssec = true`; `nano-dns-core` sigue sin depender de Hickory.\n- Se reutiliza `DnssecDnsHandle` de `hickory-net` con un `DnsHandle` propio que envía los mensajes por el transporte UDP/TCP existente del forwarder.\n- DNSSEC añade únicamente `hickory-net/dnssec-ring` y las utilidades de futures necesarias; el validador solo se construye cuando `resolver.dnssec = true`.\n- El validador sigue la cadena de confianza completa (DNSKEY, DS, RRSIG, NSEC/NSEC3) y rechaza respuestas bogus o sin prueba de insecurity con `SERVFAIL`.\n- El flag AD se activa solo cuando el resumen DNSSEC de las respuestas es `Secure`, de modo que los clientes distingan datos autenticados de datos reenviados sin validar.\n- `resolver.dnssec_trust_anchor` permite sustituir las anclas raíz por un archivo DNSKEY local, útil para pruebas y despliegues aislados.\n- DNSSEC solo se admite en modo forward; la combinación con recursive se rechaza en la validación de configuración.\n- Las pruebas usan un stub DNSSEC firmado en un puerto alto efímero, claves Ed25519 generadas en tiempo de ejecución y anclas temporales: no se guardan claves privadas en el repositorio.\n\n## Decisiones técnicas de la Fase 13\n\n- `nano-dns-core` define `BlockerControl` y tipos de snapshot sin dependencias nuevas; Hickory sigue encapsulado y el core sigue sin conocerlo.\n- `DomainBlocker` mantiene el flag de activación, las reglas añadidas en caliente y los contadores de bloqueo con `AtomicBool`, `RwLock` y `Mutex` estándar; no hay hilos de gestión ni asignaciones por consulta añadidas.\n- El dominio y la IP del cliente siguen viniendo del peer del socket DNS; el panel solo modifica el estado compartido del filtro, nunca la identidad de las consultas.\n- `blocker.enabled` es el estado inicial del bloqueador, no un interruptor de compilación: el bloqueador siempre se construye y el panel puede reactivarlo.\n- Toda mutación de reglas, toggle o recarga de listas invalida la caché de decisiones, de modo que el siguiente paquete DNS observe el cambio sin reiniciar.\n- Las listas siguen siendo locales: el endpoint de recarga vuelve a leer los archivos configurados y rechaza fuentes con esquema URL, sin descargas remotas.\n- `nano-dns-http` admite cuerpos pequeños de formulario con `Content-Length` acotado, decodificación `application/x-www-form-urlencoded` y respuestas `303 See Other` con `Location`.\n- El panel mantiene `bind()` como envoltorio compatible y añade `bind_with_blocker()`; el ejecutable conecta el mismo `Arc<dyn BlockerControl>` que usa el handler DNS.\n- El toggle es solo en memoria: no se escribe en `config/nano-dns.json` ni en la base de datos opcional, y se pierde al reiniciar.\n- Las rutas de mutación conservan la restricción loopback y requieren un token aleatorio por proceso renderizado en el HTML; las peticiones sin token se rechazan con `403`.\n- El HTML sigue escapando todos los valores dinámicos, incluidos dominios y nombres de listas gestionados desde la web.\n- Las pruebas cubren el cambio de comportamiento DNS en caliente, el body HTTP real, el token CSRF, las rutas sin bloqueador y el rechazo por peer no loopback, usando puertos altos efímeros.\n\n## Verificación\n\n```powershell\ncargo fmt --all -- --check\ncargo check --workspace\ncargo test --workspace\ncargo run -p nano-dns -- --config config/nano-dns.json --check-config\n```\n\nNo hay matrices de features que verificar: una sola combinación de compilación cubre todas las capacidades. Los tests de integración de DoT/DoH, DNSSEC, recursivo, SQLite y estadísticas se ejecutan siempre con `cargo test --workspace`.\n\n## Licencia\n\nMIT. Ver [LICENSE](LICENSE).\n",
+      "docs": [],
+      "metadataSource": null
+    },
+    {
+      "name": "NanoOS",
+      "url": "https://github.com/codigominimo/NanoOS",
+      "description": null,
+      "languages": {
+        "Rust": 1164252,
+        "PowerShell": 72453,
+        "Linker Script": 4142
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-23T18:25:26Z",
+      "updatedAt": "2026-12-23T18:42:14Z",
+      "pushedAt": "2026-12-25T21:45:02Z",
+      "commits": [
+        {
+          "sha": "3d58b94dbf746c52018e721bf20cf061f0737a64",
+          "message": "Merge pull request #7 from codigominimo/phase30-update",
+          "date": "2026-12-25T21:44:58Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/3d58b94dbf746c52018e721bf20cf061f0737a64"
+        },
+        {
+          "sha": "65db97010d419e2bcc9ec3ec3c8f5363e81200e3",
+          "message": "Merge pull request #6 from codigominimo/phase29-packages",
+          "date": "2026-12-25T21:44:20Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/65db97010d419e2bcc9ec3ec3c8f5363e81200e3"
+        },
+        {
+          "sha": "6368ffaf245cadde45cca94e70a13cd8a73dc227",
+          "message": "Merge pull request #5 from codigominimo/phase28-signing",
+          "date": "2026-12-25T21:43:49Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/6368ffaf245cadde45cca94e70a13cd8a73dc227"
+        },
+        {
+          "sha": "4e9363adf1f060a253d50f074c3812afbef656f6",
+          "message": "Phase 30: A/B updates of an installed disk with manual rollback",
+          "date": "2026-12-25T21:41:27Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/4e9363adf1f060a253d50f074c3812afbef656f6"
+        },
+        {
+          "sha": "725d394d87465ce5405c9b598a43e68a0f686d91",
+          "message": "Phase 29: signed local packages for tool modules",
+          "date": "2026-12-25T21:31:41Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/725d394d87465ce5405c9b598a43e68a0f686d91"
+        },
+        {
+          "sha": "d10bb0094dcdef2c8a1c7465d36045e86beed92f",
+          "message": "Phase 28: load only Ed25519-signed modules",
+          "date": "2026-12-25T21:19:33Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/d10bb0094dcdef2c8a1c7465d36045e86beed92f"
+        },
+        {
+          "sha": "1b463b5a79704f16d880b59e66d2ac961b50065d",
+          "message": "Merge pull request #4 from codigominimo/phase27-loader",
+          "date": "2026-12-25T21:09:30Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/1b463b5a79704f16d880b59e66d2ac961b50065d"
+        },
+        {
+          "sha": "4db31b76dc0b90d7321874caf12e0be6e1826c06",
+          "message": "README: describe the project in Spanish, with roadmap and limitations",
+          "date": "2026-12-25T21:08:22Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/4db31b76dc0b90d7321874caf12e0be6e1826c06"
+        },
+        {
+          "sha": "d55e75d0663f1fae377d1e9f155e9a4da9cfa448",
+          "message": "Merge pull request #3 from codigominimo/phase27-loader",
+          "date": "2026-12-25T21:05:37Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/d55e75d0663f1fae377d1e9f155e9a4da9cfa448"
+        },
+        {
+          "sha": "49fcb0a2e3a51cad8da562e748578cc24de26835",
+          "message": "Phase 27: loadable desktop module behind a versioned ABI",
+          "date": "2026-12-25T21:01:25Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/49fcb0a2e3a51cad8da562e748578cc24de26835"
+        },
+        {
+          "sha": "a28785a1acacee935bcf986fda300cb5403fb2b5",
+          "message": "Merge pull request #2 from codigominimo/phase26-installer",
+          "date": "2026-12-25T20:38:35Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/a28785a1acacee935bcf986fda300cb5403fb2b5"
+        },
+        {
+          "sha": "4684b5a0bce68e6a1c419306feb9e43c5c216837",
+          "message": "Phase 26: disk installer and persisted module selection",
+          "date": "2026-12-25T20:35:52Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/4684b5a0bce68e6a1c419306feb9e43c5c216837"
+        },
+        {
+          "sha": "02e879fff8d0ca47ad3a8e373f02e6925114af00",
+          "message": "Merge pull request #1 from codigominimo/phase25-modules",
+          "date": "2026-12-25T20:23:30Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/02e879fff8d0ca47ad3a8e373f02e6925114af00"
+        },
+        {
+          "sha": "17ea8989e9cd32095e1353f6c1fa036d4f2378cb",
+          "message": "Phase 25: PCI detection, module manifests and the desktop macromodule",
+          "date": "2026-12-25T20:21:47Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/17ea8989e9cd32095e1353f6c1fa036d4f2378cb"
+        },
+        {
+          "sha": "e1455ba3156fe6b42ba9b2d7dfa8a3fe337ec148",
+          "message": "Phase 24: pipe2, resizable pipe rings, pooled epoll interests and select aliases",
+          "date": "2026-12-25T19:25:06Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/e1455ba3156fe6b42ba9b2d7dfa8a3fe337ec148"
+        },
+        {
+          "sha": "fb40c931d1a95f8ff138bc22f094d19c32ae2f0c",
+          "message": "Phase 23: select fd-set bitmaps and epoll ET/ONESHOT modes",
+          "date": "2026-12-25T18:42:48Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/fb40c931d1a95f8ff138bc22f094d19c32ae2f0c"
+        },
+        {
+          "sha": "739341635e6cab59074d46288a3f46b76468ce60",
+          "message": "Phase 22: epoll readiness objects over files and pipes",
+          "date": "2026-12-24T10:22:38Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/739341635e6cab59074d46288a3f46b76468ce60"
+        },
+        {
+          "sha": "83336ce16262d80b60b568f3f0bcb23aced948b7",
+          "message": "Phase 21: poll readiness multiplexing for files and pipes",
+          "date": "2026-12-24T09:47:00Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/83336ce16262d80b60b568f3f0bcb23aced948b7"
+        },
+        {
+          "sha": "0b3ee586de535e676e3f41cd9184b1ed46461167",
+          "message": "Phase 20: anonymous pipes with blocking/nonblocking byte rings",
+          "date": "2026-12-23T18:42:04Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/0b3ee586de535e676e3f41cd9184b1ed46461167"
+        },
+        {
+          "sha": "d7fd55d6c6cd67df09e0b5f0a8dc78f218507109",
+          "message": "Initial commit",
+          "date": "2026-12-23T18:25:28Z",
+          "url": "https://github.com/codigominimo/NanoOS/commit/d7fd55d6c6cd67df09e0b5f0a8dc78f218507109"
+        }
+      ],
+      "releases": [],
+      "readme": "# Nano OS\n\nSistema operativo propio, mínimo y modular, escrito en Rust. Arranca sobre el\nhardware sin Linux, libc ni entorno alojado: cada kernel es una imagen ELF\n`no_std` que el firmware carga mediante un cargador de arranque pequeño\n(Limine).\n\nEs un proyecto en desarrollo que hoy se prueba **solo en QEMU**. No está listo\npara hardware real ni para datos que importen.\n\n## Contenido\n\n- [Principios](#principios)\n- [Ediciones](#ediciones)\n- [Qué hace hoy](#qué-hace-hoy)\n- [Módulos](#módulos)\n- [Requisitos](#requisitos)\n- [Inicio rápido](#inicio-rápido)\n- [Instalar en un disco](#instalar-en-un-disco)\n- [Consola](#consola)\n- [Pruebas](#pruebas)\n- [Estructura del repositorio](#estructura-del-repositorio)\n- [Tamaños medidos](#tamaños-medidos)\n- [Hoja de ruta](#hoja-de-ruta)\n- [Limitaciones](#limitaciones)\n\n## Principios\n\n- **Base pequeña.** Las capacidades se añaden como módulos según el equipo y el\n  uso, en lugar de venir todas fijas.\n- **Sin dependencias externas.** No hay crates de terceros; hasta las imágenes\n  ISO y FAT16 las genera una herramienta propia. Solo se incluyen los binarios\n  del cargador Limine.\n- **Modelo híbrido.** Los servicios tienden a ser procesos; los controladores se\n  quedan en el kernel cuando está justificado.\n- **Medir antes de afirmar.** Tamaños, memoria y arranque se comprueban en\n  ejecución, y cada capacidad tiene pruebas automáticas.\n\n## Ediciones\n\n| | Legacy | Modern |\n|---|---|---|\n| Arquitectura | i686, 32 bits | x86-64 |\n| Arranque | BIOS (Multiboot2) | BIOS y UEFI (protocolo Limine) |\n| Pantalla | Texto VGA | Framebuffer lineal, con escritorio opcional |\n| Paginación | PAE | 4 niveles |\n| Imagen | `NanoOS-Legacy.iso` | `NanoOS-Modern.iso`, `NanoOS-Installer.iso` |\n| Instalación en disco | No | Sí (el disco instalado arranca por UEFI) |\n| Módulos cargables | No | Sí |\n\nLas dos comparten el núcleo (`kernel/core`), la consola y las llamadas al\nsistema.\n\n## Qué hace hoy\n\n**Kernel**\n\n- Gestor de marcos de 4 KiB, paginación y heap del kernel.\n- Interrupciones con PIC/PIT o APIC/IOAPIC y temporizador a 100 Hz.\n- Planificador round-robin con tareas, colas de espera, temporizadores, mutex\n  con suspensión y recogida de procesos huérfanos.\n- Consola serie COM1 (115200 8N1), que es el canal de diagnóstico de referencia.\n\n**Procesos en modo usuario**\n\n- Programas ELF en anillo 3 con protección W^X, pila no ejecutable y página de\n  guarda.\n- 54 llamadas al sistema por `int 0x80`: `spawn`, `fork`, `exec`, `wait`,\n  archivos, descriptores compartidos, `dup`/`fcntl`, tuberías anónimas,\n  `poll`, `epoll`, `select` y `brk`.\n\n**Archivos y persistencia**\n\n- Initrd de solo lectura con los programas incluidos.\n- Sistema de archivos en memoria (`tmpfs`) con directorios, permisos, montajes e\n  instantáneas.\n- Almacén persistente de instantáneas con nombre en disco ATA, con CRC32 y\n  superbloque de respaldo.\n\n**Dispositivos e interfaz**\n\n- Detección de hardware PCI.\n- Teclado y ratón PS/2, reloj de tiempo real.\n- Disco ATA (PIO, canal primario, maestro).\n- Escritorio con ventanas, puntero, foco y editor de línea (solo Modern).\n\n## Módulos\n\nEl kernel elige los módulos según el hardware que encuentra. Cada uno se\ndescribe con un manifiesto de texto (`modules/*.nmod`) que declara versión,\narquitecturas, dependencias, capacidades que ofrece y requiere, y si puede\ndescargarse.\n\n| Módulo | Tipo | Función |\n|---|---|---|\n| `base.platform` | base | Interrupciones, temporizador, memoria y puentes PCI |\n| `base.video` | base | Consola de arranque |\n| `drv.ps2-input` | controlador | Teclado y ratón PS/2 |\n| `drv.ata-pio` | controlador | Disco ATA |\n| `core.store` | núcleo | Instantáneas persistentes |\n| `desktop.windows` | servicio | Ventanas y puntero sobre el framebuffer |\n| `desktop` | macromódulo | Perfil de escritorio gráfico |\n\n```text\nnano> hw\nnano> modules\nnano> module info desktop\nnano> module remove desktop\nnano> module install desktop\n```\n\nEl perfil inicial se elige en la línea de órdenes del kernel\n(`nano.macros=desktop`). En un disco instalado, la selección se guarda y se\nmantiene entre reinicios.\n\n`desktop.windows` es el único módulo cuyo código vive **fuera de la imagen del\nkernel**: está en `DESKTOP.NKO`, se carga al activarlo y se libera al quitarlo.\nHabla con el kernel mediante una ABI versionada (`kernel/module/src/abi.rs`). El\nresto de módulos siguen enlazados en el kernel.\n\nEl kernel solo carga módulos con una firma Ed25519 válida. La primera\ncompilación genera una clave de desarrollo en `keys/` (fuera de git); un kernel\nsolo acepta los módulos firmados con la clave con la que se compiló.\n\n### Paquetes locales\n\nUn paquete (`.npk`) añade un módulo `tool.*` que no viene en la imagen. Va\nfirmado y se copia a un disco ya instalado:\n\n```powershell\ntarget\\release\\nano-image-builder.exe add-package $disk dist\\packages\\tool.crc32.npk\n```\n\n```text\nnano> module install tool.crc32\nnano> run tool.crc32 123456789\n```\n\n## Requisitos\n\n- Windows 10/11 con PowerShell 5.1 o posterior (el anfitrión probado).\n- [Rustup](https://rustup.rs). La herramienta fijada en `rust-toolchain.toml`\n  (`nightly-2026-12-01` con `rust-src`) se instala sola.\n- QEMU 9 o posterior (probado con 11.1.0).\n\nNo hace falta compilador cruzado, GRUB, xorriso ni otras utilidades de imagen.\n\nQEMU se busca en este orden: `-QemuDir`, `$env:QEMU_DIR`,\n`%USERPROFILE%\\scoop\\apps\\qemu\\current`, `C:\\Program Files\\qemu` y `PATH`.\n\n## Inicio rápido\n\nCompilar los kernels, los programas, el módulo y las ISO (quedan en `dist/`):\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/build.ps1\n```\n\nArrancar Modern con BIOS:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition modern\n```\n\nArrancar Modern con UEFI:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition modern -Firmware uefi\n```\n\nArrancar Legacy:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition legacy\n```\n\nLa consola serie queda conectada al terminal desde el que se lanza; también se\npuede escribir en la ventana de QEMU.\n\nPara probar la persistencia, crea un disco vacío de 2 MiB:\n\n```powershell\n$disk = \"$env:TEMP\\nano-os-disk.img\"; $f = [IO.File]::Create($disk); $f.SetLength(2MB); $f.Close()\n```\n\nY arranca con él:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition modern -DiskPath $disk\n```\n\n```text\nnano> store format\nnano> tmpfs write /notas hola\nnano> store save primera\nnano> store list\n```\n\nTras reiniciar con el mismo disco, `store load primera` recupera los archivos.\n\n## Instalar en un disco\n\n> `install disk erase` **borra el disco**. Usa una imagen de prueba.\n\nCrea un disco de 32 MiB (el mínimo son 20 MiB):\n\n```powershell\n$disk = \"$env:TEMP\\nano-os-instalado.img\"; $f = [IO.File]::Create($disk); $f.SetLength(32MB); $f.Close()\n```\n\nArranca el instalador:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition modern -Installer -DiskPath $disk\n```\n\nEn la consola, ejecuta `install disk erase`. Después arranca solo desde el\ndisco:\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/run-qemu.ps1 -Edition modern -Firmware uefi -NoCdrom -DiskPath $disk\n```\n\nEl disco queda con una partición de arranque FAT16 y una de datos que contiene\nel almacén, la selección de módulos, el archivo del escritorio y los paquetes.\n\n### Actualizar y volver atrás\n\nEl disco tiene sitio para dos sistemas. Arrancando el instalador de una versión\nnueva, `install disk update` la escribe junto a la actual y la activa,\n**conservando los datos**. Si no convence, `install rollback` vuelve a la\nanterior (desde el propio sistema o desde el instalador) e `install status`\nmuestra cuál está activa. La vuelta atrás es manual.\n\n## Consola\n\n| Grupo | Órdenes |\n|---|---|\n| Sistema | `help`, `info`, `cpu`, `mem`, `frames`, `paging`, `heap`, `tasks`, `clock`, `uptime`, `ticks` |\n| Hardware y módulos | `hw`, `modules`, `module info\\|install\\|remove\\|start\\|stop NOMBRE`, `install disk erase\\|update`, `install status\\|rollback` |\n| Entrada y pantalla | `display`, `keyboard`, `input`, `mouse`, `gui` |\n| Archivos | `ramfs`, `tmpfs [status\\|write RUTA TEXTO\\|read RUTA\\|rm RUTA]`, `mounts`, `snapshot [status\\|save\\|restore\\|discard]` |\n| Persistencia | `store [status\\|list\\|format\\|save N\\|load N\\|verify N\\|delete N]` |\n| Paquetes | `run NOMBRE TEXTO` |\n| Pruebas y control | `user`, `selftest`, `alloc`, `yield`, `sleep`, `exit` |\n\n## Pruebas\n\nBatería completa (compila y arranca QEMU sin ventana):\n\n```powershell\npowershell -ExecutionPolicy Bypass -File scripts/test.ps1\n```\n\nRecorre las dos ediciones con BIOS y UEFI: autodiagnóstico del kernel, teclado y\nratón, gestión de módulos, persistencia entre reinicios, discos dañados,\ninstalación y arranque desde el disco instalado, y rechazo de un módulo\nalterado. Con `-SkipBuild` usa las ISO ya compiladas.\n\nPruebas que se ejecutan en el anfitrión:\n\n```powershell\ncargo test -p nano-module -p nano-image-builder --release\n```\n\n## Estructura del repositorio\n\n| Ruta | Contenido |\n|---|---|\n| `kernel/core/` | Núcleo: memoria, interrupciones, tareas, procesos, archivos, controladores y cargador de módulos |\n| `kernel/legacy/`, `kernel/modern/` | Punto de entrada de cada edición |\n| `kernel/module/` | Manifiestos, registro de módulos, ABI y formatos; portable y probado en el anfitrión |\n| `kernel/desktop/` | Gestor de ventanas, compilado como módulo cargable |\n| `kernel/tool-crc32/` | Herramienta de ejemplo que se distribuye como paquete |\n| `kernel/user/` | Programas de anillo 3 |\n| `modules/` | Manifiestos `.nmod` |\n| `boot/` | Limine y su configuración |\n| `tools/image-builder/` | Genera las ISO y empaqueta módulos |\n| `scripts/` | Compilar, ejecutar y probar |\n| `docs/` | [Arquitectura](docs/architecture.md) e informes de desarrollo |\n\n## Tamaños medidos\n\nCompilación `release`:\n\n| Elemento | Bytes |\n|---|---:|\n| Kernel x86-64 | 422 168 |\n| Kernel i686 | 379 528 |\n| Módulo del escritorio | 19 104 |\n| `NanoOS-Modern.iso` | 9 574 400 |\n| `NanoOS-Installer.iso` | 26 351 616 |\n\nEn memoria, el escritorio ocupa 40 KiB del módulo más 16 KiB de pila de su\ntarea; quitarlo los libera.\n\n## Hoja de ruta\n\nLo que sigue son **planes**, no funciones existentes. El orden pone el\nalmacenamiento y la firma antes de la red: sin ellos no se puede instalar \"solo\nlo necesario\" desde fuera de la imagen.\n\n1. **Paquetes.** Instalarlos desde dentro del sistema, actualizarlos y aislar\n   su código.\n2. **Recuperación automática.** Volver sola a la versión anterior si la nueva\n   no llega a arrancar.\n3. **Más hardware.** AHCI y virtio para disco y red.\n4. **Red y perfil `server`.** IPv4, UDP, TCP y un servidor HTTP fuera del\n   kernel; TLS después.\n5. **Perfil `ai`.** Inferencia de un modelo pequeño en modo usuario, dentro de un\n   presupuesto de memoria medido.\n6. **Otras plataformas.** AArch64 y RISC-V; un perfil reducido o terminal remoto\n   para ESP32.\n\nTrabajo pendiente en lo que ya existe:\n\n- **Almacenamiento:** un sistema de archivos persistente y diario o copia en\n  escritura.\n- **Procesos:** señales, control de trabajos, sockets y `fork` con copia en\n  escritura.\n- **Módulos:** separar los controladores del kernel, con comunicación y\n  aislamiento definidos.\n- **Interfaz:** ventanas superpuestas y arrastrables y widgets.\n- **Plataforma:** pruebas en hardware real y con Secure Boot.\n\n## Limitaciones\n\n- Solo probado en QEMU (emulación TCG); sin hardware real, USB ni Secure Boot.\n- Los módulos van firmados, pero **el kernel y el cargador no se verifican**:\n  quien pueda reescribir la partición de arranque puede sustituirlos.\n- La clave de firma es de desarrollo, sin rotación ni revocación.\n- El módulo del escritorio corre en anillo 0, sin aislamiento.\n- No hay red.\n- El almacenamiento usa un único disco ATA; el almacén tiene 8 huecos de hasta\n  160 KiB.\n- `tmpfs` vive en memoria (archivos de hasta 64 KiB); solo perdura lo que se\n  guarda en el almacén.\n- Límites fijos: 8 tareas, 8 descriptores por tarea y 2 MiB de espacio de\n  usuario.\n- Las llamadas al sistema todavía no tienen número de versión.\n\n## Licencia\n\n[MIT](LICENSE). Los binarios de Limine en `boot/limine/` mantienen su propia\nlicencia (BSD de 2 cláusulas).\n",
+      "docs": [
+        "docs/architecture.md",
+        "docs/phase1-report.md",
+        "docs/phase10-report.md",
+        "docs/phase11-report.md",
+        "docs/phase12-report.md",
+        "docs/phase13-report.md",
+        "docs/phase14-report.md",
+        "docs/phase15-report.md",
+        "docs/phase16-report.md",
+        "docs/phase17-report.md",
+        "docs/phase18-report.md",
+        "docs/phase19-report.md",
+        "docs/phase2-report.md",
+        "docs/phase20-report.md",
+        "docs/phase21-report.md",
+        "docs/phase22-report.md",
+        "docs/phase23-report.md",
+        "docs/phase24-report.md",
+        "docs/phase25-report.md",
+        "docs/phase26-report.md",
+        "docs/phase27-report.md",
+        "docs/phase28-report.md",
+        "docs/phase29-report.md",
+        "docs/phase3-report.md",
+        "docs/phase30-report.md",
+        "docs/phase4-report.md",
+        "docs/phase5-report.md",
+        "docs/phase6-report.md",
+        "docs/phase7-report.md",
+        "docs/phase8-report.md",
+        "docs/phase9-report.md"
+      ],
+      "metadataSource": null
+    },
+    {
+      "name": "NanoRemoteDesktop",
+      "url": "https://github.com/codigominimo/NanoRemoteDesktop",
+      "description": "Panel web ligero para monitorizar y gestionar servicios, desplegar aplicaciones y acceder de forma remota a los equipos mediante escritorio o terminal.",
+      "languages": {
+        "Rust": 184822,
+        "HTML": 84878,
+        "CSS": 5559
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-26T10:55:44Z",
+      "updatedAt": "2026-11-26T22:30:28Z",
+      "pushedAt": "2026-11-27T21:53:49Z",
+      "commits": [
+        {
+          "sha": "d0bb7a95ebe8b93159e5618c9d19b584da40592b",
+          "message": "Add size-optimized release profile and Linux service backend detection",
+          "date": "2026-11-26T23:08:40Z",
+          "url": "https://github.com/codigominimo/NanoRemoteDesktop/commit/d0bb7a95ebe8b93159e5618c9d19b584da40592b"
+        },
+        {
+          "sha": "6a5ebe7d7b15f40c955a6cad49e0e20657525f13",
+          "message": "Add settings page, DB-stored admin password, and remote catalog",
+          "date": "2026-11-26T22:31:12Z",
+          "url": "https://github.com/codigominimo/NanoRemoteDesktop/commit/6a5ebe7d7b15f40c955a6cad49e0e20657525f13"
+        },
+        {
+          "sha": "0e5891985e9296c40b14fbc11dd282c21ba95a56",
+          "message": "Add initial NanoRemoteDesktop app, web UI, remote access, and README",
+          "date": "2026-11-26T21:50:03Z",
+          "url": "https://github.com/codigominimo/NanoRemoteDesktop/commit/0e5891985e9296c40b14fbc11dd282c21ba95a56"
+        },
+        {
+          "sha": "4d50a241f81704d6ace57cbce912d07fb2871626",
+          "message": "Initial commit",
+          "date": "2026-11-26T10:55:45Z",
+          "url": "https://github.com/codigominimo/NanoRemoteDesktop/commit/4d50a241f81704d6ace57cbce912d07fb2871626"
+        }
+      ],
+      "releases": [],
+      "readme": "# NanoRemoteDesktop\n\nNanoRemoteDesktop es una herramienta ligera para administrar y vigilar equipos y servicios desde una página web.\n\nSu objetivo es reunir en un solo lugar lo necesario para ver el estado de tus servicios, gestionarlos y acceder de forma remota al equipo, sin depender de soluciones externas.\n\n## ¿Para qué sirve?\n\n- **Ver el estado de tus servicios** desde un panel web claro y sencillo.\n- **Administrar servicios**: iniciarlos, detenerlos, revisarlos y mantener un historial reciente de su estado.\n- **Acceder de forma remota** al equipo cuando lo necesites:\n  - **Escritorio remoto** en equipos con entorno gráfico.\n  - **Terminal web** en equipos sin escritorio, como servidores.\n- **Desplegar o actualizar servicios** desde la propia interfaz web.\n- **Centralizar la administración** en un solo programa fácil de instalar y usar.\n\n## ¿Qué incluye?\n\n- **Panel web** con acceso protegido por usuario y contraseña.\n- **Sección de servicios** para consultar y gestionar los servicios configurados.\n- **Sección de acceso remoto** para trabajar sobre el equipo desde el navegador.\n- **Historial de estado** para saber cómo se han comportado los servicios en los últimos días.\n- **Configuración sencilla** para adaptarlo a cada equipo.\n\n## ¿A quién le puede servir?\n\n- A quien necesita **vigilar servicios** en un equipo o servidor.\n- A quien quiere **resolver incidencias a distancia** sin instalar varias herramientas.\n- A quien busca una solución **simple y ligera** para administración remota básica.\n\n## Licencia\n\nEste proyecto se distribuye bajo la licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más información.\n",
+      "docs": [],
+      "metadataSource": null
+    },
+    {
+      "name": "PicoWatch",
+      "url": "https://github.com/codigominimo/PicoWatch",
+      "description": null,
+      "languages": {
+        "Rust": 179635,
+        "PowerShell": 8840
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-19T22:00:52Z",
+      "updatedAt": "2026-11-19T22:31:57Z",
+      "pushedAt": "2026-11-19T23:47:08Z",
+      "commits": [
+        {
+          "sha": "255f7c64d5dfadf5d6e303ed8998bd1c83ac25b7",
+          "message": "Fase 9: prueba de los controles de teclado del panel",
+          "date": "2026-11-19T23:44:54Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/255f7c64d5dfadf5d6e303ed8998bd1c83ac25b7"
+        },
+        {
+          "sha": "b4e164fca37c21f4d8c84429003d0c8bd138e5d1",
+          "message": "Fase 9: panel interactivo con ratatui y graficas por defecto",
+          "date": "2026-11-19T23:42:26Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/b4e164fca37c21f4d8c84429003d0c8bd138e5d1"
+        },
+        {
+          "sha": "0ccfb20229080627519b23f36dcf967ec740edbd",
+          "message": "Fase 8: CPU por nucleo y por proceso en Windows sin dependencias",
+          "date": "2026-11-19T23:17:39Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/0ccfb20229080627519b23f36dcf967ec740edbd"
+        },
+        {
+          "sha": "e6d5d0b48b8089f47609b050031b6f8f09f4803b",
+          "message": "Fase 7: benchmarking automatizado y optimizaciones medidas",
+          "date": "2026-11-19T23:04:30Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/e6d5d0b48b8089f47609b050031b6f8f09f4803b"
+        },
+        {
+          "sha": "7aea8aa1d3dbd7d1432b247b9eca53a6c7963119",
+          "message": "Fase 6: salida JSON global sin dependencias",
+          "date": "2026-11-19T22:57:40Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/7aea8aa1d3dbd7d1432b247b9eca53a6c7963119"
+        },
+        {
+          "sha": "ecd2e668aa07cec4054046bfc1ef9a5ebe448769",
+          "message": "Fase 5: configuracion, historial y alertas sin dependencias",
+          "date": "2026-11-19T22:49:14Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/ecd2e668aa07cec4054046bfc1ef9a5ebe448769"
+        },
+        {
+          "sha": "83c4bb9bbf125f391d98418f05ff680a414b6071",
+          "message": "Fase 4: colector de procesos y watchdog multiplataforma",
+          "date": "2026-11-19T22:40:12Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/83c4bb9bbf125f391d98418f05ff680a414b6071"
+        },
+        {
+          "sha": "c91d0a1610744b410c316d3b48bc5c226d636a98",
+          "message": "Fases 1-3: CLI, colectores multiplataforma y compilacion optimizada",
+          "date": "2026-11-19T22:31:46Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/c91d0a1610744b410c316d3b48bc5c226d636a98"
+        },
+        {
+          "sha": "514f487cdad25bac142c7572e7ed60252a3e2ce7",
+          "message": "Initial commit",
+          "date": "2026-11-19T22:00:53Z",
+          "url": "https://github.com/codigominimo/PicoWatch/commit/514f487cdad25bac142c7572e7ed60252a3e2ce7"
+        }
+      ],
+      "releases": [],
+      "readme": "# PicoWatch\n\nMonitor de sistemas extremadamente ligero, escrito en Rust estable. Funciona en **Windows y Linux**, en **x86 y ARM**. Al ejecutarlo sin argumentos abre un **panel interactivo con gráficas**; los comandos de texto y JSON siguen disponibles para guiones.\n\n**Estado:** Fase 9 completada (interfaz TUI con ratatui). 101 pruebas unitarias en verde. Los colectores y la CLI siguen sin dependencias; el panel añade dos crates (§3).\n\n---\n\n## 1. Filosofía y decisiones de diseño\n\n| Principio | Decisión concreta |\n| --- | --- |\n| Tamaño mínimo | `opt-level = \"z\"`, LTO, una unidad de código y `strip`. |\n| RAM mínima | Sin runtimes ni hilos; un solo bloqueo de `stdout` por comando. El TUI mantiene 60 muestras por gráfica (~2 KB). |\n| CPU en reposo | Todo es síncrono; `watch` y el TUI duermen entre muestras y no crean hilos. |\n| Dependencias | Colectores, CLI, JSON y watchdog: sólo `std` + FFI directa. El panel usa `ratatui` y `crossterm` (§3). |\n| Seguridad | Se conserva PIE/RELRO; no se usa `-no-pie` para ahorrar unos bytes. |\n| Simplicidad | Sin `unwrap` en producción, sin estado global. El `unsafe` se limita a FFI justificada. |\n| Portabilidad | Rust 1.74 (MSRV de ratatui); siete objetivos verificados (§4). |\n\n`panic = \"abort\"` reduce el binario y es seguro aquí porque no hay recursos que deban liberarse mediante desenrollado. Los errores de E/S se propagan y se informan por `stderr` con códigos de salida distintos.\n\n### Matriz de plataformas\n\n| Sistema | Arquitecturas | Backend | Limitación |\n| --- | --- | --- | --- |\n| Linux | x86_64, i686, aarch64, armv7 | `/proc`, `/sys`, `statvfs`, `sysconf` | Ninguna de las métricas implementadas. |\n| Windows | x86_64, i686, aarch64 | `kernel32`, `iphlpapi`, `ntdll`, Toolhelp32 | Sin sensores térmicos: la única fuente es WMI/COM. `temperature` informa «sin sensores disponibles» y `status` omite la sección de alertas térmicas. |\n\nEn Windows **sí** se ofrece el desglose de CPU por núcleo y por proceso (Fase 8): `GetSystemTimes` sólo da el agregado, así que los núcleos se leen con la clase 8 de `NtQuerySystemInformation` (`winternl.h`, estable desde Windows NT) y el tiempo por proceso con `GetProcessTimes`, tomando dos muestras como en Linux. No se usa PDH: añadiría un query, rutas de contador sensibles al idioma y aritmética de coma flotante. El porcentaje de proceso es relativo a un núcleo, igual que en `top`. Para la temperatura no existe API ligera equivalente a sysfs: WMI/COM exigiría cientos de líneas y una dependencia de runtime que no se puede validar en este entorno, así que se devuelve una lista vacía en lugar de un error.\n\n---\n\n## 2. Arquitectura\n\n```text\npicowatch/\n├── Cargo.toml\n├── bench/\n│   ├── measure.ps1        # tamaño y dependencias de los 7 objetivos\n│   └── bench.ps1          # arranque, RAM, CPU y tiempos por comando (Windows)\n├── src/\n│   ├── main.rs            # punto de entrada, códigos de salida\n│   ├── alerts/\n│   │   └── mod.rs         # evaluate() puro de umbrales\n│   ├── cli/\n│   │   └── mod.rs         # Command, ParseError, parse() puro y testeable\n│   ├── collectors/\n│   │   ├── mod.rs\n│   │   ├── cpu.rs         # /proc/stat | GetSystemTimes + NtQuerySystemInformation\n│   │   ├── memory.rs      # /proc/meminfo | GlobalMemoryStatusEx\n│   │   ├── disk.rs        # statvfs | GetDiskFreeSpaceExW\n│   │   ├── temperature.rs # /sys/class/thermal (sysfs); vacío en Windows\n│   │   ├── network.rs     # /proc/net/dev | GetIfTable\n│   │   └── processes.rs   # /proc/[pid]/stat | Toolhelp32 + GetProcessTimes\n│   ├── config/\n│   │   └── mod.rs         # clave=valor, rutas por plataforma\n│   ├── core/\n│   │   └── mod.rs         # NAME, VERSION (constantes compile-time)\n│   ├── output/\n│   │   ├── mod.rs\n│   │   ├── json.rs        # escritor JSON mínimo + StatusView\n│   │   └── terminal.rs    # funciones Write genérico para todos los comandos\n│   ├── platform/\n│   │   ├── mod.rs\n│   │   └── windows.rs     # FFI a kernel32, iphlpapi, ntdll y Toolhelp32 (cfg windows)\n│   ├── storage/\n│   │   └── mod.rs         # historial TSV acotado\n│   ├── tui/\n│   │   └── mod.rs         # panel ratatui: gauges, sparklines, barras y tabla\n│   └── watchdog/\n│       └── mod.rs         # diff() puro + bucle run() con E/S inyectada\n└── README.md\n```\n\nResponsabilidades:\n\n- **`cli`** son funciones puras sobre iteradores de `OsStr`: no leen `std::env` y se prueban sin efectos laterales. `parse` devuelve comando + argumentos + el flag `--json` (que admite antes o después del comando); `parse_watch`, `parse_config` y `parse_history` validan las opciones.\n- **`collectors`** separa el parseo puro (`parse_snapshot`, `parse_meminfo`, `parse_temperature`, `parse_netdev`, `parse_stat`) de la lectura del sistema. Las pruebas usan texto sintético y funcionan en cualquier host. Los porcentajes usan enteros en centésimas (`basis_points`), sin `f64`.\n- **`config`** parsea `clave=valor` con `parse()` puro; `load()` usa los valores por defecto si no hay archivo. La ruta depende de `APPDATA` (Windows) o `XDG_CONFIG_HOME`/`HOME` (Linux), con retroceso al directorio actual.\n- **`storage`** guarda el historial en TSV, con `format_line`/`parse_line` puros y `append` acotado a `history_max` líneas. Una línea corrupta se ignora sin bloquear las muestras nuevas.\n- **`alerts`** es una función pura que compara métricas con umbrales; no imprime ni lee archivos.\n- **`watchdog`** calcula eventos con `observed` + `diff` sobre mapas ordenados; `run` recibe la lectura, el reposo y el emisor de eventos como closures, así que las pruebas no duermen ni necesitan procesos reales, y el mismo bucle sirve para texto y para JSON.\n- **`platform`** concentra todo el código Windows específico. En Linux los colectores leen directamente con `std::fs`.\n- **`output::terminal`** y **`output::json`** reciben `&mut impl Write`, así que las pruebas usan `Vec<u8>` y `main` hace un único `lock()` de `stdout`. El escritor JSON escapa cadenas y emite porcentajes como enteros; no usa `serde`.\n- **`tui`** es el único módulo con dependencias externas. `App` concentra el estado de la pantalla (última muestra, históricos acotados, intervalo y pausa); `run` activa la pantalla alternativa, dibuja, sondea eventos 100 ms y restaura la terminal con un guardián `Drop`. Las pruebas dibujan con `TestBackend`, sin terminal real.\n- **`main`** decide el código de salida: `0` éxito, `1` error de E/S, `2` error de sintaxis. Con `tui` activo toma posesión de la terminal antes de bloquear `stdout`.\n\n---\n\n## 3. Dependencias y uso de `unsafe`\n\n**Dependencias externas: 2 directas** (`ratatui 0.29`, `crossterm 0.28`) en los siete objetivos. Hasta la Fase 8 eran cero; la Fase 9 las incorpora de forma explícita para no reescribir un motor de terminal, y documenta el coste medido en §6.\n\n| Alternativa descartada | Problema que resolvía | Por qué no se usa |\n| --- | --- | --- |\n| `clap` | Parseo de CLI | Cientos de KiB y asignaciones para comandos fijos. |\n| `serde` / `serde_json` | Salida JSON | Se resolvió en la Fase 6 con `output::json`: ~7-12 KB frente a cientos de KiB. |\n| `sysinfo` | Métricas del sistema | Arrastre de dependencias y allocations; `/proc`, `/sys` y la API nativa se usan directamente. |\n| `libc` | Llamadas al sistema | Añadiría un crate y una capa que no evita declarar las estructuras (`statvfs`, `PROCESSENTRY32W`) ni las funciones de Windows. Se declaran las catorce funciones necesarias. |\n| `anyhow` / `thiserror` | Errores | Un enum de dos variantes y `From` bastan. |\n| Dibujar la TUI con `std` | Panel con gráficas | Escapes ANSI, layouts, tablas, UTF-8 y eventos de teclado multiplataforma son cientos de líneas frágiles; ratatui + crossterm cuestan ~204 KB (Windows x64) y son la única dependencia nueva. |\n\nLas funciones declaradas mediante FFI son `GetSystemTimes`, `GetProcessTimes`, `GlobalMemoryStatusEx`, `GetDiskFreeSpaceExW`, `GetIfTable`, `CreateToolhelp32Snapshot`, `Process32FirstW`, `Process32NextW`, `OpenProcess`, `K32GetProcessMemoryInfo`, `CloseHandle` y `NtQuerySystemInformation` (Windows), y `statvfs` y `sysconf` (Linux). Todas son API del sistema: no se añade ninguna DLL externa. `std` no expone estas métricas y la alternativa de lanzar `wmic`/`tasklist`/`df`/PowerShell sería lenta, dependiente de la configuración regional y frágil. Cada bloque `unsafe` está acompañado de un comentario `SAFETY`; no hay `unsafe` en el parseo ni en la lógica de presentación. Los handles se cierran siempre, incluso cuando falla alguna de las dos consultas por proceso, que comparten un único `OpenProcess`.\n\nCriterio para incorporar cualquier dependencia futura: describir el problema, demostrar que implementarlo directamente no es fiable, medir el incremento de binario y de RAM, y documentarlo aquí antes del `Cargo.toml`. La Fase 9 siguió exactamente ese criterio: el TUI se dibuja y se prueba con `TestBackend` antes de medir los siete binarios (§6). `cargo tree -e normal --depth 1` confirma que sólo hay dos dependencias directas.\n\n---\n\n## 4. Compilación\n\nPerfil de release:\n\n```toml\n[profile.release]\nopt-level = \"z\"\nlto = true\ncodegen-units = 1\npanic = \"abort\"\nstrip = true\n```\n\nObjetivos verificados (todos compilan y enlazan):\n\n| Sistema | Triple Cargo | Enlazador |\n| --- | --- | --- |\n| Windows x64 | `x86_64-pc-windows-msvc` | MSVC nativo |\n| Windows x86 | `i686-pc-windows-msvc` | MSVC nativo |\n| Windows ARM64 | `aarch64-pc-windows-msvc` | MSVC nativo |\n| Linux x86_64 | `x86_64-unknown-linux-gnu` | `zig cc`, glibc estática |\n| Linux i686 | `i686-unknown-linux-gnu` | `zig cc`, glibc estática |\n| Linux AArch64 | `aarch64-unknown-linux-gnu` | `zig cc`, glibc estática |\n| Linux ARMv7 | `armv7-unknown-linux-gnueabihf` | `zig cc`, glibc estática |\n\nDesde Windows, el script mide cualquiera de ellos:\n\n```powershell\n.\\bench\\measure.ps1 -Target x86_64-pc-windows-msvc\n.\\bench\\measure.ps1 -Target armv7-unknown-linux-gnueabihf\n```\n\nEscribe un envoltorio temporal para `zig cc`, fija el triple y `crt-static`, y filtra `--fix-cortex-a53-843419` / `--fix-cortex-a8`, que `rustc` añade para ARM y Zig rechaza. No modifica la configuración del repositorio; en una máquina Linux se compila con el toolchain natural:\n\n```sh\ncargo build --release --target x86_64-unknown-linux-gnu\ncargo test --all-targets\n```\n\nLa compilación estática se eligió para Linux porque el monitor no necesita NSS/DNS; la medición de la Fase 7 confirmó que era la opción correcta y se conserva en la Fase 9.\n\n---\n\n## 5. Uso\n\n```text\npicowatch                  Abre el panel interactivo (TUI) con gráficas\npicowatch tui | ui         Lo mismo, explícitamente\npicowatch help             Muestra la ayuda\npicowatch -h | --help      Muestra la ayuda\npicowatch version          Muestra la versión\npicowatch -V | --version   Muestra la versión\npicowatch status           Resumen general\npicowatch cpu              Uso total y por núcleo\npicowatch memory           RAM total, disponible y usada\npicowatch disk             Espacio del volumen raíz\npicowatch temperature      Sensores térmicos\npicowatch network          Tráfico por interfaz de red\npicowatch processes        Procesos: PID, nombre, hilos, RSS y CPU\npicowatch watch [--interval MS] [--ticks N] nombre [nombre...]\n                           Vigila procesos y notifica inicios y paradas\npicowatch config [show|path|init]\n                           Muestra la configuración, su ruta o la crea\npicowatch history [--last N]\n                           Últimas N muestras (por defecto 10)\npicowatch [--json] comando  Emite JSON en lugar de texto legible\n```\n\nEn el panel, `q` o `Esc` salen, `+`/`-` ajustan el intervalo (0,5-30 s), `r` fuerza un refresco y la barra espaciadora pausa. Los gráficos son histogramas de CPU (sparkline +gauge), uso por núcleo (barras), memoria, disco y tráfico RX/TX; debajo están el top de procesos y las alertas. Todo se dibuja con los mismos colectores que `status`, sin hilos.\n\n`network`, `watch` e `history` se añaden a la lista de ejemplos del enunciado para exponer de forma independiente los módulos de red, vigilancia e historial. En `watch`, `--interval` vale 1000 ms por defecto y `--ticks 0` (por defecto) vigila hasta que se interrumpa el proceso.\n\n`--json` es global: se acepta antes o después del comando (`picowatch --json cpu` o `picowatch cpu --json`) y afecta a todos los comandos. Los porcentajes se emiten como puntos base enteros (`5000` = 50,00 %), sin coma flotante. `watch` usa JSON Lines: una línea para la cabecera y una por evento.\n\n`status` escribe una muestra en el historial y evalúa las alertas. El archivo de configuración se crea con `config init`; hasta entonces se usan los valores por defecto. En Windows queda en `%APPDATA%\\PicoWatch\\config.txt` y en Linux en `$XDG_CONFIG_HOME/picowatch/config` (o `~/.config/picowatch/config`). El historial se guarda como `history.log` junto a él, o en la ruta que indique `history_path`. `history_enabled=false` desactiva la escritura.\n\nCódigos de salida: `0` correcto, `1` error de E/S, `2` error de sintaxis. `cpu` y `processes` toman dos muestras separadas 100 ms en ambas plataformas (Fase 8); `watch` duerme entre muestras. Ningún comando crea hilos.\n\nEjemplo en Linux:\n\n```console\n$ picowatch status\nPicoWatch - estado del sistema\nCPU: 4.16%\nNúcleos: 8\n  cpu0: 3.10%\n  ...\nMemoria: 16384.0 MiB totales, 8192.0 MiB disponibles, 8192.0 MiB usadas (50.00%)\nDisco (/): 476.9 GiB totales, 293.4 GiB disponibles, 183.4 GiB usadas (38.46%)\nTemperatura: 1 sensor, máx. 45.2 °C\nRed: 3 interfaces\nAlertas: 1\n  Memoria: 95.00% (umbral 90.00%)\n$ picowatch history --last 2\nHistorial (2 muestras):\n  1795128379 CPU 8.33% MEM 95.00% DISCO 38.51% RED 3 TEMP 45.2 °C\n  1795128380 CPU 4.16% MEM 94.80% DISCO 38.51% RED 3 TEMP 45.1 °C\n```\n\nEl mismo `status` con `--json`:\n\n```console\n$ picowatch --json status\n{\"cpu\":{\"usage_basis_points\":416,\"core_count\":2,\"cores\":[310,520]},\"memory\":{\"total_bytes\":17179869184,\"available_bytes\":8589934592,\"used_bytes\":8589934592,\"used_basis_points\":5000},\"disk\":{\"volume\":\"/\",\"total_bytes\":512000000000,\"available_bytes\":315000000000,\"used_bytes\":197000000000,\"used_basis_points\":3846},\"network\":{\"interfaces\":[{\"name\":\"lo\",\"rx_bytes\":12345,\"tx_bytes\":67890},{\"name\":\"eth0\",\"rx_bytes\":1000000,\"tx_bytes\":2000000}]},\"temperature\":{\"sensors\":[{\"name\":\"thermal_zone0\",\"millicelsius\":45200}]},\"alerts\":[]}\n```\n\nEjemplo en Windows:\n\n```console\n> picowatch temperature\nTemperatura: sin sensores disponibles\n> picowatch cpu\nCPU: 5.40%\nNúcleos: 12\n  cpu0: 0.00%\n  cpu1: 0.00%\n  cpu2: 16.66%\n  ...\n> picowatch status\n...\nTemperatura: sin sensores disponibles\nRed: 45 interfaces\n> picowatch processes\nProcesos: 268\n     6016  msedge.exe               179.6 MiB  16 hilos  62.50%\n    12556  msedge.exe               148.6 MiB  48 hilos  31.25%\n    17724  OpenCode.exe             107.3 MiB  43 hilos  31.25%\n> picowatch watch --interval 50 --ticks 2 explorer.exe\nVigilando 1 proceso (cada 50 ms): explorer.exe\n[watch] + iniciado: explorer.exe (pid 2816)\n> picowatch config path\nC:\\Users\\Derte\\AppData\\Roaming\\PicoWatch\\config.txt\n```\n\nEl desglose por núcleo y el porcentaje de proceso ya funcionan en Windows: se\ncalculan con dos lecturas de contadores acumulativos (`NtQuerySystemInformation`\ny `GetProcessTimes`) y se expresan en puntos base relativos a un núcleo, igual\nque en Linux. La única limitación restante es la temperatura: Windows no expone\nuna API ligera y se informa de «sin sensores disponibles» sin provocar un error\nde E/S.\n\n---\n\n## 6. Medición\n\n### Tamaños medidos\n\nEntorno: Rust 1.99.1, Zig 0.17.1, perfil `release`, 20/11/2026.\n\n| Fase | Objetivo | Tamaño | Δ fase anterior | Dependencias |\n| --- | --- | ---: | ---: | ---: |\n| 1 | Linux x86_64 | 301.856 B (294,8 KiB) | — | 0 |\n| 1 | Linux AArch64 | 273.904 B (267,5 KiB) | — | 0 |\n| 1 | Windows x64 | 117.760 B | — | 0 |\n| 2 | Linux x86_64 | 313.928 B (306,6 KiB) | +12.072 B | 0 |\n| 2 | Linux AArch64 | 285.120 B (278,4 KiB) | +11.216 B | 0 |\n| 2 | Windows x64 | 139.776 B | +22.016 B | 0 |\n| 3 | Linux x86_64 | 336.144 B (328,3 KiB) | +22.216 B | 0 |\n| 3 | Linux i686 | 358.912 B (350,5 KiB) | nuevo | 0 |\n| 3 | Linux AArch64 | 305.976 B (298,8 KiB) | +20.856 B | 0 |\n| 3 | Linux ARMv7 | 328.624 B (320,9 KiB) | nuevo | 0 |\n| 3 | Windows x64 | 136.192 B (133,0 KiB) | −3.584 B | 0 |\n| 3 | Windows x86 | 127.488 B (124,5 KiB) | nuevo | 0 |\n| 3 | Windows ARM64 | 131.584 B (128,5 KiB) | nuevo | 0 |\n| 4 | Linux x86_64 | 359.176 B (350,8 KiB) | +23.032 B | 0 |\n| 4 | Linux i686 | 383.032 B (374,1 KiB) | +24.120 B | 0 |\n| 4 | Linux AArch64 | 326.064 B (318,4 KiB) | +20.088 B | 0 |\n| 4 | Linux ARMv7 | 347.320 B (339,2 KiB) | +18.696 B | 0 |\n| 4 | Windows x64 | 153.600 B (150,0 KiB) | +17.408 B | 0 |\n| 4 | Windows x86 | 144.384 B (141,0 KiB) | +16.896 B | 0 |\n| 4 | Windows ARM64 | 147.968 B (144,5 KiB) | +16.384 B | 0 |\n| 5 | Linux x86_64 | 379.656 B (370,8 KiB) | +20.480 B | 0 |\n| 5 | Linux i686 | 410.176 B (400,6 KiB) | +27.144 B | 0 |\n| 5 | Linux AArch64 | 344.344 B (336,3 KiB) | +18.280 B | 0 |\n| 5 | Linux ARMv7 | 371.460 B (362,8 KiB) | +24.140 B | 0 |\n| 5 | Windows x64 | 190.976 B (186,5 KiB) | +37.376 B | 0 |\n| 5 | Windows x86 | 181.248 B (177,0 KiB) | +36.864 B | 0 |\n| 5 | Windows ARM64 | 181.760 B (177,5 KiB) | +33.792 B | 0 |\n| 6 | Linux x86_64 | 388.824 B (379,7 KiB) | +9.168 B | 0 |\n| 6 | Linux i686 | 422.624 B (412,7 KiB) | +12.448 B | 0 |\n| 6 | Linux AArch64 | 352.696 B (344,4 KiB) | +8.352 B | 0 |\n| 6 | Linux ARMv7 | 381.492 B (372,6 KiB) | +10.032 B | 0 |\n| 6 | Windows x64 | 199.168 B (194,5 KiB) | +8.192 B | 0 |\n| 6 | Windows x86 | 189.440 B (185,0 KiB) | +8.192 B | 0 |\n| 6 | Windows ARM64 | 188.928 B (184,5 KiB) | +7.168 B | 0 |\n| 7 | Linux x86_64 | 389.040 B (380,1 KiB) | +216 B | 0 |\n| 7 | Linux i686 | 422.848 B (412,9 KiB) | +224 B | 0 |\n| 7 | Linux AArch64 | 352.960 B (344,7 KiB) | +264 B | 0 |\n| 7 | Linux ARMv7 | 382.036 B (373,1 KiB) | +544 B | 0 |\n| 7 | Windows x64 | 199.168 B (194,5 KiB) | 0 B | 0 |\n| 7 | Windows x86 | 189.440 B (185,0 KiB) | 0 B | 0 |\n| 7 | Windows ARM64 | 188.928 B (184,5 KiB) | 0 B | 0 |\n| 8 | Linux x86_64 | 389.232 B (380,1 KiB) | +192 B | 0 |\n| 8 | Linux i686 | 422.848 B (412,9 KiB) | 0 B | 0 |\n| 8 | Linux AArch64 | 352.944 B (344,7 KiB) | −16 B | 0 |\n| 8 | Linux ARMv7 | 381.956 B (373,0 KiB) | −80 B | 0 |\n| 8 | Windows x64 | 199.680 B (195,0 KiB) | +512 B | 0 |\n| 8 | Windows x86 | 188.928 B (184,5 KiB) | −512 B | 0 |\n| 8 | Windows ARM64 | 189.440 B (185,0 KiB) | +512 B | 0 |\n| 9 | **Linux x86_64** | **671.632 B (656,1 KiB)** | **+282.400 B** | 2 |\n| 9 | **Linux i686** | **738.656 B (721,5 KiB)** | **+315.808 B** | 2 |\n| 9 | **Linux AArch64** | **614.304 B (599,9 KiB)** | **+261.360 B** | 2 |\n| 9 | **Linux ARMv7** | **658.364 B (643,0 KiB)** | **+276.408 B** | 2 |\n| 9 | **Windows x64** | **403.968 B (394,5 KiB)** | **+204.288 B** | 2 |\n| 9 | **Windows x86** | **393.728 B (384,5 KiB)** | **+204.800 B** | 2 |\n| 9 | **Windows ARM64** | **386.048 B (377,0 KiB)** | **+196.608 B** | 2 |\n\nEl descenso de Windows x64 en la Fase 3 respecto a la Fase 2 vino de un refactor del formateo de porcentajes, no de un cambio de perfil. La Fase 4 añadió el colector de procesos y el watchdog; la Fase 5, configuración, historial y alertas; la Fase 6, el escritor JSON; la Fase 8, el desglose de CPU por núcleo y por proceso en Windows; la Fase 9, el panel con gráficas. El coste medido del TUI es de ~0,2-0,3 MB (un 70-100 % sobre la Fase 8), pero los siete binarios siguen por debajo de 750 KB y muy lejos del límite de 1-3 MB del proyecto. Los comandos de texto no pagan ningún coste de ejecución adicional: ratatui sólo se inicializa al abrir el panel. **Ninguna optimización se declarará exitosa sin medición.**\n\n### Procedimiento de RAM, CPU y arranque\n\nLinux:\n\n```sh\n/usr/bin/time -v ./picowatch version\ntime (for i in $(seq 1 1000); do ./picowatch version > /dev/null; done)\ntime (for i in $(seq 1 100); do ./picowatch status > /dev/null; done)\n/usr/bin/time -f \"%e s, %U s usuario, %S s sistema, %M KiB RSS\" ./picowatch status\n```\n\nWindows (PowerShell):\n\n```powershell\n.\\bench\\bench.ps1 -Iterations 30\n```\n\n`bench.ps1` lanza cada comando con `ProcessStartInfo` y salida redirigida. Mide el tiempo de pared y de CPU sin sondear el proceso, y hace una pasada separada para el pico de `WorkingSet64` (Windows lo pone a 0 después de `WaitForExit`). No necesita módulos externos.\n\nResultados reales en este entorno, Windows x64, 30 iteraciones:\n\n| Comando | Pared (ms) | CPU (ms) | RAM pico (KiB) | Salida |\n| --- | ---: | ---: | ---: | ---: |\n| `version` (arranque) | 28,06 (mediana; mín. 26,36) | 15,63 | 3.472 | 16 B |\n| `help` | 29,92 | 0,00 | 3.048 | 1.255 B |\n| `cpu` (12 núcleos) | 130,31 | 0,00 | 3.988 | 198 B |\n| `memory` | 31,32 | 15,63 | 4.460 | 81 B |\n| `disk` | 31,53 | 0,00 | 3.728 | 79 B |\n| `temperature` | 31,33 | 0,00 | 3.212 | 38 B, exit 0 |\n| `network` | 32,71 | 31,25 | 4.260 | 3.568 B |\n| `processes` (268 proc.) | 153,92 | 31,25 | 4.748 | 16.678 B |\n| `status` | 136,40 | 0,00 | 4.128 | 461 B |\n| `status --json` | 133,71 | 0,00 | 4.132 | 4.567 B |\n\nEl reloj de CPU de Windows tiene una granularidad de ~15,6 ms, de ahí los valores discretos. `cpu`, `processes` y `status` incluyen la espera deliberada de 100 ms entre muestras; el sobrecoste de JSON frente a `status` legible no es medible y añade 4 KB de salida. La RAM son ~3-5 MB de huella del proceso Windows (CRT, pila y las tablas de ratatui enlazadas), no del heap de la aplicación: subió ~0,8 MB respecto a la Fase 8 por las dos dependencias nuevas, incluso en comandos que no las usan, porque el enlazador las incluye en el mismo ejecutable. El panel en ejecución se midió aparte: tras 1,5 s seguía activo y refrescando, con 12 gráficas de núcleo, sparklines de red y el top de procesos.\n\nDecisiones de la Fase 9, verificadas con medición:\n\n- `ratatui 0.29` + `crossterm 0.28` son las únicas dependencias: ~205 KB en Windows x64 y ~0,26-0,32 MB en Linux. Se acepta el coste a cambio de no mantener un motor de terminal propio.\n- El panel no crea hilos: dos muestras de 100 ms por refrescado (CPU y procesos) y `event::poll(100 ms)`. El intervalo por defecto es 1 s y se ajusta de 0,5 a 30 s con `+`/`-`.\n- El histórico se acota a 60 muestras por gráfica con `VecDeque`, y las pruebas de render usan `TestBackend`: el panel se verifica sin terminal real ni escribir a mano secuencias ANSI.\n- La opción por defecto pasó de «ayuda» a «panel», porque la petición fue explícita: no hay que escribir comandos para ver el monitor.\n\nDecisiones de la Fase 8, verificadas con medición:\n\n- El desglose por núcleo se lee con `NtQuerySystemInformation` en lugar de PDH: evita la coma flotante y las rutas de contador localizadas, y cuesta 0-512 B por binario.\n- `GetProcessTimes` y `K32GetProcessMemoryInfo` comparten un único `OpenProcess` por PID y muestra, en lugar de abrir dos handles: el tiempo de `processes` sube sólo por la segunda muestra (100 ms), no por llamadas extra.\n- `temperature` dejó de devolver `Unsupported`: la lista vacía mantiene el exit 0 y evita que `status` dependa de sensores inexistentes.\n\nDecisiones de la Fase 7, todas verificadas con medición:\n\n- `opt-level = \"z\"` produce 199.168 B frente a 211.968 B de `\"s\"` en Windows x64: se mantiene `z`.\n- En Linux x86_64, el enlazado estático es **menor** que el dinámico (388.824 B frente a 397.992 B) y no depende de glibc en el equipo destino: se mantiene `-C target-feature=+crt-static`.\n- Envolver `stdout` en `BufWriter` añadió 2.048 B y no mejoró el tiempo de `processes` de forma medible (18,32 vs 18,43 ms de mediana): se descartó.\n- En Linux, el nombre del proceso se toma del `comm` dentro de `/proc/[pid]/stat` en lugar de abrir `/proc/[pid]/comm` por PID y por muestra: elimina cientos de aperturas de archivo por consulta con un coste de 216-544 B.\n\nLos binarios de Linux se generan por enlazado cruzado: el subsistema WSL de este entorno no tenía su imagen montada, así que sus tiempos de ejecución quedan pendientes de un equipo Linux. Los comandos de medición están documentados arriba.\n\n---\n\n## 7. Plan de desarrollo\n\n| Fase | Contenido | Estado |\n| --- | --- | --- |\n| 1 | Estructura mínima, CLI y compilación optimizada | ✅ Completada |\n| 2 | Monitorización de CPU y memoria | ✅ Completada |\n| 3 | Discos, temperatura y red | ✅ Completada |\n| 4 | Procesos y watchdog | ✅ Completada |\n| 5 | Configuración, historial y alertas | ✅ Completada |\n| 6 | Salida JSON y pruebas | ✅ Completada |\n| 7 | Optimización extrema y benchmarking | ✅ Completada |\n| 8 | Limitaciones de Windows: CPU por núcleo y por proceso | ✅ Completada |\n| 9 | Interfaz TUI con gráficas (ratatui), panel por defecto | ✅ Completada |\n\nNo se avanza de fase hasta que la anterior funcione y tenga pruebas. La salida JSON se produce con `--json` y convive con la legible: comparten colectores y `main` sólo elige el formateador. La única limitación de plataforma que queda es la temperatura en Windows, por carecer de API ligera; se informa como «sin sensores disponibles» sin provocar un error.\n\n---\n\n## 8. Instalación\n\nLinux:\n\n```sh\ninstall -m 0755 picowatch /usr/local/bin/picowatch\npicowatch version\n```\n\nWindows: copiar `picowatch.exe` a un directorio incluido en `PATH` y ejecutar `picowatch version`.\n\nNo hay servicios, demonios ni archivos de configuración que instalar en esta fase.\n\n## Licencia\n\nMIT. Véase `LICENSE`.\n",
+      "docs": [],
+      "metadataSource": null
+    },
+    {
+      "name": "Snake",
+      "url": "https://github.com/codigominimo/Snake",
+      "description": "Juego clásico de Snake 2D en Rust con Macroquad. Ventana gráfica independiente, mínimas dependencias y cero asignaciones en el heap.",
+      "languages": {
+        "Rust": 9451
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-11-29T21:59:22Z",
+      "updatedAt": "2026-11-29T22:23:53Z",
+      "pushedAt": "2026-11-29T22:29:05Z",
+      "commits": [
+        {
+          "sha": "900c3fdb370c3d05842cfe62a5c40a34cf4eda9d",
+          "message": "feat: implementar juego de Snake 2D con Macroquad y documentacion en README",
+          "date": "2026-11-29T22:20:45Z",
+          "url": "https://github.com/codigominimo/Snake/commit/900c3fdb370c3d05842cfe62a5c40a34cf4eda9d"
+        },
+        {
+          "sha": "f084066c30f9d9f763b3127ce1d66f41f1c3b38c",
+          "message": "Initial commit",
+          "date": "2026-11-29T21:59:23Z",
+          "url": "https://github.com/codigominimo/Snake/commit/f084066c30f9d9f763b3127ce1d66f41f1c3b38c"
+        }
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "name": "Snake 2D v0.1.0 - Lanzamiento Inicial",
+          "publishedAt": "2026-11-29T22:29:06Z",
+          "url": "https://github.com/codigominimo/Snake/releases/tag/v0.1.0",
+          "prerelease": false
+        }
+      ],
+      "readme": "# Snake 2D (Rust)\n\nUn juego clásico de **Snake en 2D** desarrollado en **Rust** utilizando el motor ultraligero **Macroquad**. Diseñado con un enfoque estricto en minimalismo: código compacto, mínimas dependencias externas y consumo mínimo de memoria.\n\nSe ejecuta como una **aplicación de escritorio gráfica independiente** (no requiere terminal activa).\n\n---\n\n## Características\n\n* **Aplicación Gráfica Nativa:** Corre en su propia ventana gráfica (`600x640 px`). En Windows no abre ninguna ventana de consola (`#![windows_subsystem = \"windows\"]`).\n* **Mínimas Dependencias:** Solo **1 dependencia directa** (`macroquad`).\n* **Consumo de Memoria Casi Nulo (Zero Heap Allocation):** \n  * El cuerpo de la serpiente utiliza un *ring buffer* estático en el stack (`[(u8, u8); 400]`).\n  * Sin asignaciones dinámicas en el heap (`Vec`, `VecDeque`, etc.) durante el bucle principal de juego.\n  * Todo el estado de la partida ocupa menos de 1 KB de memoria.\n* **Binario Ultracompacto:** Compilado en modo `release` con LTO y optimización de tamaño, el ejecutable final ocupa **menos de 460 KB**.\n* **Jugabilidad Fluida:**\n  * Tablero ajedrezado con estética retro moderna.\n  * Ojos de la serpiente dinámicos que miran hacia la dirección de avance.\n  * Manzana brillante con reflejo.\n  * Marcador en tiempo real de **Puntuación** y **Récord (High Score)**.\n  * Pantalla de fin de partida translúcida con reinicio instantáneo.\n\n---\n\n## Controles\n\n| Tecla | Acción |\n| :--- | :--- |\n| **`W` / `A` / `S` / `D`** o **Flechas** | Mover la serpiente (Arriba, Izquierda, Abajo, Derecha) |\n| **`Espacio`** o **`R`** | Reiniciar la partida tras perder |\n| **`Esc`** | Cerrar y salir del juego |\n\n---\n\n## Compilación y Ejecución\n\n### Requisitos previos\n* [Rust y Cargo](https://rustup.rs/) (edición 2024 o superior recomendada).\n\n### Ejecutar en modo desarrollo\n```bash\ncargo run\n```\n\n### Compilar y ejecutar en modo Release (optimizado)\n```bash\ncargo run --release\n```\n\nEl ejecutable optimizado se generará en:\n```text\ntarget/release/Snake.exe\n```\nPuedes mover o ejecutar `Snake.exe` directamente desde el explorador de archivos con doble clic sin necesidad de abrir una terminal.\n\n---\n\n## Licencia\n\nDistribuido bajo la Licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.\n",
+      "docs": [],
+      "metadataSource": null
+    }
+  ]
+}

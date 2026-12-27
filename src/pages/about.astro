@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const principles = [
+  ['Minimalismo', 'Solo lo necesario: menos dependencias, menos superficie, menos que mantener.'],
+  ['Transparencia', 'El estado de cada proyecto se declara; lo que no se sabe, se indica.'],
+  ['Eficiencia', 'Software que respeta los recursos de la máquina donde se ejecuta.'],
+  ['Independencia', 'Desarrollo propio y abierto.'],
+  ['Experimentación', 'Probar ideas es parte del trabajo, aunque no todas lleguen a producto.'],
+];
+---
+
+<Layout title="Acerca de" description="Filosofía y principios de Código Mínimo.">
+  <h1>Acerca de</h1>
+  <p class="lead">
+    Código Mínimo es un espacio de desarrollo independiente. Este sitio reúne sus proyectos
+    públicos y muestra para qué sirven y cómo evolucionan.
+  </p>
+  <h2>Principios</h2>
+  <ul class="rows">
+    {principles.map(([name, text]) => <li><strong>{name}.</strong> {text}</li>)}
+  </ul>
+</Layout>

@@ -1,0 +1,104 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { CATEGORIES, STATUSES } from '../config.ts';
+import { projects } from '../lib/data.ts';
+import Layout from '../layouts/Layout.astro';
+
+// Solo se ofrecen los valores presentes en los datos.
+const options = (values: string[], labels?: Record<string, string>) =>
+  [...new Set(values)]
+    .map((value) => ({ value, label: labels?.[value] ?? value }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+
+const filters = [
+  { name: 'category', label: 'Categoría', options: options(projects.map((p) => p.category), CATEGORIES) },
+  { name: 'status', label: 'Estado', options: options(projects.map((p) => p.status), STATUSES) },
+  { name: 'language', label: 'Lenguaje', options: options(projects.flatMap((p) => p.languages)) },
+];
+---
+
+<Layout title="Proyectos" description="Todos los repositorios públicos de Código Mínimo.">
+  <h1>Proyectos</h1>
+
+  <!-- Sin JavaScript queda oculto y se ve la lista completa. -->
+  <form id="filters" role="search" hidden>
+    <label class="search">Buscar<input type="search" name="text" autocomplete="off" /></label>
+    {filters.map((filter) => (
+      <label>
+        {filter.label}
+        <select name={filter.name}>
+          <option value="">Todos</option>
+          {filter.options.map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+      </label>
+    ))}
+    <label>
+      Orden
+      <select name="sort">
+        <option value="activity">Actividad reciente</option>
+        <option value="name">Alfabético</option>
+      </select>
+    </label>
+  </form>
+
+  <p class="meta" id="count" aria-live="polite">{projects.length} repositorios públicos</p>
+  <p id="empty" hidden>Ningún proyecto coincide con la búsqueda.</p>
+  <h2 class="sr-only">Resultados</h2>
+  <ul class="grid" id="catalog">
+    {projects.map((project) => (
+      <li
+        data-entry={JSON.stringify({
+          name: project.name,
+          description: project.description ?? '',
+          status: project.status,
+          category: project.category,
+          languages: project.languages,
+          activity: project.lastCommit?.date ?? project.createdAt,
+        })}
+      >
+        <ProjectCard project={project} />
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<script>
+  import { compare, matches, type CatalogEntry, type Query } from '../lib/filter.ts';
+
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const catalog = document.querySelector('#catalog')!;
+  const count = document.querySelector('#count')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  const items = [...catalog.querySelectorAll('li')].map((element) => ({
+    element,
+    entry: JSON.parse(element.dataset.entry!) as CatalogEntry,
+  }));
+
+  function apply() {
+    const query = Object.fromEntries(new FormData(form)) as unknown as Query;
+    const order = compare(query.sort);
+    let visible = 0;
+    for (const { element, entry } of items.sort((a, b) => order(a.entry, b.entry))) {
+      element.hidden = !matches(entry, query);
+      if (!element.hidden) visible++;
+      catalog.append(element);
+    }
+    count.textContent = `${visible} de ${items.length} repositorios`;
+    empty.hidden = visible > 0;
+  }
+
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.hidden = false;
+  // El navegador puede restaurar valores al volver atrás.
+  addEventListener('pageshow', apply);
+</script>
+
+<style>
+  form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block: 1rem; }
+  form[hidden] { display: none; }
+  label { display: flex; flex-direction: column; gap: 0.2rem; font: 0.75rem var(--mono); color: var(--muted); flex: 1 1 9rem; }
+  .search { flex: 2 1 14rem; }
+  input, select { font: 0.9rem var(--sans); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.5rem; width: 100%; }
+  input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+</style>

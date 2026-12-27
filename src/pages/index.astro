@@ -1,0 +1,51 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { STATUSES } from '../config.ts';
+import { projects, recentCommits } from '../lib/data.ts';
+import { formatDate } from '../lib/format.ts';
+import { href } from '../lib/url.ts';
+import type { Status } from '../lib/types.ts';
+import Layout from '../layouts/Layout.astro';
+
+const featured = projects.filter((p) => p.featured);
+const shown = featured.length > 0 ? featured : projects.slice(0, 4);
+const counts = (Object.keys(STATUSES) as Status[])
+  .map((status) => ({ status, total: projects.filter((p) => p.status === status).length }))
+  .filter(({ total }) => total > 0);
+---
+
+<Layout description="Laboratorio independiente de software: sistemas, herramientas y experimentos.">
+  <h1>Código Mínimo</h1>
+  <p class="lead">
+    Laboratorio independiente de software. Sistemas, herramientas y experimentos, con el menor
+    código que resuelva bien el problema.
+  </p>
+
+  <h2>{featured.length > 0 ? 'Proyectos destacados' : 'Actualizados recientemente'}</h2>
+  <ul class="grid">
+    {shown.map((project) => <li><ProjectCard project={project} /></li>)}
+  </ul>
+  <p><a href={href('/projects')}>Catálogo completo ({projects.length}) →</a></p>
+
+  <h2>Estado</h2>
+  <ul class="counts">
+    {counts.map(({ status, total }) => <li><strong>{total}</strong> {STATUSES[status]}</li>)}
+  </ul>
+
+  <p><a href={href('/status')}>Ver estado →</a></p>
+
+  <h2>Actividad reciente</h2>
+  <ul class="rows">
+    {recentCommits.slice(0, 8).map((commit) => (
+      <li>
+        <div class="meta">{commit.project} · <time datetime={commit.date}>{formatDate(commit.date)}</time></div>
+        <a href={commit.url}>{commit.message}</a>
+      </li>
+    ))}
+  </ul>
+</Layout>
+
+<style>
+  .counts { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; padding: 0; font: 0.85rem var(--mono); color: var(--muted); }
+  .counts strong { color: var(--text); font-size: 1.3rem; }
+</style>

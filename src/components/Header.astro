@@ -1,0 +1,38 @@
+---
+import { SITE } from '../config.ts';
+import { href } from '../lib/url.ts';
+
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/projects', label: 'Proyectos' },
+  { href: '/activity', label: 'Actividad' },
+  { href: '/about', label: 'Acerca de' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = href('/').replace(/\/$/, '') || '/';
+const current = (to: string) => {
+  const target = href(to).replace(/\/$/, '') || '/';
+  return path === target || (target !== home && path.startsWith(`${target}/`)) ? 'page' : undefined;
+};
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href={href('/')}><span aria-hidden="true">&gt;_</span> {SITE.name}</a>
+    <nav aria-label="Principal">
+      {links.map((link) => <a href={href(link.href)} aria-current={current(link.href)}>{link.label}</a>)}
+      <a href={SITE.githubUrl}>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header { border-bottom: 1px solid var(--border); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.8rem; }
+  .logo { font: 600 0.95rem var(--mono); color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.9rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+</style>

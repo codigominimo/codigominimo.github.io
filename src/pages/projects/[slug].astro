@@ -1,0 +1,146 @@
+---
+import StatusBadge from '../../components/StatusBadge.astro';
+import { CATEGORIES } from '../../config.ts';
+import { commitsOf, projects } from '../../lib/data.ts';
+import { formatDate } from '../../lib/format.ts';
+import { renderMarkdown, resolveLink } from '../../lib/markdown.ts';
+import type { Project } from '../../lib/types.ts';
+import { href } from '../../lib/url.ts';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project: p } = Astro.props;
+const history = commitsOf(p.name);
+const readme = p.readme ? renderMarkdown(p.readme, p.url) : null;
+
+const facts = [
+  ['Categoría', CATEGORIES[p.category]],
+  ['Fase', p.stage],
+  ['Lenguajes', p.languages.join(', ')],
+  ['Creado', formatDate(p.createdAt)],
+  ['Actualizado', formatDate(p.updatedAt)],
+  ['Issues abiertos', String(p.openIssues)],
+  ['Estrellas', String(p.stars)],
+  ['Forks', String(p.forks)],
+];
+---
+
+<Layout
+  title={p.name}
+  description={p.description ?? `Proyecto ${p.name} de Código Mínimo.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: p.name,
+    description: p.description ?? undefined,
+    codeRepository: p.url,
+    programmingLanguage: p.languages,
+    dateCreated: p.createdAt,
+    dateModified: p.updatedAt,
+  }}
+>
+  <p class="meta"><a href={href('/projects')}>← Proyectos</a></p>
+  <div class="title">
+    <h1>{p.name}</h1>
+    <StatusBadge status={p.status} />
+  </div>
+  <p class="lead">{p.description ?? 'Sin descripción.'}</p>
+  {p.archived && <p class="meta">Repositorio archivado en GitHub.</p>}
+  <p><a href={p.url}>Ver repositorio en GitHub</a></p>
+
+  <dl>
+    {facts.map(([term, value]) => (
+      <div><dt>{term}</dt><dd>{value || 'Sin información'}</dd></div>
+    ))}
+  </dl>
+
+  {p.lastCommit && (
+    <Fragment>
+      <h2>Último commit</h2>
+      <div class="meta"><time datetime={p.lastCommit.date}>{formatDate(p.lastCommit.date)}</time></div>
+      <a href={p.lastCommit.url}>{p.lastCommit.message}</a>
+    </Fragment>
+  )}
+
+  {history.length > 1 && (
+    <details>
+      <summary>Historial reciente ({history.length} commits)</summary>
+      <ul class="rows">
+        {history.map((commit) => (
+          <li>
+            <a href={commit.url}>{commit.message}</a>
+            <span class="meta">{formatDate(commit.date)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  {p.goals.length > 0 && (
+    <Fragment>
+      <h2>Objetivos</h2>
+      <ul>{p.goals.map((goal) => <li>{goal}</li>)}</ul>
+    </Fragment>
+  )}
+
+  {(p.roadmap.current || p.roadmap.next) && (
+    <Fragment>
+      <h2>Hoja de ruta</h2>
+      {p.roadmap.current && <p><strong>Actual:</strong> {p.roadmap.current}</p>}
+      {p.roadmap.next && <p><strong>Siguiente:</strong> {p.roadmap.next}</p>}
+    </Fragment>
+  )}
+
+  <h2>Releases</h2>
+  {p.releases.length === 0 ? <p class="meta">No hay releases publicadas.</p> : (
+    <ul class="rows">
+      {p.releases.map((release) => (
+        <li>
+          <a href={release.url}>{release.name ?? release.tag}</a>
+          <span class="meta">
+            {release.tag} · {formatDate(release.publishedAt)}{release.prerelease && ' · preliminar'}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {p.docs.length > 0 && (
+    <details>
+      <summary>Documentación ({p.docs.length})</summary>
+      <ul>
+        {p.docs.map((path) => (
+          <li><a href={resolveLink(path.split('/').map(encodeURIComponent).join('/'), p.url)}>{path}</a></li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  {readme && (
+    <section>
+      <h2>README</h2>
+      <div class="readme" set:html={readme} />
+    </section>
+  )}
+</Layout>
+
+<style>
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .title h1 { margin: 0; font-family: var(--mono); }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+  dt { font: 0.75rem var(--mono); color: var(--muted); }
+  dd { margin: 0; }
+  .rows .meta { margin-left: 0.6rem; }
+  summary { cursor: pointer; margin-top: 2rem; }
+  .readme :global(pre) { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem; overflow-x: auto; overflow-wrap: normal; }
+  .readme :global(code) { font: 0.85em var(--mono); }
+  .readme :global(table) { display: block; overflow-x: auto; border-collapse: collapse; overflow-wrap: normal; }
+  .readme :global(:is(th, td)) { border: 1px solid var(--border); padding: 0.3rem 0.6rem; text-align: left; }
+</style>

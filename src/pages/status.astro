@@ -1,0 +1,39 @@
+---
+import { STATUSES } from '../config.ts';
+import { generatedAt, projects } from '../lib/data.ts';
+import type { Status } from '../lib/types.ts';
+import Layout from '../layouts/Layout.astro';
+
+const always: Status[] = ['active', 'experimental', 'paused', 'completed'];
+const rows = (Object.keys(STATUSES) as Status[])
+  .map((status) => ({ status, total: projects.filter((p) => p.status === status).length }))
+  .filter(({ status, total }) => total > 0 || always.includes(status));
+
+const updated = new Intl.DateTimeFormat('es-ES', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'UTC',
+}).format(new Date(generatedAt));
+---
+
+<Layout title="Estado" description="Estado de los proyectos públicos de Código Mínimo.">
+  <h1>Estado</h1>
+  <dl>
+    <div><dt>Repositorios públicos</dt><dd>{projects.length}</dd></div>
+    {rows.map(({ status, total }) => <div><dt>{STATUSES[status]}</dt><dd>{total}</dd></div>)}
+  </dl>
+  <p class="meta">
+    Última actualización de datos: <time datetime={generatedAt}>{updated} UTC</time>
+  </p>
+  <p class="lead">
+    El estado lo declara cada proyecto en sus metadatos; no se deduce de la actividad. Sin
+    declaración, consta como «Sin clasificar».
+  </p>
+</Layout>
+
+<style>
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: 0.75rem; }
+  dl div { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem; }
+  dt { font: 0.75rem var(--mono); color: var(--muted); }
+  dd { margin: 0; font: 600 1.5rem var(--mono); }
+</style>
