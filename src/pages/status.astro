@@ -5,11 +5,6 @@ import { generatedAt, projects } from '../lib/data.ts';
 import type { Status } from '../lib/types.ts';
 import Layout from '../layouts/Layout.astro';
 
-const tones: Partial<Record<Status, 'cyan' | 'purple' | 'green'>> = {
-  active: 'cyan',
-  experimental: 'purple',
-  completed: 'green',
-};
 const always: Status[] = ['active', 'experimental', 'paused', 'completed'];
 const rows = (Object.keys(STATUSES) as Status[])
   .map((status) => ({ status, total: projects.filter((p) => p.status === status).length }))
@@ -29,15 +24,12 @@ const updated = new Intl.DateTimeFormat('es-ES', {
     El estado lo declara cada proyecto en sus metadatos; no se deduce de la actividad. Sin
     declaración, consta como «Sin clasificar».
   </p>
-  <dl>
+  <dl class="metrics">
     <StatCard label="Repositorios públicos" value={projects.length} />
-    {rows.map(({ status, total }) => <StatCard label={STATUSES[status]} value={total} tone={tones[status]} />)}
+    {rows.map(({ status, total }) => <StatCard label={STATUSES[status]} value={total} />)}
   </dl>
   <p class="meta">
     Última actualización de datos: <time datetime={generatedAt}>{updated} UTC</time>
   </p>
 </Layout>
 
-<style>
-  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: var(--space-3); }
-</style>

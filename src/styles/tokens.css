@@ -1,54 +1,50 @@
 /*
- * Sistema de diseño «Minimal Retro Cyberpunk».
+ * Sistema de diseño: terminal sobria, en la línea de darkderte.github.io.
  * Puntos de corte (las media queries no admiten variables): 40rem y 64rem.
  */
 :root {
   color-scheme: dark;
 
-  --bg-primary: #090d16;
-  --bg-secondary: #0f1724;
-  --bg-card: #151e2e;
-  --bg-card-hover: #1a2639;
+  --bg-primary: #0b0f0a;
+  --bg-secondary: #0e130c;
+  --bg-card: #11170f;
+  --bg-card-hover: #151d12;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #a1aab9;
-  /* Más claro que #748197, que no alcanza AA sobre las tarjetas. */
-  --text-muted: #8a97ad;
+  --text-primary: #e8f0e3;
+  --text-secondary: #b7c3ad;
+  --text-muted: #8b9782;
 
-  --accent-cyan: #00d9ff;
-  --accent-purple: #a855f7;
-  /* Variante para texto: el violeta base no alcanza AA en tamaños pequeños. */
-  --accent-purple-text: #c592fc;
-  --accent-magenta: #f044a3;
+  --accent: #a3e635;
+  --accent-hover: #bef264;
+  --accent-alt: #22d3ee;
+  --accent-warm: #fbbf24;
 
   --state-planning: #9fb3c8;
   --state-paused: #fbbf24;
   --state-maintenance: #6ea8fe;
-  --state-completed: #4ade80;
+  --state-completed: #34d399;
   --state-archived: #98a2b3;
 
-  --border-subtle: #263449;
-  --border-accent: rgb(0 217 255 / 0.3);
+  --border-subtle: #22301c;
+  --border-accent: rgb(163 230 53 / 0.55);
 
-  --font-sans: 'Segoe UI Variable Text', 'Inter', system-ui, -apple-system, Roboto, sans-serif;
-  --font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
 
-  --step-hero: clamp(2.4rem, 1.4rem + 4.6vw, 4.5rem);
-  --step-title: clamp(1.8rem, 1.3rem + 2vw, 2.75rem);
-  --step-card: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
-  --step-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
-  --step-meta: 0.76rem;
+  --step-hero: clamp(2rem, 1.2rem + 3.6vw, 3.4rem);
+  --step-title: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+  --step-card: 1.1rem;
+  --step-body: 1rem;
+  --step-meta: 0.75rem;
 
   --space-1: 0.35rem;
   --space-2: 0.6rem;
   --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  --space-4: 1.25rem;
+  --space-5: clamp(2.5rem, 1.5rem + 3vw, 3.5rem);
 
-  --radius-s: 4px;
-  --radius: 10px;
+  --radius-s: 8px;
+  --radius: 12px;
 
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -18px rgb(0 0 0 / 0.9);
-  --shadow-hover: 0 14px 32px -18px rgb(0 0 0 / 0.9), 0 0 24px -10px rgb(0 217 255 / 0.35);
-  --transition: 220ms ease;
+  --transition: 150ms ease;
 }

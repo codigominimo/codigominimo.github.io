@@ -22,12 +22,12 @@ const labels = { commit: 'Commit', release: 'Release', repository: 'Nuevo reposi
 
 <style>
   .activity { --tone: var(--border-subtle); height: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-left: 2px solid var(--tone); border-radius: var(--radius-s); padding: var(--space-2) var(--space-3); transition: background-color var(--transition); }
-  .activity:hover { background: var(--bg-card); }
-  [data-type='release'] { --tone: var(--accent-magenta); }
-  [data-type='repository'] { --tone: var(--accent-purple); }
+  .activity:hover { border-color: var(--accent); }
+  [data-type='release'] { --tone: var(--accent-warm); }
+  [data-type='repository'] { --tone: var(--accent-alt); }
   p { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0 0 var(--space-1); }
   .type { text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
   time { margin-left: auto; }
   .title { color: var(--text-primary); text-decoration-color: var(--border-accent); }
-  .title:hover { color: var(--accent-cyan); }
+  .title:hover { color: var(--accent); }
 </style>

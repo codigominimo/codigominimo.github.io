@@ -14,9 +14,8 @@ const luminance = (hex: string) => {
 };
 
 test('los colores de texto cumplen WCAG AA en todos los fondos', () => {
-  // accent-magenta queda fuera: solo se usa en bordes, nunca en texto.
   const texts = [
-    'text-primary', 'text-secondary', 'text-muted', 'accent-cyan', 'accent-purple-text',
+    'text-primary', 'text-secondary', 'text-muted', 'accent', 'accent-alt', 'accent-warm',
     'state-planning', 'state-paused', 'state-maintenance', 'state-completed', 'state-archived',
   ];
   for (const background of ['bg-primary', 'bg-secondary', 'bg-card', 'bg-card-hover']) {

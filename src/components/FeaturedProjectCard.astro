@@ -7,17 +7,16 @@ import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   project: Project;
-  index: number;
 }
 
-const { project, index } = Astro.props;
+const { project } = Astro.props;
 const commit = project.lastCommit;
 ---
 
-<article class="card card-link">
+<article>
   <div class="top">
     <p class="meta id">
-      <span aria-hidden="true">{String(index + 1).padStart(2, '0')} // </span>{CATEGORIES[project.category]}
+      {CATEGORIES[project.category]}
     </p>
     <StatusBadge status={project.status} />
   </div>
@@ -34,13 +33,12 @@ const commit = project.lastCommit;
 </article>
 
 <style>
-  article { height: 100%; display: flex; flex-direction: column; background: linear-gradient(145deg, rgb(0 217 255 / 0.08), rgb(168 85 247 / 0.05) 40%, transparent 70%), var(--bg-card); }
-  /* Esquina geométrica decorativa. */
-  article::before { content: ''; position: absolute; top: 0; right: 0; width: 5rem; height: 5rem; border-top-right-radius: var(--radius); background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(0 217 255 / 0.16) 6px 7px); clip-path: polygon(0 0, 100% 0, 100% 100%); pointer-events: none; }
-  article::after { content: ''; position: absolute; inset: 0 auto auto 0; width: 40%; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), transparent); }
-  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .id { margin: 0; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-cyan); }
-  h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: -0.02em; margin: var(--space-4) 0 var(--space-2); }
+  article { position: relative; height: 100%; display: flex; flex-direction: column; border-top: 2px solid var(--tone, var(--accent)); padding-block: var(--space-3); }
+  :global(li:nth-child(even)) article { --tone: var(--accent-alt); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .id { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  h3 { font-size: 1.35rem; margin: var(--space-3) 0 var(--space-2); }
+  article:hover h3 { color: var(--tone, var(--accent)); }
   .description { color: var(--text-secondary); margin: 0 0 var(--space-3); flex: 1; }
-  .commit { border-left: 2px solid var(--border-subtle); padding-left: var(--space-2); margin: 0 0 var(--space-3); }
+  .commit { margin: 0 0 var(--space-3); }
 </style>

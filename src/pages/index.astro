@@ -1,9 +1,9 @@
 ---
 import ActivityCard from '../components/ActivityCard.astro';
 import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
-import HeroGraphic from '../components/HeroGraphic.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StatCard from '../components/StatCard.astro';
+import { SITE } from '../config.ts';
 import { activity, projects } from '../lib/data.ts';
 import type { Status } from '../lib/types.ts';
 import { href } from '../lib/url.ts';
@@ -17,38 +17,36 @@ const count = (status: Status) => projects.filter((p) => p.status === status).le
 
 <Layout description="Laboratorio independiente de software: sistemas, herramientas y experimentos.">
   <section class="hero">
-    <div>
-      <p class="eyebrow">Project Lab</p>
-      <h1>Código <span>Mínimo</span></h1>
-      <p class="lead">
-        Laboratorio independiente de software. Sistemas, herramientas y experimentos, con el menor
-        código que resuelva bien el problema.
-      </p>
-      <p class="actions">
-        <a class="btn btn-primary" href={href('/projects')}>Explorar proyectos</a>
-        <a class="btn" href={href('/activity')}>Ver actividad</a>
-      </p>
-    </div>
-    <HeroGraphic />
+    <p class="eyebrow">sistemas + herramientas + experimentos</p>
+    <h1>Código mínimo para <span>software que se entiende.</span></h1>
+    <p class="lead">
+      Laboratorio independiente de software. Sistemas, herramientas y experimentos, con el menor
+      código que resuelva bien el problema.
+    </p>
+    <p class="actions">
+      <a class="btn btn-primary" href={href('/projects')}>Explorar proyectos</a>
+      <a class="btn btn-alt" href={href('/activity')}>Ver actividad</a>
+      <a class="btn btn-warm" href={SITE.githubUrl}>Abrir GitHub</a>
+    </p>
   </section>
 
   <h2 class="section-title">{featured.length > 0 ? 'Proyectos destacados' : 'Actualizados recientemente'}</h2>
   <ul class="grid main">
-    {main.map((project, index) => <li><FeaturedProjectCard project={project} index={index} /></li>)}
+    {main.map((project) => <li><FeaturedProjectCard project={project} /></li>)}
   </ul>
   {others.length > 0 && (
     <ul class="grid">
       {others.map((project) => <li><ProjectCard project={project} /></li>)}
     </ul>
   )}
-  <p><a href={href('/projects')}>Catálogo completo ({projects.length}) →</a></p>
+  <p><a href={href('/projects')}>Ver los {projects.length} proyectos →</a></p>
 
-  <h2 class="section-title">Estado</h2>
-  <dl class="stats">
+  <h2 class="section-title">Estado del laboratorio</h2>
+  <dl class="metrics">
     <StatCard label="Repositorios" value={projects.length} />
-    <StatCard label="Activos" value={count('active')} tone="cyan" />
-    <StatCard label="Completados" value={count('completed')} tone="green" />
-    <StatCard label="Experimentales" value={count('experimental')} tone="purple" />
+    <StatCard label="Activos" value={count('active')} />
+    <StatCard label="Completados" value={count('completed')} />
+    <StatCard label="Experimentales" value={count('experimental')} />
   </dl>
   <p><a href={href('/status')}>Ver estado →</a></p>
 
@@ -59,15 +57,9 @@ const count = (status: Status) => projects.filter((p) => p.status === status).le
 </Layout>
 
 <style>
-  .hero { position: relative; display: grid; align-items: center; gap: var(--space-4); padding-block: var(--space-3); isolation: isolate; }
-  /* Rejilla muy tenue, desvanecida hacia los bordes. */
-  .hero::before { content: ''; position: absolute; inset: -2rem 0; z-index: -1; background-image: linear-gradient(rgb(161 170 185 / 0.07) 1px, transparent 1px), linear-gradient(90deg, rgb(161 170 185 / 0.07) 1px, transparent 1px); background-size: 2.5rem 2.5rem; mask-image: radial-gradient(closest-side, #000, transparent); }
-  h1 { font-size: var(--step-hero); line-height: 1; }
-  h1 span { color: var(--accent-cyan); }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
-  .main { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); margin-bottom: var(--space-3); }
-  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin: 0; }
-  @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 64rem) { .hero { grid-template-columns: 1.15fr 1fr; } }
-  @media (max-width: 39.99rem) { .hero > :global(svg) { max-width: 18rem; margin-inline: auto; } }
+  .hero { padding-block: clamp(1.5rem, 6vw, 4rem) var(--space-4); }
+  h1 { font-size: var(--step-hero); line-height: 1.12; letter-spacing: -0.03em; max-width: 52rem; }
+  h1 span { color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-5) 0 0; }
+  .main { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); column-gap: 2.5rem; margin-bottom: var(--space-4); }
 </style>

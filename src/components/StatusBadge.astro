@@ -16,8 +16,8 @@ const { status } = Astro.props;
 <style>
   .badge { --tone: var(--text-muted); display: inline-flex; align-items: center; gap: 0.4rem; font: var(--step-meta) var(--font-mono); color: var(--tone); border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent); border-radius: 99px; padding: 0.05rem 0.6rem; white-space: nowrap; }
   .dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; }
-  [data-status='active'] { --tone: var(--accent-cyan); }
-  [data-status='experimental'] { --tone: var(--accent-purple-text); }
+  [data-status='active'] { --tone: var(--accent); }
+  [data-status='experimental'] { --tone: var(--accent-alt); }
   [data-status='planning'] { --tone: var(--state-planning); }
   [data-status='paused'] { --tone: var(--state-paused); }
   [data-status='maintenance'] { --tone: var(--state-maintenance); }

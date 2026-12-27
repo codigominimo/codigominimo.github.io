@@ -6,24 +6,24 @@ import { href } from '../lib/url.ts';
 ---
 
 <footer>
-  <div class="wrap bar">
-    <div>
-      <strong>{SITE.name}</strong>
-      <div class="meta">Datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time></div>
-    </div>
+  <div class="wrap">
+    <p class="motto"><span aria-hidden="true">$ </span>menos código, más claridad</p>
     <nav aria-label="Pie de página">
       <a href={href('/projects')}>Proyectos</a>
       <a href={href('/status')}>Estado</a>
       <a href={href('/about')}>Acerca de</a>
       <a href={SITE.githubUrl}>github.com/{SITE.owner}</a>
     </nav>
+    <p class="meta">{SITE.name} · datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time></p>
   </div>
 </footer>
 
 <style>
-  footer { margin-top: auto; background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); }
-  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding-block: var(--space-4); }
-  nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: var(--step-meta) var(--font-mono); }
+  footer { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-block: 2rem 2.5rem; }
+  .motto { font-family: var(--font-mono); margin: 0 0 var(--space-3); }
+  .motto span { color: var(--accent); }
+  nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: 0.9rem; margin-bottom: var(--space-3); }
   nav a { color: var(--text-secondary); text-decoration: none; }
-  nav a:hover { color: var(--accent-cyan); }
+  nav a:hover { color: var(--accent); }
+  .meta { margin: 0; }
 </style>

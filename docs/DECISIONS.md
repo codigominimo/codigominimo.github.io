@@ -53,15 +53,15 @@ roadmap:
 - **Caché:** sin cambios en `pushed_at` se reutilizan commits, lenguajes, README, documentación y metadatos. Releases e issues se consultan siempre.
 - **Recorte:** 20 commits y 20 releases por repositorio; README hasta 200 000 caracteres.
 
-## Diseño: «Minimal Retro Cyberpunk» (2026-12-27)
+## Diseño: terminal sobria (2026-12-27)
 
-- **Tokens** en `src/styles/tokens.css` (color, tipografía, espaciado, radios, sombras, transiciones). Primitivas compartidas en `global.css`; el resto, en cada componente. Puntos de corte: 40rem y 64rem.
-- **Sin fuentes web:** pilas del sistema, sans y monoespaciada. Ilustración en SVG propio.
-- **Componentes:** `ProjectCard`, `FeaturedProjectCard`, `StatCard`, `ActivityCard`, `StatusBadge`, `HeroGraphic`, `Header`, `Footer`.
-- **Menú móvil** con el atributo `popover`, sin JavaScript. El único script sigue siendo el de `/projects`.
-- **Contraste:** `--text-muted` se aclara de `#748197` a `#8a97ad` para cumplir AA; el texto violeta usa `#c592fc`; el magenta, solo en bordes. `tests/contrast.test.ts` lo comprueba.
-- **Estados:** color y texto; punto hueco si no hay clasificación, cuadrado si está en pausa.
-- **Actividad:** commits, releases y altas. No se recogen issues individuales, solo su número.
+Sustituye al «Minimal Retro Cyberpunk», a petición del autor, tomando como referencia darkderte.github.io.
+
+- **Tokens** en `src/styles/tokens.css`; primitivas en `global.css`. Fondo verde negro, acento lima, cian y ámbar secundarios, sin degradados ni sombras.
+- **Rasgos:** líneas de «prompt», secciones numeradas, filetes superiores en los destacados y franja de cifras.
+- **Sin fuentes web.** Menú móvil con `popover`, sin JavaScript.
+- **Contraste AA** comprobado en `tests/contrast.test.ts`.
+- **Actividad:** commits, releases y altas; de issues solo se recoge el número.
 - **Inicio:** sin proyectos `featured` muestra los actualizados recientemente, rotulados como tales.
 
 ## Catálogo
