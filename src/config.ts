@@ -6,6 +6,7 @@ export const SITE = {
   metadataPath: '.github/project.yml',
 } as const;
 
+/** Situación del proyecto. Independiente de la fase técnica. */
 export const STATUSES = {
   planning: 'Planificación',
   active: 'Activo',
@@ -15,6 +16,17 @@ export const STATUSES = {
   completed: 'Completado',
   archived: 'Archivado',
   unknown: 'Sin clasificar',
+} as const;
+
+/** Fase técnica, en orden de avance. */
+export const PHASES = {
+  concept: 'Concepto',
+  architecture: 'Arquitectura',
+  foundation: 'Fundamentos',
+  development: 'Desarrollo',
+  implementation: 'Implementación',
+  testing: 'Pruebas',
+  stable: 'Estable',
 } as const;
 
 export const CATEGORIES = {

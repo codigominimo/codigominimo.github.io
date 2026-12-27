@@ -40,13 +40,13 @@ function fake(repos: object[], override: Record<string, Response> = {}) {
         },
       ]);
     }
-    if (path === '/readme') return new Response('# a');
     if (path === '/git/trees/main') {
       return Response.json({ tree: [{ path: 'docs/x.md' }, { path: '.github/project.yml' }] });
     }
     if (path === '/contents/.github/project.yml') return new Response('status: active');
     if (path === '/releases') {
-      const release = { tag_name: 'v1', published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/o/a/r' };
+      const release = { tag_name: 'v1', published_at: '2026-01-01T00:00:00Z', html_url: 'https://github.com/o/a/r',
+        assets: [{ name: 'a.zip', size: 5, browser_download_url: 'https://github.com/o/a/releases/download/v1/a.zip' }] };
       return Response.json([{ ...release, draft: false }, { ...release, tag_name: 'v2', draft: true }]);
     }
     if (path === '/issues') return Response.json([{}, { pull_request: {} }]);
@@ -64,6 +64,9 @@ test('recopila solo lo público, sin borradores ni PRs', async () => {
   assert.equal(repo.openIssues, 1);
   assert.deepEqual(repo.releases.map((r) => r.tag), ['v1']);
   assert.equal(repo.commits[0]!.message, 'uno');
+  assert.deepEqual(repo.releases[0]!.assets, [
+    { name: 'a.zip', url: 'https://github.com/o/a/releases/download/v1/a.zip', size: 5 },
+  ]);
   assert.deepEqual(repo.docs, ['docs/x.md']);
   assert.equal(repo.metadataSource, 'status: active');
 });
@@ -73,7 +76,7 @@ test('reutiliza el contenido si no ha habido push', async () => {
   const { fetch, calls } = fake([listed('a')]);
   const second = await collect({ owner: 'o', fetch, previous: first });
   assert.deepEqual(second.repos, first.repos);
-  assert.ok(!calls.some((c) => c.endsWith('/readme') || c.endsWith('/commits')));
+  assert.ok(!calls.some((c) => c.endsWith('/commits')));
 });
 
 test('un límite de peticiones aborta toda la recopilación', async () => {

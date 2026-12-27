@@ -1,0 +1,53 @@
+---
+import { CATEGORIES, STATUSES } from '../config.ts';
+import type { Project } from '../lib/types.ts';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+// Solo se ofrecen los valores presentes en los datos.
+const options = (values: string[], labels?: Record<string, string>) =>
+  [...new Set(values)]
+    .map((value) => ({ value, label: labels?.[value] ?? value }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+
+const filters = [
+  { name: 'status', label: 'Estado', options: options(projects.map((p) => p.status), STATUSES) },
+  { name: 'category', label: 'Categoría', options: options(projects.map((p) => p.category), CATEGORIES) },
+  { name: 'language', label: 'Tecnología', options: options(projects.flatMap((p) => p.languages)) },
+];
+---
+
+<!-- Sin JavaScript queda oculto y se ve la lista completa. -->
+<form id="filters" class="card" role="search" hidden>
+  <label class="search">Buscar<input type="search" name="text" autocomplete="off" /></label>
+  {filters.map((filter) => (
+    <label>
+      {filter.label}
+      <select name={filter.name}>
+        <option value="">Todos</option>
+        {filter.options.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </label>
+  ))}
+  <label>
+    Orden
+    <select name="sort">
+      <option value="relevance">Relevancia</option>
+      <option value="activity">Actividad reciente</option>
+      <option value="name">Alfabético</option>
+    </select>
+  </label>
+</form>
+
+<style>
+  form { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3); margin-block: var(--space-4) var(--space-3); }
+  form[hidden] { display: none; }
+  label { display: flex; flex-direction: column; gap: var(--space-1); font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); flex: 1 1 9rem; }
+  .search { flex: 2 1 14rem; }
+  input, select { font: 0.95rem var(--font-sans); color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: 0.55rem 0.65rem; width: 100%; }
+  input:hover, select:hover { border-color: var(--border-accent); }
+</style>

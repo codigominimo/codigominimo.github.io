@@ -3,7 +3,6 @@ import type { Commit, Release, RepoData, Snapshot } from './types.ts';
 
 const API = 'https://api.github.com';
 const RAW = 'application/vnd.github.raw+json';
-const MAX_README = 200_000;
 const MAX_METADATA = 20_000;
 const MAX_DOCS = 100;
 const RECENT = 20;
@@ -84,10 +83,9 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
   }
 
   async function content(base: string, branch: string) {
-    const [languages, commits, readme, tree] = await Promise.all([
+    const [languages, commits, tree] = await Promise.all([
       json(`${base}/languages`),
       json(`${base}/commits?per_page=${RECENT}`),
-      raw(`${base}/readme`, MAX_README),
       json(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`),
     ]);
     const paths = tree === null ? [] : list(record(tree).tree).map((e) => str(e.path, 'tree.path'));
@@ -105,7 +103,6 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
           url: link(item.html_url),
         };
       }),
-      readme,
       docs: paths.filter((p) => /^docs\/.+\.md$/i.test(p)).slice(0, MAX_DOCS),
       metadataSource: paths.includes(SITE.metadataPath)
         ? await raw(`${base}/contents/${SITE.metadataPath}`, MAX_METADATA)
@@ -117,9 +114,9 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
     const name = str(repo.name, 'name');
     const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
     const pushedAt = str(repo.pushed_at, 'pushed_at');
-    const cached = previous?.repos.find((r) => r.name === name && r.pushedAt === pushedAt);
+    const cached = previous?.repos.find((r) => r.name === name && r.pushedAt === pushedAt && r.docs);
 
-    const { languages, commits, readme, docs, metadataSource } =
+    const { languages, commits, docs, metadataSource } =
       cached ?? (await content(base, str(repo.default_branch, 'default_branch')));
 
     // Publicar una release no cambia pushed_at: siempre se consultan.
@@ -132,6 +129,11 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
         publishedAt: str(r.published_at, 'published_at'),
         url: link(r.html_url),
         prerelease: r.prerelease === true,
+        assets: list(r.assets ?? []).map((a) => ({
+          name: str(a.name, 'asset.name'),
+          url: link(a.browser_download_url),
+          size: num(a.size, 'asset.size'),
+        })),
       }));
 
     // open_issues_count incluye pull requests.
@@ -154,7 +156,6 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
       pushedAt,
       commits,
       releases,
-      readme,
       docs,
       metadataSource,
     };

@@ -1,33 +1,46 @@
 ---
-import type { Activity } from '../lib/activity.ts';
+import type { ProjectActivity } from '../lib/activity.ts';
 import { formatDate } from '../lib/format.ts';
 import { href } from '../lib/url.ts';
 
 interface Props {
-  item: Activity;
+  group: ProjectActivity;
+  limit?: number;
 }
 
-const { item } = Astro.props;
-const labels = { commit: 'Commit', release: 'Release', repository: 'Nuevo repositorio' };
+const { group, limit = 4 } = Astro.props;
+const { project, items } = group;
+const labels = { commit: 'Commit', release: 'Release', repository: 'Alta' };
+
+// Las releases nunca quedan ocultas bajo los commits.
+const releases = items.filter((i) => i.type === 'release').slice(0, 2);
+const shown = [...releases, ...items.filter((i) => i.type !== 'release').slice(0, limit - releases.length)]
+  .sort((a, b) => b.date.localeCompare(a.date));
+const commits = items.filter((i) => i.type === 'commit').length;
 ---
 
-<article class="activity" data-type={item.type}>
-  <p class="meta">
-    <span class="type">{labels[item.type]}</span>
-    <a href={href(`/projects/${item.slug}`)}>{item.project}</a>
-    <time datetime={item.date}>{formatDate(item.date)}</time>
-  </p>
-  <a class="title" href={item.url}>{item.title}</a>
+<article class="card">
+  <h3><a href={href(`/projects/${project.slug}`)}>{project.name}</a></h3>
+  <p class="meta">{commits} {commits === 1 ? 'commit recogido' : 'commits recogidos'}</p>
+  <ul class="rows">
+    {shown.map((item) => (
+      <li data-type={item.type}>
+        <span class="meta">
+          <span class="type">{labels[item.type]}</span> · <time datetime={item.date}>{formatDate(item.date)}</time>
+          {project.repositories.length > 1 && ` · ${item.repo}`}
+        </span>
+        <a href={item.url}>{item.title}</a>
+      </li>
+    ))}
+  </ul>
 </article>
 
 <style>
-  .activity { --tone: var(--border-subtle); height: 100%; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-left: 2px solid var(--tone); border-radius: var(--radius-s); padding: var(--space-2) var(--space-3); transition: background-color var(--transition); }
-  .activity:hover { border-color: var(--accent); }
-  [data-type='release'] { --tone: var(--accent-warm); }
-  [data-type='repository'] { --tone: var(--accent-alt); }
-  p { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0 0 var(--space-1); }
-  .type { text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
-  time { margin-left: auto; }
-  .title { color: var(--text-primary); text-decoration-color: var(--border-accent); }
-  .title:hover { color: var(--accent); }
+  article { height: 100%; }
+  h3 { font-size: var(--step-card); margin: 0; }
+  p { margin: 0 0 var(--space-2); }
+  li span.meta { display: block; }
+  li[data-type='release'] .type { color: var(--accent-warm); }
+  li a { color: var(--text-primary); text-decoration-color: var(--border-accent); }
+  li a:hover { color: var(--accent); }
 </style>

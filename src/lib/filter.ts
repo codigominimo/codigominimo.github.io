@@ -1,9 +1,13 @@
+import type { Project } from './types.ts';
+
 export interface CatalogEntry {
   name: string;
   description: string;
   status: string;
   category: string;
   languages: string[];
+  featured: boolean;
+  order: number | null;
   /** Fecha ISO de la última actividad. */
   activity: string;
 }
@@ -15,6 +19,17 @@ export interface Query {
   language: string;
   sort: string;
 }
+
+export const toEntry = (p: Project): CatalogEntry => ({
+  name: p.name,
+  description: p.description ?? '',
+  status: p.status,
+  category: p.category,
+  languages: p.languages,
+  featured: p.featured,
+  order: p.order,
+  activity: p.lastActivity,
+});
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -29,5 +44,10 @@ export function matches(entry: CatalogEntry, query: Query): boolean {
   );
 }
 
-export const compare = (sort: string) => (a: CatalogEntry, b: CatalogEntry) =>
-  sort === 'name' ? a.name.localeCompare(b.name, 'es') : b.activity.localeCompare(a.activity);
+export const compare = (sort: string) => (a: CatalogEntry, b: CatalogEntry) => {
+  if (sort === 'name') return a.name.localeCompare(b.name, 'es');
+  const recent = b.activity.localeCompare(a.activity);
+  if (sort !== 'relevance') return recent;
+  const rank = (e: CatalogEntry) => e.order ?? Number.MAX_SAFE_INTEGER;
+  return Number(b.featured) - Number(a.featured) || rank(a) - rank(b) || recent;
+};

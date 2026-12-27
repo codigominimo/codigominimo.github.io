@@ -2,33 +2,13 @@
 import ActivityCard from '../components/ActivityCard.astro';
 import { activity } from '../lib/data.ts';
 import Layout from '../layouts/Layout.astro';
-
-const LIMIT = 100;
-
-// Las releases y los repositorios nuevos no se pierden bajo el volumen de commits.
-const milestones = activity.filter((a) => a.type !== 'commit');
-const commits = activity.filter((a) => a.type === 'commit').slice(0, LIMIT);
-
-const sections = [
-  { title: 'Releases y repositorios nuevos', items: milestones },
-  { title: `Últimos ${commits.length} commits`, items: commits },
-];
 ---
 
-<Layout title="Actividad" description="Commits, releases y repositorios nuevos de Código Mínimo.">
-  <p class="eyebrow">Registro</p>
+<Layout title="Actividad" description="Actividad reciente de los proyectos de Código Mínimo.">
+  <p class="eyebrow">registro</p>
   <h1>Actividad</h1>
-  <p class="lead">Se recogen de GitHub hasta 20 commits y 20 releases por proyecto.</p>
-  {sections.map((section) => (
-    <Fragment>
-      <h2 class="section-title">{section.title}</h2>
-      <ul>
-        {section.items.map((item) => <li><ActivityCard item={item} /></li>)}
-      </ul>
-    </Fragment>
-  ))}
+  <p class="lead">Lo último de cada proyecto en GitHub, empezando por el más reciente.</p>
+  <ul class="grid">
+    {activity.map((group) => <li><ActivityCard group={group} limit={5} /></li>)}
+  </ul>
 </Layout>
-
-<style>
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); max-width: 52rem; }
-</style>

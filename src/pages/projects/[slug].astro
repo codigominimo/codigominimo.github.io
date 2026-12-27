@@ -1,9 +1,11 @@
 ---
+import ActivityCard from '../../components/ActivityCard.astro';
+import PhaseBadge from '../../components/PhaseBadge.astro';
+import RepositoryList from '../../components/RepositoryList.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { CATEGORIES } from '../../config.ts';
-import { commitsOf, projects } from '../../lib/data.ts';
-import { formatDate } from '../../lib/format.ts';
-import { renderMarkdown, resolveLink } from '../../lib/markdown.ts';
+import { activity, projects } from '../../lib/data.ts';
+import { formatDate, formatSize } from '../../lib/format.ts';
 import type { Project } from '../../lib/types.ts';
 import { href } from '../../lib/url.ts';
 import Layout from '../../layouts/Layout.astro';
@@ -17,18 +19,10 @@ interface Props {
 }
 
 const { project: p } = Astro.props;
-const history = commitsOf(p.name);
-const readme = p.readme ? renderMarkdown(p.readme, p.url) : null;
+const events = activity.find((group) => group.project.slug === p.slug)!;
 
-const facts = [
-  ['Fase', p.stage],
-  ['Lenguajes', p.languages.join(', ')],
-  ['Creado', formatDate(p.createdAt)],
-  ['Actualizado', formatDate(p.updatedAt)],
-  ['Issues abiertos', String(p.openIssues)],
-  ['Estrellas', String(p.stars)],
-  ['Forks', String(p.forks)],
-];
+// La última estable; si solo hay preliminares, la más reciente.
+const release = p.releases.find((r) => !r.prerelease) ?? p.releases[0];
 ---
 
 <Layout
@@ -42,47 +36,43 @@ const facts = [
     codeRepository: p.url,
     programmingLanguage: p.languages,
     dateCreated: p.createdAt,
-    dateModified: p.updatedAt,
+    dateModified: p.lastActivity,
   }}
 >
   <p class="meta"><a href={href('/projects')}>← Proyectos</a></p>
-  <header class="card">
+  <header>
     <p class="eyebrow">{CATEGORIES[p.category]}</p>
     <div class="title">
       <h1>{p.name}</h1>
       <StatusBadge status={p.status} />
+      <PhaseBadge phase={p.phase} />
     </div>
-    <p class="lead">{p.description ?? 'Sin descripción.'}</p>
-    {p.archived && <p class="meta">Repositorio archivado en GitHub.</p>}
-    <p class="repo"><a class="btn" href={p.url}>Ver repositorio en GitHub ↗</a></p>
+    <p class="lead">{p.description ?? 'Este proyecto todavía no tiene descripción.'}</p>
+    <p class="actions">
+      {release && <a class="btn btn-primary" href={release.url}>Descargar {release.tag}</a>}
+      <a class="btn btn-alt" href={p.url}>Ver repositorio ↗</a>
+    </p>
+    <p class="meta">
+      {p.languages.length > 0 && <>{p.languages.join(', ')} · </>}
+      Última actividad: <time datetime={p.lastActivity}>{formatDate(p.lastActivity)}</time>
+    </p>
   </header>
 
-  <dl class="card">
-    {facts.map(([term, value]) => (
-      <div><dt>{term}</dt><dd>{value || 'Sin información'}</dd></div>
-    ))}
-  </dl>
-
-  {p.lastCommit && (
+  <h2 class="section-title">Descargas</h2>
+  {release ? (
     <Fragment>
-      <h2 class="section-title">Último commit</h2>
-      <div class="meta"><time datetime={p.lastCommit.date}>{formatDate(p.lastCommit.date)}</time></div>
-      <a href={p.lastCommit.url}>{p.lastCommit.message}</a>
-    </Fragment>
-  )}
-
-  {history.length > 1 && (
-    <details>
-      <summary>Historial reciente ({history.length} commits)</summary>
+      <p class="meta">
+        {release.name ?? release.tag} · {formatDate(release.publishedAt)}{release.prerelease && ' · preliminar'}
+      </p>
       <ul class="rows">
-        {history.map((commit) => (
-          <li>
-            <a href={commit.url}>{commit.message}</a>
-            <span class="meta">{formatDate(commit.date)}</span>
-          </li>
+        {(release.assets ?? []).map((asset) => (
+          <li><a href={asset.url}>{asset.name}</a> <span class="meta">{formatSize(asset.size)}</span></li>
         ))}
       </ul>
-    </details>
+      <p><a href={release.url}>Notas de la versión y código fuente →</a></p>
+    </Fragment>
+  ) : (
+    <p class="meta">Todavía no hay descargas publicadas.</p>
   )}
 
   {p.goals.length > 0 && (
@@ -100,54 +90,27 @@ const facts = [
     </Fragment>
   )}
 
-  <h2 class="section-title">Releases</h2>
-  {p.releases.length === 0 ? <p class="meta">No hay releases publicadas.</p> : (
-    <ul class="rows">
-      {p.releases.map((release) => (
-        <li>
-          <a href={release.url}>{release.name ?? release.tag}</a>
-          <span class="meta">
-            {release.tag} · {formatDate(release.publishedAt)}{release.prerelease && ' · preliminar'}
-          </span>
-        </li>
-      ))}
-    </ul>
-  )}
+  <h2 class="section-title">Repositorios</h2>
+  <RepositoryList repositories={p.repositories} />
 
   {p.docs.length > 0 && (
-    <details>
-      <summary>Documentación ({p.docs.length})</summary>
-      <ul>
-        {p.docs.map((path) => (
-          <li><a href={resolveLink(path.split('/').map(encodeURIComponent).join('/'), p.url)}>{path}</a></li>
-        ))}
-      </ul>
-    </details>
+    <Fragment>
+      <h2 class="section-title">Documentación</h2>
+      <details>
+        <summary>{p.docs.length} documentos en GitHub</summary>
+        <ul>{p.docs.map((doc) => <li><a href={doc.url}>{doc.label}</a></li>)}</ul>
+      </details>
+    </Fragment>
   )}
 
-  {readme && (
-    <section>
-      <h2 class="section-title">README</h2>
-      <div class="readme card" set:html={readme} />
-    </section>
-  )}
+  <h2 class="section-title">Actividad reciente</h2>
+  <ActivityCard group={events} limit={5} />
 </Layout>
 
 <style>
+  header { padding-block: var(--space-4); }
   .title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-  .title h1 { margin: 0; }
-  .repo { margin: 0; }
-  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); gap: var(--space-3); margin: var(--space-3) 0; background: var(--bg-secondary); }
-  dt { font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
-  dd { margin: 0; }
-  .rows .meta { margin-left: var(--space-2); }
-  details { margin-top: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: var(--space-2) var(--space-3); background: var(--bg-secondary); }
-  summary { cursor: pointer; font-weight: 600; }
-  .readme { line-height: 1.7; }
-  .readme :global(:is(h3, h4, h5, h6)) { margin-block: 1.6em 0.6em; }
-  .readme > :global(:first-child) { margin-top: 0; }
-  .readme :global(pre) { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: var(--space-3); overflow-x: auto; overflow-wrap: normal; }
-  .readme :global(code) { font: 0.85em var(--font-mono); }
-  .readme :global(table) { display: block; overflow-x: auto; border-collapse: collapse; overflow-wrap: normal; }
-  .readme :global(:is(th, td)) { border: 1px solid var(--border-subtle); padding: 0.35rem 0.65rem; text-align: left; }
+  .title h1 { margin: 0; font-size: var(--step-hero); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  summary { cursor: pointer; }
 </style>

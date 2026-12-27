@@ -15,7 +15,7 @@ export function isSnapshot(value: unknown): value is Snapshot {
         isObject(r) &&
         ['name', 'url', 'createdAt', 'updatedAt', 'pushedAt'].every((k) => typeof r[k] === 'string') &&
         isObject(r.languages) &&
-        ['commits', 'releases', 'docs'].every((k) => Array.isArray(r[k])),
+        ['commits', 'releases'].every((k) => Array.isArray(r[k])),
     )
   );
 }

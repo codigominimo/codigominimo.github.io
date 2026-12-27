@@ -2,29 +2,41 @@ import type { Project, RepoData } from './types.ts';
 
 export interface Activity {
   type: 'commit' | 'release' | 'repository';
-  project: string;
-  slug: string;
+  repo: string;
   date: string;
   title: string;
   url: string;
 }
 
-/** Solo hechos verificables en GitHub, del más reciente al más antiguo. */
-export function buildActivity(repos: RepoData[], slugOf: (r: RepoData) => Project['slug']): Activity[] {
-  return repos
-    .flatMap((repo): Activity[] => {
-      const base = { project: repo.name, slug: slugOf(repo) };
-      return [
-        { ...base, type: 'repository', date: repo.createdAt, title: 'Repositorio creado', url: repo.url },
-        ...repo.commits.map((c) => ({ ...base, type: 'commit' as const, date: c.date, title: c.message, url: c.url })),
-        ...repo.releases.map((r) => ({
-          ...base,
-          type: 'release' as const,
-          date: r.publishedAt,
-          title: r.name ?? r.tag,
-          url: r.url,
-        })),
-      ];
-    })
-    .sort((a, b) => b.date.localeCompare(a.date));
+export interface ProjectActivity {
+  project: Project;
+  /** Del más reciente al más antiguo. */
+  items: Activity[];
+}
+
+/** Solo hechos verificables en GitHub, agrupados por proyecto y por fecha. */
+export function buildActivity(projects: Project[], repos: RepoData[]): ProjectActivity[] {
+  const byName = new Map(repos.map((r) => [r.name, r]));
+
+  return projects
+    .map((project) => ({
+      project,
+      items: project.repositories
+        .flatMap(({ name }): Activity[] => {
+          const repo = byName.get(name)!;
+          return [
+            { type: 'repository', repo: name, date: repo.createdAt, title: 'Repositorio creado', url: repo.url },
+            ...repo.commits.map((c) => ({ type: 'commit' as const, repo: name, date: c.date, title: c.message, url: c.url })),
+            ...repo.releases.map((r) => ({
+              type: 'release' as const,
+              repo: name,
+              date: r.publishedAt,
+              title: r.name ?? r.tag,
+              url: r.url,
+            })),
+          ];
+        })
+        .sort((a, b) => b.date.localeCompare(a.date)),
+    }))
+    .sort((a, b) => b.items[0]!.date.localeCompare(a.items[0]!.date));
 }

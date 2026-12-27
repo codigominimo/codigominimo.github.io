@@ -1,11 +1,11 @@
 import { parse } from 'yaml';
-import { CATEGORIES, STATUSES } from '../config.ts';
+import { CATEGORIES, PHASES, STATUSES } from '../config.ts';
 import type { Metadata } from './types.ts';
 
 const MAX_SOURCE = 16_384;
 const MAX_LINE = 200;
 const MAX_TEXT = 1_000;
-const MAX_GOALS = 20;
+const MAX_ITEMS = 20;
 
 export interface ParsedMetadata {
   metadata: Metadata;
@@ -42,7 +42,7 @@ export function parseMetadata(source: string | null): ParsedMetadata {
     value: unknown,
     field: string,
     options: Record<string, string>,
-    fallback: string,
+    fallback?: string,
   ): K | undefined => {
     if (value === undefined) return undefined;
     if (typeof value === 'string' && value !== fallback && Object.hasOwn(options, value)) {
@@ -52,20 +52,35 @@ export function parseMetadata(source: string | null): ParsedMetadata {
     return undefined;
   };
 
-  metadata.status = oneOf(raw.status, 'status', STATUSES, 'unknown');
-  metadata.category = oneOf(raw.category, 'category', CATEGORIES, 'unclassified');
-  metadata.stage = text(raw.stage, 'stage');
+  const list = (value: unknown, field: string): string[] | undefined => {
+    if (value === undefined) return undefined;
+    if (!Array.isArray(value)) {
+      warnings.push(`${field} no válido`);
+      return undefined;
+    }
+    return value
+      .slice(0, MAX_ITEMS)
+      .map((item) => text(item, field))
+      .filter((item) => item !== undefined);
+  };
+
+  const id = text(raw.id, 'id');
+  if (id !== undefined && !/^[a-z0-9][a-z0-9-]*$/.test(id)) warnings.push('id no válido');
+  else metadata.id = id;
+
+  metadata.name = text(raw.name, 'name');
   metadata.description = text(raw.description, 'description', MAX_TEXT);
+  metadata.status = oneOf(raw.status, 'status', STATUSES, 'unknown');
+  metadata.phase = oneOf(raw.phase, 'phase', PHASES);
+  metadata.category = oneOf(raw.category, 'category', CATEGORIES, 'unclassified');
+  metadata.goals = list(raw.goals, 'goals');
+  metadata.repositories = list(raw.repositories, 'repositories');
 
   if (typeof raw.featured === 'boolean') metadata.featured = raw.featured;
   else if (raw.featured !== undefined) warnings.push('featured no válido');
 
-  if (Array.isArray(raw.goals)) {
-    metadata.goals = raw.goals
-      .slice(0, MAX_GOALS)
-      .map((goal) => text(goal, 'goals'))
-      .filter((goal) => goal !== undefined);
-  } else if (raw.goals !== undefined) warnings.push('goals no válido');
+  if (Number.isInteger(raw.order)) metadata.order = raw.order as number;
+  else if (raw.order !== undefined) warnings.push('order no válido');
 
   if (isRecord(raw.roadmap)) {
     metadata.roadmap = {

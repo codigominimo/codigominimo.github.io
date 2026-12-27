@@ -20,18 +20,31 @@
 Todas las claves son opcionales.
 
 ```yaml
-status: active        # planning | active | experimental | paused | maintenance | completed | archived
-stage: development    # texto libre
-category: operating-system  # ver src/config.ts
-featured: true
+id: nano-os                # los repositorios con el mismo id forman un proyecto
+name: Nano OS
 description: >
-  Descripción del proyecto.
+  Qué es el proyecto.
+status: active             # planning | active | experimental | paused | maintenance | completed | archived
+phase: implementation      # concept | architecture | foundation | development | implementation | testing | stable
+category: operating-system # ver src/config.ts
+featured: true
+order: 1                   # menor aparece antes
 goals:
   - Primer objetivo
 roadmap:
   current: Desarrollo actual
   next: Siguiente objetivo
+repositories:              # otros repositorios del mismo proyecto
+  - nombre-del-repo
 ```
+
+## Proyecto y repositorio
+
+- Por defecto cada repositorio es un proyecto. Solo se agrupan si se declara (`id` o `repositories`).
+- Cada repositorio pertenece a un único proyecto; el principal aporta los datos.
+- `Nano-OS` y `NanoOS` son **dos proyectos** (confirmado por el autor).
+- **Actividad** agrupada por proyecto, con las releases siempre visibles.
+- **Relevancia:** destacados, después `order` y después actividad.
 
 ## Decisiones
 
@@ -41,8 +54,7 @@ roadmap:
 - **Sin listas manuales de proyectos.** La clasificación vive en cada repositorio.
 - **Instantánea JSON** para construir aunque GitHub no responda: la del repositorio es la semilla; la última válida se guarda en la caché de Actions.
 - **Actualización** con `schedule`, `workflow_dispatch` y `push`; sin tokens en otros repositorios.
-- **Dependencias:** `yaml`, `markdown-it` (build); `@astrojs/check`, `typescript`, `@types/node`, `@types/markdown-it` (desarrollo). Sin framework de tests.
-- **README:** no confiable; ver «Páginas de proyecto».
+- **Dependencias:** `yaml` (build); `@astrojs/check`, `typescript`, `@types/node` (desarrollo). Sin framework de tests.
 - **Nano-OS es el proyecto de sistema operativo principal** (confirmado por el autor, 2026-12-27); `NanoOS` no se destaca. Se reflejará con `project.yml` en cada repositorio.
 
 ## Recopilación
@@ -50,8 +62,8 @@ roadmap:
 - **Solo repositorios públicos** y releases publicadas, aunque el token vea más.
 - **Token opcional** en `GITHUB_TOKEN`; nunca se guarda. Sin él hay 60 peticiones/hora, insuficientes para dos recopilaciones completas.
 - **Todo o nada:** ante cualquier error se conserva la instantánea anterior y el proceso sale con código 1. Un repositorio que falle bloquea la actualización.
-- **Caché:** sin cambios en `pushed_at` se reutilizan commits, lenguajes, README, documentación y metadatos. Releases e issues se consultan siempre.
-- **Recorte:** 20 commits y 20 releases por repositorio; README hasta 200 000 caracteres.
+- **Caché:** sin cambios en `pushed_at` se reutilizan commits, lenguajes y metadatos. Releases e issues se consultan siempre.
+- **Recorte:** 20 commits y 20 releases por repositorio.
 
 ## Diseño: terminal sobria (2026-12-27)
 
@@ -73,10 +85,9 @@ Sustituye al «Minimal Retro Cyberpunk», a petición del autor, tomando como re
 
 ## Páginas de proyecto
 
-- **Markdown con `markdown-it` y `html: false`:** el HTML original se escapa, sin necesidad de un saneador aparte.
-- **Enlaces:** solo `http`, `https` y `mailto`; los relativos apuntan al repositorio en GitHub.
-- **Imágenes sustituidas por su texto alternativo:** el visitante no contacta con terceros.
-- **Historial:** los últimos 20 commits; los documentos se enlazan, no se copian.
+- **Ficha breve, sin README** (petición del autor, 2026-12-27): qué es, descargas, repositorio y, si se declaran, objetivos y hoja de ruta.
+- **Descargas:** archivos de la última release estable; los borradores no se publican.
+- **Ya no se recogen** README ni lista de documentos; `markdown-it` se ha retirado.
 
 ## Actividad y estado
 

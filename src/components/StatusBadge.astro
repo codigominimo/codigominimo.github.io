@@ -25,6 +25,4 @@ const { status } = Astro.props;
   [data-status='archived'] { --tone: var(--state-archived); }
   [data-status='paused'] .dot { border-radius: 0; }
   [data-status='unknown'] .dot { background: none; border: 1px solid currentColor; }
-  [data-status='active'] .dot { box-shadow: 0 0 8px currentColor; animation: pulse 3s ease-in-out 3; }
-  @keyframes pulse { 50% { opacity: 0.45; } }
 </style>

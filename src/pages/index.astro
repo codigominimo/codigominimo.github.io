@@ -4,15 +4,19 @@ import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StatCard from '../components/StatCard.astro';
 import { SITE } from '../config.ts';
-import { activity, projects } from '../lib/data.ts';
-import type { Status } from '../lib/types.ts';
+import { activity, projects, repoCount } from '../lib/data.ts';
 import { href } from '../lib/url.ts';
 import Layout from '../layouts/Layout.astro';
 
-const featured = projects.filter((p) => p.featured);
-const shown = featured.length > 0 ? featured : projects.slice(0, 5);
-const [main, others] = [shown.slice(0, 2), shown.slice(2)];
-const count = (status: Status) => projects.filter((p) => p.status === status).length;
+const declared = projects.filter((p) => p.featured);
+// Sin destacados declarados se muestran los más recientes, y se rotula así.
+const featured = (declared.length > 0
+  ? declared
+  : [...projects].sort((a, b) => b.lastActivity.localeCompare(a.lastActivity))
+).slice(0, declared.length > 0 ? 4 : 2);
+const active = projects.filter((p) => p.status === 'active' && !featured.includes(p));
+const activeTotal = projects.filter((p) => p.status === 'active').length;
+const releases = projects.reduce((sum, p) => sum + p.releases.length, 0);
 ---
 
 <Layout description="Laboratorio independiente de software: sistemas, herramientas y experimentos.">
@@ -30,30 +34,37 @@ const count = (status: Status) => projects.filter((p) => p.status === status).le
     </p>
   </section>
 
-  <h2 class="section-title">{featured.length > 0 ? 'Proyectos destacados' : 'Actualizados recientemente'}</h2>
+  <h2 class="section-title">{declared.length > 0 ? 'Proyectos destacados' : 'Actualizados recientemente'}</h2>
   <ul class="grid main">
-    {main.map((project) => <li><FeaturedProjectCard project={project} /></li>)}
+    {featured.map((project) => <li><FeaturedProjectCard project={project} /></li>)}
   </ul>
-  {others.length > 0 && (
+
+  <h2 class="section-title">Proyectos activos</h2>
+  {active.length > 0 ? (
     <ul class="grid">
-      {others.map((project) => <li><ProjectCard project={project} /></li>)}
+      {active.map((project) => <li><ProjectCard project={project} /></li>)}
     </ul>
+  ) : (
+    <p class="meta">
+      {activeTotal > 0 ? 'Los proyectos activos ya aparecen arriba.' : 'Ningún proyecto ha declarado todavía ese estado.'}
+    </p>
   )}
   <p><a href={href('/projects')}>Ver los {projects.length} proyectos →</a></p>
 
-  <h2 class="section-title">Estado del laboratorio</h2>
-  <dl class="metrics">
-    <StatCard label="Repositorios" value={projects.length} />
-    <StatCard label="Activos" value={count('active')} />
-    <StatCard label="Completados" value={count('completed')} />
-    <StatCard label="Experimentales" value={count('experimental')} />
-  </dl>
-  <p><a href={href('/status')}>Ver estado →</a></p>
-
   <h2 class="section-title">Actividad reciente</h2>
   <ul class="grid">
-    {activity.slice(0, 6).map((item) => <li><ActivityCard item={item} /></li>)}
+    {activity.slice(0, 3).map((group) => <li><ActivityCard group={group} limit={3} /></li>)}
   </ul>
+  <p><a href={href('/activity')}>Ver actividad por proyecto →</a></p>
+
+  <h2 class="section-title">El laboratorio en cifras</h2>
+  <dl class="metrics">
+    <StatCard label="Proyectos" value={projects.length} />
+    <StatCard label="Repositorios" value={repoCount} />
+    <StatCard label="Activos" value={activeTotal} />
+    <StatCard label="Releases" value={releases} />
+  </dl>
+  <p><a href={href('/status')}>Ver estado →</a></p>
 </Layout>
 
 <style>
@@ -61,5 +72,5 @@ const count = (status: Status) => projects.filter((p) => p.status === status).le
   h1 { font-size: var(--step-hero); line-height: 1.12; letter-spacing: -0.03em; max-width: 52rem; }
   h1 span { color: var(--accent); }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-5) 0 0; }
-  .main { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); column-gap: 2.5rem; margin-bottom: var(--space-4); }
+  .main { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); column-gap: 2.5rem; }
 </style>

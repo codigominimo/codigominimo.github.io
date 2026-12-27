@@ -1,0 +1,27 @@
+---
+import { formatDate } from '../lib/format.ts';
+import type { Repository } from '../lib/types.ts';
+
+interface Props {
+  repositories: Repository[];
+}
+
+const { repositories } = Astro.props;
+---
+
+<ul class="rows">
+  {repositories.map((repo) => (
+    <li>
+      <a href={repo.url}>{repo.name} ↗</a>
+      <span class="meta">
+        {repositories.length > 1 && (repo.primary ? 'principal · ' : '')}
+        {repo.archived && 'archivado · '}
+        <time datetime={repo.lastActivity}>{formatDate(repo.lastActivity)}</time>
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .meta { margin-left: var(--space-2); }
+</style>

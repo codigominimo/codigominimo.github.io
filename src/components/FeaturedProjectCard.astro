@@ -3,6 +3,7 @@ import { CATEGORIES } from '../config.ts';
 import { formatDate } from '../lib/format.ts';
 import type { Project } from '../lib/types.ts';
 import { href } from '../lib/url.ts';
+import PhaseBadge from './PhaseBadge.astro';
 import StatusBadge from './StatusBadge.astro';
 
 interface Props {
@@ -10,35 +11,31 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const commit = project.lastCommit;
 ---
 
 <article>
   <div class="top">
-    <p class="meta id">
-      {CATEGORIES[project.category]}
-    </p>
+    <p class="meta category">{CATEGORIES[project.category]}</p>
     <StatusBadge status={project.status} />
   </div>
   <h3><a class="stretched" href={href(`/projects/${project.slug}`)}>{project.name}</a></h3>
   <p class="description">{project.description ?? 'Sin descripción.'}</p>
-  {commit && (
-    <p class="meta commit">
-      <time datetime={commit.date}>{formatDate(commit.date)}</time> — {commit.message}
-    </p>
-  )}
-  <ul class="tags" aria-label="Lenguajes">
+  <ul class="tags" aria-label="Tecnologías">
     {project.languages.slice(0, 4).map((language) => <li>{language}</li>)}
   </ul>
+  <p class="foot">
+    <PhaseBadge phase={project.phase} />
+    <span class="meta">Última actividad: <time datetime={project.lastActivity}>{formatDate(project.lastActivity)}</time></span>
+  </p>
 </article>
 
 <style>
-  article { position: relative; height: 100%; display: flex; flex-direction: column; border-top: 2px solid var(--tone, var(--accent)); padding-block: var(--space-3); }
-  :global(li:nth-child(even)) article { --tone: var(--accent-alt); }
+  article { position: relative; height: 100%; display: flex; flex-direction: column; border-top: 2px solid var(--accent); padding-block: var(--space-3); }
+  :global(li:nth-child(even)) article { border-top-color: var(--accent-alt); }
   .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
-  .id { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
-  h3 { font-size: 1.35rem; margin: var(--space-3) 0 var(--space-2); }
-  article:hover h3 { color: var(--tone, var(--accent)); }
+  .category { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  h3 { font-size: 1.5rem; margin: var(--space-3) 0 var(--space-2); }
+  article:hover h3 { color: var(--accent); }
   .description { color: var(--text-secondary); margin: 0 0 var(--space-3); flex: 1; }
-  .commit { margin: 0 0 var(--space-3); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; }
 </style>

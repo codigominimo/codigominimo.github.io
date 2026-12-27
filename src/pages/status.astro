@@ -1,7 +1,7 @@
 ---
 import StatCard from '../components/StatCard.astro';
 import { STATUSES } from '../config.ts';
-import { generatedAt, projects } from '../lib/data.ts';
+import { generatedAt, projects, repoCount } from '../lib/data.ts';
 import type { Status } from '../lib/types.ts';
 import Layout from '../layouts/Layout.astro';
 
@@ -17,19 +17,19 @@ const updated = new Intl.DateTimeFormat('es-ES', {
 }).format(new Date(generatedAt));
 ---
 
-<Layout title="Estado" description="Estado de los proyectos públicos de Código Mínimo.">
-  <p class="eyebrow">Panel</p>
+<Layout title="Estado" description="Estado de los proyectos de Código Mínimo.">
+  <p class="eyebrow">panel</p>
   <h1>Estado</h1>
   <p class="lead">
     El estado lo declara cada proyecto en sus metadatos; no se deduce de la actividad. Sin
     declaración, consta como «Sin clasificar».
   </p>
   <dl class="metrics">
-    <StatCard label="Repositorios públicos" value={projects.length} />
+    <StatCard label="Proyectos" value={projects.length} />
+    <StatCard label="Repositorios públicos" value={repoCount} />
     {rows.map(({ status, total }) => <StatCard label={STATUSES[status]} value={total} />)}
   </dl>
   <p class="meta">
     Última actualización de datos: <time datetime={generatedAt}>{updated} UTC</time>
   </p>
 </Layout>
-

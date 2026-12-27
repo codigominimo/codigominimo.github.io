@@ -1,62 +1,22 @@
 ---
 import ProjectCard from '../components/ProjectCard.astro';
-import { CATEGORIES, STATUSES } from '../config.ts';
+import ProjectFilters from '../components/ProjectFilters.astro';
 import { projects } from '../lib/data.ts';
+import { toEntry } from '../lib/filter.ts';
 import Layout from '../layouts/Layout.astro';
-
-// Solo se ofrecen los valores presentes en los datos.
-const options = (values: string[], labels?: Record<string, string>) =>
-  [...new Set(values)]
-    .map((value) => ({ value, label: labels?.[value] ?? value }))
-    .sort((a, b) => a.label.localeCompare(b.label, 'es'));
-
-const filters = [
-  { name: 'category', label: 'Categoría', options: options(projects.map((p) => p.category), CATEGORIES) },
-  { name: 'status', label: 'Estado', options: options(projects.map((p) => p.status), STATUSES) },
-  { name: 'language', label: 'Lenguaje', options: options(projects.flatMap((p) => p.languages)) },
-];
 ---
 
-<Layout title="Proyectos" description="Todos los repositorios públicos de Código Mínimo.">
-  <p class="eyebrow">Catálogo</p>
+<Layout title="Proyectos" description="Proyectos de software de Código Mínimo.">
+  <p class="eyebrow">catálogo</p>
   <h1>Proyectos</h1>
+  <ProjectFilters projects={projects} />
 
-  <!-- Sin JavaScript queda oculto y se ve la lista completa. -->
-  <form id="filters" class="card" role="search" hidden>
-    <label class="search">Buscar<input type="search" name="text" autocomplete="off" /></label>
-    {filters.map((filter) => (
-      <label>
-        {filter.label}
-        <select name={filter.name}>
-          <option value="">Todos</option>
-          {filter.options.map((o) => <option value={o.value}>{o.label}</option>)}
-        </select>
-      </label>
-    ))}
-    <label>
-      Orden
-      <select name="sort">
-        <option value="activity">Actividad reciente</option>
-        <option value="name">Alfabético</option>
-      </select>
-    </label>
-  </form>
-
-  <p class="meta" id="count" aria-live="polite">{projects.length} repositorios públicos</p>
+  <p class="meta" id="count" aria-live="polite">{projects.length} proyectos</p>
   <p id="empty" hidden>Ningún proyecto coincide con la búsqueda.</p>
   <h2 class="sr-only">Resultados</h2>
   <ul class="grid" id="catalog">
     {projects.map((project) => (
-      <li
-        data-entry={JSON.stringify({
-          name: project.name,
-          description: project.description ?? '',
-          status: project.status,
-          category: project.category,
-          languages: project.languages,
-          activity: project.lastCommit?.date ?? project.createdAt,
-        })}
-      >
+      <li data-entry={JSON.stringify(toEntry(project))}>
         <ProjectCard project={project} />
       </li>
     ))}
@@ -85,7 +45,7 @@ const filters = [
       if (!element.hidden) visible++;
       catalog.append(element);
     }
-    count.textContent = `${visible} de ${items.length} repositorios`;
+    count.textContent = `${visible} de ${items.length} proyectos`;
     empty.hidden = visible > 0;
   }
 
@@ -95,12 +55,3 @@ const filters = [
   // El navegador puede restaurar valores al volver atrás.
   addEventListener('pageshow', apply);
 </script>
-
-<style>
-  form { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3); margin-block: var(--space-4) var(--space-3); }
-  form[hidden] { display: none; }
-  label { display: flex; flex-direction: column; gap: var(--space-1); font: var(--step-meta) var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); flex: 1 1 9rem; }
-  .search { flex: 2 1 14rem; }
-  input, select { font: 0.95rem var(--font-sans); color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); padding: 0.55rem 0.65rem; width: 100%; transition: border-color var(--transition); }
-  input:hover, select:hover { border-color: var(--border-accent); }
-</style>

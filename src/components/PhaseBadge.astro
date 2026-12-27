@@ -1,0 +1,12 @@
+---
+import { PHASES } from '../config.ts';
+import type { Phase } from '../lib/types.ts';
+
+interface Props {
+  phase: Phase | null;
+}
+
+const { phase } = Astro.props;
+---
+
+<span class="meta">Fase: {phase ? PHASES[phase] : 'sin declarar'}</span>
