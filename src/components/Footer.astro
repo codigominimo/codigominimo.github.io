@@ -1,29 +1,33 @@
 ---
 import { SITE } from '../config.ts';
-import { generatedAt } from '../lib/data.ts';
+import { generatedAt, projects, repoCount } from '../lib/data.ts';
 import { formatDate } from '../lib/format.ts';
 import { href } from '../lib/url.ts';
 ---
 
 <footer>
   <div class="wrap">
-    <p class="motto"><span aria-hidden="true">$ </span>menos código, más claridad</p>
+    <p class="motto">{SITE.motto}</p>
     <nav aria-label="Pie de página">
       <a href={href('/projects')}>Proyectos</a>
+      <a href={href('/lab')}>Laboratorio</a>
+      <a href={href('/activity')}>Actividad</a>
       <a href={href('/status')}>Estado</a>
       <a href={href('/about')}>Acerca de</a>
       <a href={SITE.githubUrl}>github.com/{SITE.owner}</a>
     </nav>
-    <p class="meta">{SITE.name} · datos de GitHub del <time datetime={generatedAt}>{formatDate(generatedAt)}</time></p>
+    <p class="meta">
+      {SITE.name} · {projects.length} proyectos · {repoCount} repositorios públicos · datos de GitHub del
+      <time datetime={generatedAt}>{formatDate(generatedAt)}</time>
+    </p>
   </div>
 </footer>
 
 <style>
-  footer { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-block: 2rem 2.5rem; }
-  .motto { font-family: var(--font-mono); margin: 0 0 var(--space-3); }
-  .motto span { color: var(--accent); }
-  nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: 0.9rem; margin-bottom: var(--space-3); }
-  nav a { color: var(--text-secondary); text-decoration: none; }
+  footer { margin-top: auto; border-top: 1px solid var(--border-subtle); padding-block: var(--space-5) 2.5rem; }
+  .motto { font: 700 clamp(1.3rem, 1rem + 1.6vw, 2rem)/1.25 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--space-4); }
+  nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font: var(--step-meta) var(--font-mono); text-transform: uppercase; margin-bottom: var(--space-4); }
+  nav a { color: var(--text-secondary); text-decoration: none; padding-block: var(--space-1); }
   nav a:hover { color: var(--accent); }
   .meta { margin: 0; }
 </style>

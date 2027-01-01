@@ -1,0 +1,84 @@
+{
+    "code":  "CM-03",
+    "repository":  "CapsuleOS",
+    "tagline":  "Meter un sistema operativo entero en un solo .exe de Windows. Todavía no lo hace.",
+    "features":  [
+                     {
+                         "name":  "Ventana de diagnóstico del equipo",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Discos RAW y VHD con copy-on-write (en pruebas)",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "CPU x86-64 emulada: subconjunto de instrucciones",
+                         "status":  "in-progress"
+                     },
+                     {
+                         "name":  "Aceleración WHPX con programas de ejemplo",
+                         "status":  "in-progress"
+                     },
+                     {
+                         "name":  "Red virtio-net sin TCP",
+                         "status":  "in-progress"
+                     },
+                     {
+                         "name":  "Arrancar sistemas operativos reales",
+                         "status":  "planned"
+                     }
+                 ],
+    "specifications":  {
+                           "Anfitrión":  "Windows 10 u 11 (x64)",
+                           "Rust":  "1.80 o posterior"
+                       },
+    "sections":  [
+                     {
+                         "title":  "Motores de ejecución",
+                         "text":  "Dos caminos previstos, ambos todavía parciales.",
+                         "items":  [
+                                       "Emulación por software: subconjunto de instrucciones x86-64",
+                                       "Aceleración WHPX: ejecuta programas de ejemplo",
+                                       "ARM64 y RISC-V: no implementados"
+                                   ]
+                     },
+                     {
+                         "title":  "Dispositivos y almacenamiento",
+                         "items":  [
+                                       "Puerto serie, disco IDE, PCI, teclado y ratón en versiones básicas",
+                                       "Discos RAW y VHD con cambios guardados aparte",
+                                       "Red virtio-net con NAT, sin TCP"
+                                   ]
+                     },
+                     {
+                         "title":  "Aislamiento",
+                         "text":  "La idea es probar cosas en un entorno aparte conservando intacto el disco original. No se ha verificado como barrera de seguridad.",
+                         "items":  [
+
+                                   ]
+                     }
+                 ],
+    "architecture":  {
+                         "description":  "Arquitectura prevista: un constructor que empaqueta y un runtime dentro del .exe.",
+                         "diagram":  "imagen de disco -\u003e Capsule Builder -\u003e Capsule.exe\nCapsule.exe = bundle + VMM (WHPX | emulación) + dispositivos + ventana",
+                         "components":  [
+                                            {
+                                                "name":  "capsule-vmm",
+                                                "description":  "Coordina la máquina virtual."
+                                            },
+                                            {
+                                                "name":  "capsule-cpu / capsule-whpx",
+                                                "description":  "CPU emulada y aceleración por hardware."
+                                            },
+                                            {
+                                                "name":  "capsule-devices / capsule-storage",
+                                                "description":  "Dispositivos virtuales y discos."
+                                            },
+                                            {
+                                                "name":  "capsule-bundle",
+                                                "description":  "Formato de empaquetado."
+                                            }
+                                        ]
+                     },
+    "documentation":  "https://github.com/codigominimo/CapsuleOS/tree/HEAD/docs"
+}

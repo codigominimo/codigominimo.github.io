@@ -110,17 +110,35 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
     };
   }
 
+  const license = (value: unknown): string | null => {
+    const id = value ? record(value).spdx_id : null;
+    return typeof id === 'string' && id !== 'NOASSERTION' ? id : null;
+  };
+
+  /** Dato opcional: si no está disponible, no se muestra. */
+  async function workflow(base: string, branch: string): Promise<RepoData['workflow']> {
+    try {
+      const data = await json(`${base}/actions/runs?branch=${encodeURIComponent(branch)}&status=completed&per_page=1`);
+      const [run] = data ? list(record(data).workflow_runs) : [];
+      if (!run) return null;
+      return { name: str(run.name, 'run.name'), conclusion: str(run.conclusion, 'run.conclusion'), url: link(run.html_url) };
+    } catch {
+      return null;
+    }
+  }
+
   async function repository(repo: Json): Promise<RepoData> {
     const name = str(repo.name, 'name');
     const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
     const pushedAt = str(repo.pushed_at, 'pushed_at');
     const cached = previous?.repos.find((r) => r.name === name && r.pushedAt === pushedAt && r.docs);
+    const branch = str(repo.default_branch, 'default_branch');
 
     const { languages, commits, docs, metadataSource } =
-      cached ?? (await content(base, str(repo.default_branch, 'default_branch')));
+      cached ?? (await content(base, branch));
 
     // Publicar una release no cambia pushed_at: siempre se consultan.
-    const releases = list((await json(`${base}/releases?per_page=${RECENT}`)) ?? [])
+    const releases = list((await json(`${base}/releases?per_page=100`)) ?? [])
       // Con token, la API también devuelve borradores.
       .filter((r) => r.draft === false)
       .map((r): Release => ({
@@ -158,6 +176,9 @@ export async function collect(options: CollectOptions): Promise<Snapshot> {
       releases,
       docs,
       metadataSource,
+      license: license(repo.license),
+      website: typeof repo.homepage === 'string' && repo.homepage.startsWith('https://') ? repo.homepage : null,
+      workflow: await workflow(base, branch),
     };
   }
 

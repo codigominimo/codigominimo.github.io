@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T12:40:44.783Z",
+  "generatedAt": "2027-01-01T15:39:19.661Z",
   "repos": [
     {
       "name": "Capsule-Chip8",
@@ -15,8 +15,20 @@
       "archived": false,
       "createdAt": "2026-11-24T09:14:28Z",
       "updatedAt": "2026-11-24T10:55:35Z",
-      "pushedAt": "2026-11-24T16:22:29Z",
+      "pushedAt": "2027-01-01T13:49:56Z",
       "commits": [
+        {
+          "sha": "336323c2451298a5d1fa335bf4227dcc909508b2",
+          "message": "Add project.yml metadata for codigominimo.github.io",
+          "date": "2027-01-01T13:49:39Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/336323c2451298a5d1fa335bf4227dcc909508b2"
+        },
+        {
+          "sha": "de1961af6b97ac06db6a8bcbd325aad3b45ef963",
+          "message": "Rewrite README in English and Spanish with screenshots",
+          "date": "2027-01-01T09:42:37Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/commit/de1961af6b97ac06db6a8bcbd325aad3b45ef963"
+        },
         {
           "sha": "690a20006e8dd7bfbcf5a8387a82bb4db8829ee8",
           "message": "Add in-game menu to capsule executable",
@@ -78,9 +90,27 @@
           "url": "https://github.com/codigominimo/Capsule-Chip8/commit/c55a87cf972bbb6fb56b2b4f3c9b157c432d31aa"
         }
       ],
-      "releases": [],
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "name": "Capsule-CHIP8 v0.1.0",
+          "publishedAt": "2027-01-01T09:45:17Z",
+          "url": "https://github.com/codigominimo/Capsule-Chip8/releases/tag/v0.1.0",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "capsule-chip8-v0.1.0-windows-x64.zip",
+              "url": "https://github.com/codigominimo/Capsule-Chip8/releases/download/v0.1.0/capsule-chip8-v0.1.0-windows-x64.zip",
+              "size": 414758
+            }
+          ]
+        }
+      ],
       "docs": [],
-      "metadataSource": null
+      "metadataSource": "name: Capsule-CHIP8\ndescription: >\n  Emulador de CHIP-8 escrito en Rust que empaqueta un ROM en un único ejecutable.\n  El juego generado guarda su propia partida y sus controles dentro de ese mismo archivo.\nstatus: active\nphase: stable\ncategory: virtualization\nfeatured: false\ngoals:\n  - Convertir un ROM de CHIP-8 en un juego autocontenido que se guarda a sí mismo\n",
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "CapsuleOS",
@@ -95,8 +125,38 @@
       "archived": false,
       "createdAt": "2026-11-20T09:43:54Z",
       "updatedAt": "2026-11-20T10:07:31Z",
-      "pushedAt": "2026-11-21T20:33:09Z",
+      "pushedAt": "2027-01-01T15:37:10Z",
       "commits": [
+        {
+          "sha": "963e158b1ad19c53d8e56bc6199a58cbfb392bd8",
+          "message": "Phase 1: boot a real 64-bit Linux kernel on WHPX",
+          "date": "2027-01-01T15:37:08Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/963e158b1ad19c53d8e56bc6199a58cbfb392bd8"
+        },
+        {
+          "sha": "8c6b542cbbd5a3485f6d7b6e10404d5a21a6634f",
+          "message": "Phase 0: pass clippy, add CI, split capsule-cpu and fix firmware stub",
+          "date": "2027-01-01T14:55:52Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/8c6b542cbbd5a3485f6d7b6e10404d5a21a6634f"
+        },
+        {
+          "sha": "d7a9018454fed7cf1404df23894d49509be7c69e",
+          "message": "docs: new roadmap focused on booting Linux with WHPX",
+          "date": "2027-01-01T14:49:46Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/d7a9018454fed7cf1404df23894d49509be7c69e"
+        },
+        {
+          "sha": "b18ec389c7ad37729b7df47749892dbb63a6666a",
+          "message": "docs: add project.yml for the project page",
+          "date": "2027-01-01T14:44:34Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/b18ec389c7ad37729b7df47749892dbb63a6666a"
+        },
+        {
+          "sha": "5916c7cf9457ab1d1b994686a5684fcd4ff59e04",
+          "message": "m12: fix 16-bit decoding, CS base fetches and address truncation",
+          "date": "2027-01-01T14:42:16Z",
+          "url": "https://github.com/codigominimo/CapsuleOS/commit/5916c7cf9457ab1d1b994686a5684fcd4ff59e04"
+        },
         {
           "sha": "76ccd2a6f792fbb647324dde59a9e1fe62d17292",
           "message": "m12: add INS/OUTS and 0x82 group1 decode for SeaBIOS",
@@ -186,36 +246,6 @@
           "message": "m12: advance SeaBIOS real-mode CPU execution and document reproducible blocker",
           "date": "2026-11-21T15:12:24Z",
           "url": "https://github.com/codigominimo/CapsuleOS/commit/4f5c783f38d576a80577da1c76ca82dce2ef542a"
-        },
-        {
-          "sha": "5d4971a2423ccb3d37f3db7934cad826626ae59d",
-          "message": "m12: add real-mode SeaBIOS boot probe, ROM mapping fix, and firmware diagnostics",
-          "date": "2026-11-21T13:46:46Z",
-          "url": "https://github.com/codigominimo/CapsuleOS/commit/5d4971a2423ccb3d37f3db7934cad826626ae59d"
-        },
-        {
-          "sha": "a2d2feb6938cbc8cd9b32760ccd2316790228d45",
-          "message": "bundle: add v3 format with sha256+hmac integrity and v1/v2 compatibility",
-          "date": "2026-11-21T13:25:39Z",
-          "url": "https://github.com/codigominimo/CapsuleOS/commit/a2d2feb6938cbc8cd9b32760ccd2316790228d45"
-        },
-        {
-          "sha": "50965061ca773cb42ababbcc92ee0d4e6b607709",
-          "message": "docs: update M15-M17 bundle status for v2 deflate+crc and appended boot probe",
-          "date": "2026-11-21T13:16:51Z",
-          "url": "https://github.com/codigominimo/CapsuleOS/commit/50965061ca773cb42ababbcc92ee0d4e6b607709"
-        },
-        {
-          "sha": "719d2c8f6719126ffb88c9fcb265717898c30a2f",
-          "message": "cpu: add minimal Jcc rel32 support for 0F 80..8F",
-          "date": "2026-11-21T13:13:02Z",
-          "url": "https://github.com/codigominimo/CapsuleOS/commit/719d2c8f6719126ffb88c9fcb265717898c30a2f"
-        },
-        {
-          "sha": "29fb0a177ab37279fcdae9b23bb26adfdb20cf5b",
-          "message": "cpu: add minimal PUSHF/POPF, CPUID, RDTSC and MSR stubs",
-          "date": "2026-11-21T13:11:22Z",
-          "url": "https://github.com/codigominimo/CapsuleOS/commit/29fb0a177ab37279fcdae9b23bb26adfdb20cf5b"
         }
       ],
       "releases": [],
@@ -225,16 +255,23 @@
         "docs/ROADMAP.md",
         "docs/TECHNICAL_LIMITATIONS.md"
       ],
-      "metadataSource": null
+      "metadataSource": "name: CapsuleOS\ndescription: >\n  Máquina virtual para Windows escrita en Rust, con CPU x86-64 emulada parcial, discos y dispositivos básicos, probada con programas de ejemplo.\n  Todavía no arranca un sistema operativo real.\nstatus: experimental\nphase: development\ncategory: virtualization\ngoals:\n  - Llevar un sistema operativo listo para usar en un único archivo .exe de Windows\n  - Ejecutarlo sin instalar VirtualBox, VMware ni QEMU\n  - Compartir entornos ya preparados para clase, pruebas o demostraciones\n  - Probar cosas en un entorno aislado conservando intacto el disco original\nroadmap:\n  current: \"Fase 2: interrupciones y temporizadores para llegar a una consola de Linux\"\n  next: \"Fase 3: arrancar Alpine desde un disco virtual\"\n",
+      "license": "MIT",
+      "website": null,
+      "workflow": {
+        "name": "CI",
+        "conclusion": "success",
+        "url": "https://github.com/codigominimo/CapsuleOS/actions/runs/53159869283"
+      }
     },
     {
       "name": "codigominimo.github.io",
       "url": "https://github.com/codigominimo/codigominimo.github.io",
       "description": null,
       "languages": {
-        "TypeScript": 31711,
-        "Astro": 20220,
-        "CSS": 1607,
+        "TypeScript": 35395,
+        "Astro": 29426,
+        "CSS": 5936,
         "JavaScript": 612
       },
       "stars": 0,
@@ -243,8 +280,14 @@
       "archived": false,
       "createdAt": "2026-12-27T09:43:05Z",
       "updatedAt": "2026-12-27T12:09:26Z",
-      "pushedAt": "2026-12-27T12:28:56Z",
+      "pushedAt": "2026-12-27T12:42:32Z",
       "commits": [
+        {
+          "sha": "0d133aca25461152efe794954e561ef2fc3a64da",
+          "message": "Proyectos frente a repositorios, fases técnicas, actividad por proyecto y fichas con descargas",
+          "date": "2026-12-27T12:42:28Z",
+          "url": "https://github.com/codigominimo/codigominimo.github.io/commit/0d133aca25461152efe794954e561ef2fc3a64da"
+        },
         {
           "sha": "fccf27deae13d8792547577e67a3a36959b6410e",
           "message": "Diseño de terminal sobria en la línea de darkderte.github.io",
@@ -275,156 +318,500 @@
         "docs/AUDIT.md",
         "docs/DECISIONS.md"
       ],
-      "metadataSource": null
+      "metadataSource": "# Metadatos que lee la propia web. Formato en docs/DECISIONS.md.\nname: Código Mínimo — Project Lab\ndescription: Portal estático que reúne los proyectos de software de Código Mínimo a partir de GitHub.\nstatus: active\nphase: development\ncategory: other\ngoals:\n  - Mostrar cada proyecto con su estado, sus descargas y sus repositorios\n  - Actualizarse solo desde GitHub, sin servidor\n",
+      "license": "MIT",
+      "website": "https://codigominimo.github.io/",
+      "workflow": {
+        "name": "Publicar",
+        "conclusion": "success",
+        "url": "https://github.com/codigominimo/codigominimo.github.io/actions/runs/53121915843"
+      }
+    },
+    {
+      "name": "Nano-AI-Studio",
+      "url": "https://github.com/codigominimo/Nano-AI-Studio",
+      "description": null,
+      "languages": {
+        "Rust": 186427
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-31T11:26:03Z",
+      "updatedAt": "2026-12-31T11:43:47Z",
+      "pushedAt": "2027-01-01T14:53:36Z",
+      "commits": [
+        {
+          "sha": "68490ee92f14e0a4d08f320e71dfb9e5169a0b87",
+          "message": "Add experimental tools for Qwen models: calculator and current date",
+          "date": "2027-01-01T14:53:34Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/commit/68490ee92f14e0a4d08f320e71dfb9e5169a0b87"
+        },
+        {
+          "sha": "ca53e51fe0bb97a9751fb4c67a10c2122b380de9",
+          "message": "Add project metadata for codigominimo.github.io",
+          "date": "2027-01-01T09:50:57Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/commit/ca53e51fe0bb97a9751fb4c67a10c2122b380de9"
+        },
+        {
+          "sha": "70c2ef1f71baea2327de2a719fd18b79fca556b2",
+          "message": "Add English and Spanish READMEs with screenshot",
+          "date": "2027-01-01T09:41:30Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/commit/70c2ef1f71baea2327de2a719fd18b79fca556b2"
+        },
+        {
+          "sha": "e77a95e0ffca5e0d69ee18b5fda3d7cc3dc79dac",
+          "message": "Add Nano AI Studio: CPU GGUF inference engine with chat UI",
+          "date": "2026-12-31T11:43:41Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/commit/e77a95e0ffca5e0d69ee18b5fda3d7cc3dc79dac"
+        },
+        {
+          "sha": "c45a43faf9ae53010b6166ba41389cce86e8292b",
+          "message": "Initial commit",
+          "date": "2026-12-31T11:26:05Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/commit/c45a43faf9ae53010b6166ba41389cce86e8292b"
+        }
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "name": "Nano AI Studio 0.1.0",
+          "publishedAt": "2026-12-31T12:17:40Z",
+          "url": "https://github.com/codigominimo/Nano-AI-Studio/releases/tag/v0.1.0",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "nano-ai-studio-0.1.0-windows-x86_64.exe",
+              "url": "https://github.com/codigominimo/Nano-AI-Studio/releases/download/v0.1.0/nano-ai-studio-0.1.0-windows-x86_64.exe",
+              "size": 4624896
+            }
+          ]
+        }
+      ],
+      "docs": [],
+      "metadataSource": "name: Nano AI Studio\ndescription: >\n  Aplicación de escritorio para chatear en local con modelos de IA en formato GGUF, ejecutados en la\n  CPU con un motor propio escrito en Rust. Permite buscar y descargar modelos de Hugging Face.\nstatus: active\nphase: development\ncategory: artificial-intelligence\n",
+      "license": "MIT",
+      "website": null,
+      "workflow": null
+    },
+    {
+      "name": "Nano-Drive",
+      "url": "https://github.com/codigominimo/Nano-Drive",
+      "description": null,
+      "languages": {
+        "Rust": 74530,
+        "PowerShell": 8347,
+        "Java": 2058
+      },
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2027-01-01T11:35:58Z",
+      "updatedAt": "2027-01-01T14:40:12Z",
+      "pushedAt": "2027-01-01T15:34:11Z",
+      "commits": [
+        {
+          "sha": "e497af0fe222b511d0b43fc0aff5a1b2df2ce3e2",
+          "message": "Anade firmware para la CYD (ESP32-2432S028R)",
+          "date": "2027-01-01T15:34:06Z",
+          "url": "https://github.com/codigominimo/Nano-Drive/commit/e497af0fe222b511d0b43fc0aff5a1b2df2ce3e2"
+        },
+        {
+          "sha": "5078ac8d28e575bc2dd9f93afd879cc8b7eef6c0",
+          "message": "Primera base de Nano Drive: OBD-II de solo lectura, panel CPUI y escaneo Bluetooth",
+          "date": "2027-01-01T14:39:37Z",
+          "url": "https://github.com/codigominimo/Nano-Drive/commit/5078ac8d28e575bc2dd9f93afd879cc8b7eef6c0"
+        },
+        {
+          "sha": "aca2fe93001dac40a8f444f5b153abec0977f47e",
+          "message": "Initial commit",
+          "date": "2027-01-01T11:36:00Z",
+          "url": "https://github.com/codigominimo/Nano-Drive/commit/aca2fe93001dac40a8f444f5b153abec0977f47e"
+        }
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.0",
+          "name": "Nano Drive 0.1.0",
+          "publishedAt": "2027-01-01T14:53:08Z",
+          "url": "https://github.com/codigominimo/Nano-Drive/releases/tag/v0.1.0",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "nanodrive-0.1.0-android-arm64.apk",
+              "url": "https://github.com/codigominimo/Nano-Drive/releases/download/v0.1.0/nanodrive-0.1.0-android-arm64.apk",
+              "size": 1905116
+            },
+            {
+              "name": "nanodrive-0.1.0-windows-x64.exe",
+              "url": "https://github.com/codigominimo/Nano-Drive/releases/download/v0.1.0/nanodrive-0.1.0-windows-x64.exe",
+              "size": 4355584
+            },
+            {
+              "name": "THIRD-PARTY-LICENSES.txt",
+              "url": "https://github.com/codigominimo/Nano-Drive/releases/download/v0.1.0/THIRD-PARTY-LICENSES.txt",
+              "size": 963300
+            }
+          ]
+        }
+      ],
+      "docs": [
+        "docs/ANDROID.md",
+        "docs/ARCHITECTURE.md",
+        "docs/BUILD.md",
+        "docs/CYD.md",
+        "docs/DEVICES.md",
+        "docs/PROTOCOLS.md",
+        "docs/ROADMAP.md",
+        "docs/TESTING.md",
+        "docs/VIABILITY.md"
+      ],
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "Nano-OS",
       "url": "https://github.com/codigominimo/Nano-OS",
-      "description": null,
+      "description": "A modular, lightweight operating system written in Rust, designed for minimal resource usage, portability and extensibility.",
       "languages": {
-        "Rust": 908462,
+        "Rust": 1966398,
         "PowerShell": 2896,
-        "Linker Script": 715
+        "Linker Script": 1271
       },
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
       "archived": false,
       "createdAt": "2026-12-25T23:23:05Z",
-      "updatedAt": "2026-12-25T23:33:19Z",
-      "pushedAt": "2026-12-27T11:27:29Z",
+      "updatedAt": "2026-12-27T21:12:08Z",
+      "pushedAt": "2027-01-01T14:57:45Z",
       "commits": [
         {
-          "sha": "b244a59889fdbfcd90759b97cb915f46e4802970",
-          "message": "Perfiles core, server y desktop, y consola del sistema instalado",
-          "date": "2026-12-27T11:24:16Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/b244a59889fdbfcd90759b97cb915f46e4802970"
+          "sha": "b29cdcf5abd91a86aaf0b90ec5f6dd5a349e6175",
+          "message": "Merge pull request #34 from codigominimo/vault-argon2",
+          "date": "2027-01-01T14:57:38Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/b29cdcf5abd91a86aaf0b90ec5f6dd5a349e6175"
         },
         {
-          "sha": "d7e704dd99740ea243926d7b01d419646dd1fa6a",
-          "message": "Pantalla virtio-gpu",
-          "date": "2026-12-27T09:39:51Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/d7e704dd99740ea243926d7b01d419646dd1fa6a"
+          "sha": "3a4a7b3c7ad5e9b772a34b08b6023e087026b44a",
+          "message": "Merge pull request #33 from codigominimo/registro-remoto",
+          "date": "2027-01-01T14:57:19Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/3a4a7b3c7ad5e9b772a34b08b6023e087026b44a"
         },
         {
-          "sha": "0f920cfa9a397b54b9d2229b3924872a4d11b225",
-          "message": "Red USB por RNDIS para moviles Android",
-          "date": "2026-12-27T01:05:42Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/0f920cfa9a397b54b9d2229b3924872a4d11b225"
+          "sha": "690d6f3b18e13a744d47696ed04b305328053549",
+          "message": "Almacen de secretos: clave derivada con Argon2id",
+          "date": "2027-01-01T14:50:07Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/690d6f3b18e13a744d47696ed04b305328053549"
         },
         {
-          "sha": "f3ba3e68ba7165e8d5f4aa92ad09d995f1c5ce83",
-          "message": "Controladores de entrada virtio-input, tableta USB y raton de VMware",
-          "date": "2026-12-27T00:33:15Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/f3ba3e68ba7165e8d5f4aa92ad09d995f1c5ce83"
+          "sha": "7598b849c46c80efb7de9c4aa40f90f7ab037047",
+          "message": "Nano Security: copiar el registro en otra maquina",
+          "date": "2027-01-01T14:35:52Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/7598b849c46c80efb7de9c4aa40f90f7ab037047"
         },
         {
-          "sha": "233af26871716e977be730b62c1c8beaebd58996",
-          "message": "Apagado, reinicio, reloj y watchdog",
-          "date": "2026-12-27T00:07:14Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/233af26871716e977be730b62c1c8beaebd58996"
+          "sha": "d9b20df0ac69d19e166e48f6d2f384fa36e196c5",
+          "message": "Merge pull request #32 from codigominimo/docs-pendientes",
+          "date": "2027-01-01T14:17:11Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/d9b20df0ac69d19e166e48f6d2f384fa36e196c5"
         },
         {
-          "sha": "c623977c9bd5ed11ae12b94ff443296a69b0f0e8",
-          "message": "Controladores de red pcnet, vmxnet3 y USB CDC-ECM",
-          "date": "2026-12-26T23:24:01Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/c623977c9bd5ed11ae12b94ff443296a69b0f0e8"
+          "sha": "ad64a1be41396625e368cf74854369a8569b2496",
+          "message": "Documentos al dia: Nano Security y firmas de aplicaciones",
+          "date": "2027-01-01T14:14:44Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/ad64a1be41396625e368cf74854369a8569b2496"
         },
         {
-          "sha": "dd9277e250cb64eb5bf678c9ed205788ac307f29",
-          "message": "Controladores de disco virtio-scsi, IDE, pvscsi, MegaRAID y LSI SAS",
-          "date": "2026-12-26T22:34:02Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/dd9277e250cb64eb5bf678c9ed205788ac307f29"
+          "sha": "21c8c5b5ad85e1a8247621ef74c42ae36494b9e3",
+          "message": "Merge pull request #31 from codigominimo/project-yml",
+          "date": "2027-01-01T09:51:47Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/21c8c5b5ad85e1a8247621ef74c42ae36494b9e3"
         },
         {
-          "sha": "ad76b57250c5d7b8c18701d18b6412c18d1e7bf3",
-          "message": "HTTPS para el repositorio y prueba de IA estable",
-          "date": "2026-12-26T21:09:16Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/ad76b57250c5d7b8c18701d18b6412c18d1e7bf3"
+          "sha": "b6b21e73467865922ea81910c245f7940afafe84",
+          "message": "Ficha del proyecto para la web (.github/project.yml)",
+          "date": "2027-01-01T09:51:24Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/b6b21e73467865922ea81910c245f7940afafe84"
         },
         {
-          "sha": "0f1bfe98902472f9f483f2eb64736ab92cb2f33b",
-          "message": "Ingles y teclado US por defecto, documentacion en dos idiomas",
-          "date": "2026-12-26T20:08:11Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/0f1bfe98902472f9f483f2eb64736ab92cb2f33b"
+          "sha": "4f3a8816cb26c8134f5a359b982a67670a38d26a",
+          "message": "Merge pull request #30 from codigominimo/virtio-blk-plazo",
+          "date": "2026-12-31T10:58:01Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/4f3a8816cb26c8134f5a359b982a67670a38d26a"
         },
         {
-          "sha": "8be4e96c060d5c0a9489323bad0f3b3ea4e4fdde",
-          "message": "actualizar trae tambien el kernel del repositorio",
-          "date": "2026-12-26T19:32:24Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/8be4e96c060d5c0a9489323bad0f3b3ea4e4fdde"
+          "sha": "c9c86309c0c9b2c500ff29ec7bc068fd6c7527af",
+          "message": "virtio-blk: plazo de 10 s por peticion, como los demas discos",
+          "date": "2026-12-31T10:44:22Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/c9c86309c0c9b2c500ff29ec7bc068fd6c7527af"
         },
         {
-          "sha": "66b280d22e5003ec312495464b4f5fbcd6dca282",
-          "message": "Actualizacion con vuelta atras en x86-64",
-          "date": "2026-12-26T19:11:23Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/66b280d22e5003ec312495464b4f5fbcd6dca282"
+          "sha": "9c62e0e9c507b28ef9ae71b8dd5a2bc9901960ad",
+          "message": "Merge pull request #29 from codigominimo/nano-security-vault",
+          "date": "2026-12-31T10:05:47Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/9c62e0e9c507b28ef9ae71b8dd5a2bc9901960ad"
         },
         {
-          "sha": "60fbc8b6268f3d439bf92348673761a6205f361a",
-          "message": "Cargador y disco con dos huecos de sistema en x86-64",
-          "date": "2026-12-26T18:53:36Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/60fbc8b6268f3d439bf92348673761a6205f361a"
+          "sha": "405bec716e335c320ec5c58df194f32cb58153cb",
+          "message": "Nano Security fase 6: almacen de secretos cifrado",
+          "date": "2026-12-31T10:04:28Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/405bec716e335c320ec5c58df194f32cb58153cb"
         },
         {
-          "sha": "4f1cbbeed5e0d35acd2cd9573bc52bd934e70283",
-          "message": "Actualizar controladores y modulos de un sistema instalado",
-          "date": "2026-12-26T18:24:52Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/4f1cbbeed5e0d35acd2cd9573bc52bd934e70283"
+          "sha": "e934c0cc8d5b083b0cf2f77cc8c604df61c59c1b",
+          "message": "Merge pull request #28 from codigominimo/nano-security-fase6",
+          "date": "2026-12-31T00:21:12Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/e934c0cc8d5b083b0cf2f77cc8c604df61c59c1b"
         },
         {
-          "sha": "2087e697c19e8a3809d6663a42386c02726b12bf",
-          "message": "Mensajes del arranque en pantalla para diagnosticar en un PC real",
-          "date": "2026-12-26T18:04:59Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/2087e697c19e8a3809d6663a42386c02726b12bf"
+          "sha": "e87f9d9bcd04daf1ad29d4a9c57233e641d59898",
+          "message": "Nano Security fase 6 (parte): varias conexiones y servidor web desde disco",
+          "date": "2026-12-31T00:20:48Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/e87f9d9bcd04daf1ad29d4a9c57233e641d59898"
         },
         {
-          "sha": "6110d65ccfda9c06f6e1407a537debc445b2cb7d",
-          "message": "README: estado actual por arquitectura e instalacion en ARM64 y RISC-V",
-          "date": "2026-12-26T17:45:56Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/6110d65ccfda9c06f6e1407a537debc445b2cb7d"
+          "sha": "9cdbf0adb2ab9eab5c85fb4f3ff23d98fc17ea26",
+          "message": "Merge pull request #27 from codigominimo/nano-security-fase5",
+          "date": "2026-12-30T23:39:11Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/9cdbf0adb2ab9eab5c85fb4f3ff23d98fc17ea26"
         },
         {
-          "sha": "37bb090e5187964406a5ff37e56f211f6ca94012",
-          "message": "Instalador con confirmacion en ARM64 y RISC-V",
-          "date": "2026-12-26T17:45:14Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/37bb090e5187964406a5ff37e56f211f6ca94012"
+          "sha": "63d5e1bb15a56817c08f986d99a3e9ee7004cf34",
+          "message": "Nano Security fase 5: deteccion de escaneos y bloqueo temporal",
+          "date": "2026-12-30T23:38:28Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/63d5e1bb15a56817c08f986d99a3e9ee7004cf34"
         },
         {
-          "sha": "757daf0c659ec37a5eae6f14ac4b5573fa4eb8f2",
-          "message": "Comando para generar el disco de instalacion de ARM64 y RISC-V",
-          "date": "2026-12-26T17:00:11Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/757daf0c659ec37a5eae6f14ac4b5573fa4eb8f2"
+          "sha": "a12c78973e94e3f8b69abf07dd4b1e89570ea630",
+          "message": "Merge pull request #26 from codigominimo/nano-security-fase4",
+          "date": "2026-12-30T23:15:25Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/a12c78973e94e3f8b69abf07dd4b1e89570ea630"
         },
         {
-          "sha": "04e86537bfdec7d606dbb4863b5d9379df72081b",
-          "message": "El cargador ARM64 arranca tambien desde EL2",
-          "date": "2026-12-26T16:50:19Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/04e86537bfdec7d606dbb4863b5d9379df72081b"
+          "sha": "c71c8123e63d1f04ce5a377a9d7f16dc80c040dd",
+          "message": "Nano Security fase 4: cuotas, monitor y perfil server",
+          "date": "2026-12-30T23:14:45Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/c71c8123e63d1f04ce5a377a9d7f16dc80c040dd"
         },
         {
-          "sha": "edad495f4cf1b91160dbe11eaac739f75f9afd58",
-          "message": "Instalacion en disco para ARM64 y RISC-V",
-          "date": "2026-12-26T16:40:56Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/edad495f4cf1b91160dbe11eaac739f75f9afd58"
+          "sha": "d8402971d671d75614e14cebbea1407347d5a694",
+          "message": "Merge pull request #25 from codigominimo/nano-security-fase3",
+          "date": "2026-12-30T22:31:37Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/d8402971d671d75614e14cebbea1407347d5a694"
         },
         {
-          "sha": "6569d6b615a4012c3276e9c45ba08074c5792a6e",
-          "message": "ARM64 y RISC-V arrancan por UEFI",
-          "date": "2026-12-26T16:23:57Z",
-          "url": "https://github.com/codigominimo/Nano-OS/commit/6569d6b615a4012c3276e9c45ba08074c5792a6e"
+          "sha": "88c65a1383584436e05920d98ad841c38af4b56d",
+          "message": "La sesion live no escribe en los discos ni en el firmware",
+          "date": "2026-12-30T22:30:17Z",
+          "url": "https://github.com/codigominimo/Nano-OS/commit/88c65a1383584436e05920d98ad841c38af4b56d"
         }
       ],
-      "releases": [],
+      "releases": [
+        {
+          "tag": "v0.2.1",
+          "name": "Nano OS 0.2.1",
+          "publishedAt": "2026-12-28T23:53:01Z",
+          "url": "https://github.com/codigominimo/Nano-OS/releases/tag/v0.2.1",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "nanoos-base-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-base-arm64.img",
+              "size": 1097728
+            },
+            {
+              "name": "nanoos-base-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-base-riscv64.img",
+              "size": 1046528
+            },
+            {
+              "name": "nanoos-base.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-base.iso",
+              "size": 768000
+            },
+            {
+              "name": "nanoos-core-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-core-offline-arm64.img",
+              "size": 1241088
+            },
+            {
+              "name": "nanoos-core-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-core-offline-riscv64.img",
+              "size": 1181696
+            },
+            {
+              "name": "nanoos-core-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-core-offline.iso",
+              "size": 841728
+            },
+            {
+              "name": "nanoos-desktop-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-desktop-offline-arm64.img",
+              "size": 1267712
+            },
+            {
+              "name": "nanoos-desktop-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-desktop-offline-riscv64.img",
+              "size": 1210368
+            },
+            {
+              "name": "nanoos-desktop-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-desktop-offline.iso",
+              "size": 858112
+            },
+            {
+              "name": "nanoos-live-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-live-arm64.img",
+              "size": 1267712
+            },
+            {
+              "name": "nanoos-live-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-live-riscv64.img",
+              "size": 1210368
+            },
+            {
+              "name": "nanoos-live.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-live.iso",
+              "size": 854016
+            },
+            {
+              "name": "nanoos-server-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-server-offline-arm64.img",
+              "size": 1261568
+            },
+            {
+              "name": "nanoos-server-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-server-offline-riscv64.img",
+              "size": 1204224
+            },
+            {
+              "name": "nanoos-server-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/nanoos-server-offline.iso",
+              "size": 849920
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.1/SHA256SUMS.txt",
+              "size": 1402
+            }
+          ]
+        },
+        {
+          "tag": "v0.2.0",
+          "name": "Nano OS 0.2.0",
+          "publishedAt": "2026-12-27T17:44:05Z",
+          "url": "https://github.com/codigominimo/Nano-OS/releases/tag/v0.2.0",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "nanoos-base-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-base-arm64.img",
+              "size": 446464
+            },
+            {
+              "name": "nanoos-base-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-base-riscv64.img",
+              "size": 436224
+            },
+            {
+              "name": "nanoos-base.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-base.iso",
+              "size": 464896
+            },
+            {
+              "name": "nanoos-core-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-core-offline-arm64.img",
+              "size": 526336
+            },
+            {
+              "name": "nanoos-core-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-core-offline-riscv64.img",
+              "size": 518144
+            },
+            {
+              "name": "nanoos-core-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-core-offline.iso",
+              "size": 526336
+            },
+            {
+              "name": "nanoos-desktop-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-desktop-offline-arm64.img",
+              "size": 555008
+            },
+            {
+              "name": "nanoos-desktop-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-desktop-offline-riscv64.img",
+              "size": 546816
+            },
+            {
+              "name": "nanoos-desktop-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-desktop-offline.iso",
+              "size": 542720
+            },
+            {
+              "name": "nanoos-live-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-live-arm64.img",
+              "size": 555008
+            },
+            {
+              "name": "nanoos-live-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-live-riscv64.img",
+              "size": 546816
+            },
+            {
+              "name": "nanoos-live.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-live.iso",
+              "size": 538624
+            },
+            {
+              "name": "nanoos-server-offline-arm64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-server-offline-arm64.img",
+              "size": 548864
+            },
+            {
+              "name": "nanoos-server-offline-riscv64.img",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-server-offline-riscv64.img",
+              "size": 540672
+            },
+            {
+              "name": "nanoos-server-offline.iso",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/nanoos-server-offline.iso",
+              "size": 534528
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/codigominimo/Nano-OS/releases/download/v0.2.0/SHA256SUMS.txt",
+              "size": 1387
+            }
+          ]
+        }
+      ],
       "docs": [
+        "docs/APPS.es.md",
+        "docs/APPS.md",
         "docs/ARCHITECTURE.es.md",
         "docs/ARCHITECTURE.md",
+        "docs/CONSOLE.es.md",
+        "docs/CONSOLE.md",
+        "docs/HARDWARE.es.md",
+        "docs/HARDWARE.md",
         "docs/INSTALL.es.md",
         "docs/INSTALL.md",
         "docs/KERNEL-UPDATE.es.md",
         "docs/KERNEL-UPDATE.md",
+        "docs/PACKAGES.es.md",
+        "docs/PACKAGES.md",
         "docs/ROADMAP.es.md",
         "docs/ROADMAP.md",
+        "docs/SDK.es.md",
+        "docs/SDK.md",
+        "docs/SECURITY.es.md",
+        "docs/SECURITY.md",
         "docs/reports/PHASE-1.es.md",
         "docs/reports/PHASE-1.md",
         "docs/reports/PHASE-10.es.md",
@@ -446,7 +833,64 @@
         "docs/reports/PHASE-9.es.md",
         "docs/reports/PHASE-9.md"
       ],
-      "metadataSource": null
+      "metadataSource": "name: Nano OS\ndescription: >\n  Sistema operativo pequeño y modular, escrito desde cero en Rust, que arranca por UEFI en x86-64, ARM64 y RISC-V y carga solo lo que el equipo necesita.\n  Está en desarrollo y probado casi solo en QEMU.\nstatus: active\nphase: development\ncategory: operating-system\nfeatured: false\ngoals:\n  - Usar los mínimos recursos posibles\n  - Ser portable entre arquitecturas, con un núcleo común\n  - Ser extensible mediante módulos y controladores en paquetes firmados\n  - Cargar en cada equipo solo lo que necesita\n",
+      "license": "MIT",
+      "website": "https://codigominimo.github.io/projects/nano-os/",
+      "workflow": null
+    },
+    {
+      "name": "Nano-OS-Repository",
+      "url": "https://github.com/codigominimo/Nano-OS-Repository",
+      "description": "Official package repository for Nano OS. Discover, distribute and install modules, drivers and applications across supported architectures.",
+      "languages": {},
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-27T21:28:31Z",
+      "updatedAt": "2026-12-27T21:28:33Z",
+      "pushedAt": "2026-12-27T21:28:33Z",
+      "commits": [
+        {
+          "sha": "9d4223c839264ba9721895f6e34dd0ae87f7eb96",
+          "message": "Initial commit",
+          "date": "2026-12-27T21:28:33Z",
+          "url": "https://github.com/codigominimo/Nano-OS-Repository/commit/9d4223c839264ba9721895f6e34dd0ae87f7eb96"
+        }
+      ],
+      "releases": [],
+      "docs": [],
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
+    },
+    {
+      "name": "Nano-OS-SDK",
+      "url": "https://github.com/codigominimo/Nano-OS-SDK",
+      "description": "Official Software Development Kit for Nano OS. Build, compile, debug and package native applications for a modular, lightweight operating system.",
+      "languages": {},
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "archived": false,
+      "createdAt": "2026-12-27T21:31:51Z",
+      "updatedAt": "2026-12-27T21:31:53Z",
+      "pushedAt": "2026-12-27T21:31:53Z",
+      "commits": [
+        {
+          "sha": "a4d06008d8f3cdac13202255afe1e64d67bf9df0",
+          "message": "Initial commit",
+          "date": "2026-12-27T21:31:53Z",
+          "url": "https://github.com/codigominimo/Nano-OS-SDK/commit/a4d06008d8f3cdac13202255afe1e64d67bf9df0"
+        }
+      ],
+      "releases": [],
+      "docs": [],
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "NanoDNS",
@@ -504,7 +948,10 @@
       ],
       "releases": [],
       "docs": [],
-      "metadataSource": null
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "NanoOS",
@@ -678,7 +1125,10 @@
         "docs/phase8-report.md",
         "docs/phase9-report.md"
       ],
-      "metadataSource": null
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "NanoRemoteDesktop",
@@ -724,7 +1174,10 @@
       ],
       "releases": [],
       "docs": [],
-      "metadataSource": null
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "PicoWatch",
@@ -799,7 +1252,10 @@
       ],
       "releases": [],
       "docs": [],
-      "metadataSource": null
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     },
     {
       "name": "Snake",
@@ -846,7 +1302,10 @@
         }
       ],
       "docs": [],
-      "metadataSource": null
+      "metadataSource": null,
+      "license": "MIT",
+      "website": null,
+      "workflow": null
     }
   ]
 }

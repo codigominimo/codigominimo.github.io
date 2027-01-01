@@ -5,41 +5,49 @@ import type { Project } from '../lib/types.ts';
 import { href } from '../lib/url.ts';
 import PhaseBadge from './PhaseBadge.astro';
 import StatusBadge from './StatusBadge.astro';
+import Visual from './Visual.astro';
 
 interface Props {
   project: Project;
+  /** Formato apaisado para el proyecto principal. */
+  wide?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, wide } = Astro.props;
 ---
 
-<article class="card card-link">
-  <div class="top">
-    <p class="meta category">
-      {CATEGORIES[project.category]}{project.featured && <span class="star"> · Destacado</span>}
+<article class:list={['card card-link', { wide }]}>
+  <Visual project={project} eager={wide} />
+  <div class="body">
+    <p class="meta top">
+      <span>{project.code && `${project.code} / `}{CATEGORIES[project.category]}</span>
+      {project.featured && <span class="star">Destacado</span>}
     </p>
-    <StatusBadge status={project.status} />
+    <h3><a class="stretched" href={href(`/projects/${project.slug}`)}>{project.name}</a></h3>
+    <p class="description">{project.tagline ?? project.description ?? 'Sin descripción.'}</p>
+    <ul class="tags" aria-label="Tecnologías">
+      {project.technologies.slice(0, 4).map((name) => <li>{name}</li>)}
+    </ul>
+    <p class="foot">
+      <StatusBadge status={project.status} />
+      <PhaseBadge phase={project.phase} />
+      {project.lastActivity && <time class="meta" datetime={project.lastActivity}>{formatDate(project.lastActivity)}</time>}
+    </p>
   </div>
-  <h3><a class="stretched" href={href(`/projects/${project.slug}`)}>{project.name}</a></h3>
-  <p class="description">{project.description ?? 'Sin descripción.'}</p>
-  <ul class="tags" aria-label="Tecnologías">
-    {project.languages.slice(0, 4).map((language) => <li>{language}</li>)}
-  </ul>
-  <p class="foot">
-    <PhaseBadge phase={project.phase} />
-    <span class="meta">
-      <time datetime={project.lastActivity}>{formatDate(project.lastActivity)}</time>
-      {project.repositories.length > 1 && ` · ${project.repositories.length} repositorios`}
-    </span>
-  </p>
 </article>
 
 <style>
-  article { height: 100%; display: flex; flex-direction: column; }
-  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
-  .category { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
-  .star { color: var(--accent-warm); }
-  h3 { font-size: var(--step-card); margin: var(--space-3) 0 var(--space-1); }
+  article { height: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+  .body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .top { display: flex; justify-content: space-between; gap: var(--space-2); margin: 0; text-transform: uppercase; letter-spacing: 0.1em; }
+  .star { color: var(--accent); white-space: nowrap; }
+  h3 { font-size: var(--step-card); margin: var(--space-2) 0; }
   .description { color: var(--text-secondary); margin: 0 0 var(--space-3); flex: 1; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--border-subtle); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+
+  @media (min-width: 64rem) {
+    .wide { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-5); }
+    .wide > :global(.visual) { aspect-ratio: auto; min-height: 20rem; }
+    .wide h3 { font-size: 2.6rem; }
+  }
 </style>

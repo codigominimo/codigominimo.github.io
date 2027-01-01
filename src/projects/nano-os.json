@@ -1,0 +1,87 @@
+{
+    "code":  "CM-01",
+    "repository":  "Nano-OS",
+    "featured":  true,
+    "tagline":  "Sistema operativo pequeño y modular escrito desde cero en Rust.",
+    "features":  [
+                     {
+                         "name":  "Controladores como paquetes firmados e independientes",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Consola con tuberías, usuarios y permisos",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Lectura y escritura de FAT32, exFAT, ext2/3/4 y NTFS",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Escritorio, servidor HTTP e inferencia con un modelo pequeño (IA solo en x86-64)",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Actualizaciones con vuelta atrás en x86-64",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Portátiles: I2C-HID, táctil y acelerómetros (escrito, sin validar en ninguna máquina)",
+                         "status":  "in-progress"
+                     }
+                 ],
+    "specifications":  {
+                           "Arquitecturas":  "x86-64, ARM64 y RISC-V",
+                           "Arranque":  "UEFI",
+                           "Imagen base":  "Alrededor de un megabyte",
+                           "Pruebas":  "QEMU; imagen live en un portátil x86-64",
+                           "Sin soporte":  "Wi-Fi, sonido para programas y batería"
+                       },
+    "documentation":  "https://github.com/codigominimo/Nano-OS/tree/HEAD/docs",
+    "repositories":  [
+                         "Nano-OS-SDK",
+                         "Nano-OS-Repository"
+                     ],
+    "sections":  [
+                     {
+                         "title":  "Enfoque de ingeniería",
+                         "text":  "Kernel híbrido: aplicaciones y servicios en procesos aislados; controladores en el kernel cuando está justificado.",
+                         "items":  [
+                                       "La lógica del núcleo va sin unsafe y se prueba en el equipo de desarrollo",
+                                       "Nada es a la vez escribible y ejecutable",
+                                       "Sin dependencias externas, salvo para las firmas",
+                                       "Solo UEFI: no arranca en equipos sin él"
+                                   ]
+                     },
+                     {
+                         "title":  "Controladores y compatibilidad",
+                         "text":  "Se instalan según el hardware detectado. Casi todo está probado solo en QEMU.",
+                         "items":  [
+                                       "Disco: virtio, AHCI, NVMe, SD/eMMC, SCSI y SAS",
+                                       "Red: virtio, Intel, Realtek y VMXNET3",
+                                       "USB: xHCI probado en QEMU; UHCI, OHCI y EHCI nunca ejecutados en hardware",
+                                       "Wi-Fi: no existe"
+                                   ]
+                     }
+                 ],
+    "architecture":  {
+                         "description":  "Cuatro niveles. Los macromódulos son listas declarativas de capacidades, no binarios.",
+                         "components":  [
+                                            {
+                                                "name":  "Nano Base",
+                                                "description":  "Arranque, kernel, detección de hardware y gestor de módulos."
+                                            },
+                                            {
+                                                "name":  "Módulos de hardware",
+                                                "description":  "Controladores elegidos por los identificadores del dispositivo."
+                                            },
+                                            {
+                                                "name":  "Módulos comunes",
+                                                "description":  "Lo que comparte cualquier sistema en marcha."
+                                            },
+                                            {
+                                                "name":  "Macromódulos",
+                                                "description":  "Server, Desktop, AI y Embedded."
+                                            }
+                                        ]
+                     }
+}

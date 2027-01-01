@@ -1,76 +1,111 @@
 ---
-import ActivityCard from '../components/ActivityCard.astro';
-import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import StatCard from '../components/StatCard.astro';
-import { SITE } from '../config.ts';
-import { activity, projects, repoCount } from '../lib/data.ts';
+import { AREAS, CATEGORIES, SITE } from '../config.ts';
+import { experiments, labEntries, projects } from '../lib/data.ts';
 import { href } from '../lib/url.ts';
 import Layout from '../layouts/Layout.astro';
+import { PRINCIPLES } from '../principles.ts';
 
-const declared = projects.filter((p) => p.featured);
-// Sin destacados declarados se muestran los más recientes, y se rotula así.
-const featured = (declared.length > 0
-  ? declared
-  : [...projects].sort((a, b) => b.lastActivity.localeCompare(a.lastActivity))
-).slice(0, declared.length > 0 ? 4 : 2);
-const active = projects.filter((p) => p.status === 'active' && !featured.includes(p));
-const activeTotal = projects.filter((p) => p.status === 'active').length;
-const releases = projects.reduce((sum, p) => sum + p.releases.length, 0);
+// Los destacados van primero; el resto de huecos, por relevancia.
+const [main, ...others] = projects.filter((p) => !experiments.includes(p)).slice(0, 4);
+const areas = Object.entries(AREAS)
+  .map(([key, text]) => ({ key, text, list: projects.filter((p) => p.category === key) }))
+  .filter((area) => area.list.length > 0);
+const intro =
+  'Espacio independiente de ingeniería de software e investigación: sistemas operativos, herramientas y tecnología construida en casa.';
 ---
 
-<Layout description="Laboratorio independiente de software: sistemas, herramientas y experimentos.">
+<Layout
+  description={intro}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, description: intro }}
+>
   <section class="hero">
-    <p class="eyebrow">sistemas + herramientas + experimentos</p>
-    <h1>Código mínimo para <span>software que se entiende.</span></h1>
-    <p class="lead">
-      Laboratorio independiente de software. Sistemas, herramientas y experimentos, con el menor
-      código que resuelva bien el problema.
-    </p>
+    <p class="eyebrow">{SITE.name} · desarrollo independiente</p>
+    <h1>Tecnología simple. <span>Ingeniería sin límites.</span></h1>
+    <p class="lead">{intro}</p>
     <p class="actions">
-      <a class="btn btn-primary" href={href('/projects')}>Explorar proyectos</a>
-      <a class="btn btn-alt" href={href('/activity')}>Ver actividad</a>
-      <a class="btn btn-warm" href={SITE.githubUrl}>Abrir GitHub</a>
+      <a class="btn btn-primary" href={href('/projects')}>Ver proyectos</a>
+      <a class="btn" href={SITE.githubUrl}>GitHub ↗</a>
     </p>
   </section>
 
-  <h2 class="section-title">{declared.length > 0 ? 'Proyectos destacados' : 'Actualizados recientemente'}</h2>
-  <ul class="grid main">
-    {featured.map((project) => <li><FeaturedProjectCard project={project} /></li>)}
-  </ul>
-
-  <h2 class="section-title">Proyectos activos</h2>
-  {active.length > 0 ? (
-    <ul class="grid">
-      {active.map((project) => <li><ProjectCard project={project} /></li>)}
-    </ul>
-  ) : (
-    <p class="meta">
-      {activeTotal > 0 ? 'Los proyectos activos ya aparecen arriba.' : 'Ningún proyecto ha declarado todavía ese estado.'}
+  <div class="split statement">
+    <p class="eyebrow">Filosofía</p>
+    <p>
+      Cada proyecto empieza con la misma pregunta: cuánto código hace falta de verdad. Lo demás se
+      queda fuera. <a href={href('/about')}>Leer más →</a>
     </p>
-  )}
+  </div>
+
+  <h2 class="section-title">Proyectos destacados</h2>
+  {main && <ProjectCard project={main} wide />}
+  <ul class="grid rest">
+    {others.map((project) => <li><ProjectCard project={project} /></li>)}
+  </ul>
   <p><a href={href('/projects')}>Ver los {projects.length} proyectos →</a></p>
 
-  <h2 class="section-title">Actividad reciente</h2>
-  <ul class="grid">
-    {activity.slice(0, 3).map((group) => <li><ActivityCard group={group} limit={3} /></li>)}
+  <h2 class="section-title">Áreas de desarrollo</h2>
+  <ul class="rows">
+    {areas.map((area) => (
+      <li class="split">
+        <div>
+          <h3><a href={`${href('/projects')}?category=${area.key}`}>{CATEGORIES[area.key as keyof typeof CATEGORIES]}</a></h3>
+          <p class="text">{area.text}</p>
+        </div>
+        <ul class="tags">
+          {area.list.map((p) => <li><a href={href(`/projects/${p.slug}`)}>{p.name}</a></li>)}
+        </ul>
+      </li>
+    ))}
   </ul>
-  <p><a href={href('/activity')}>Ver actividad por proyecto →</a></p>
 
-  <h2 class="section-title">El laboratorio en cifras</h2>
-  <dl class="metrics">
-    <StatCard label="Proyectos" value={projects.length} />
-    <StatCard label="Repositorios" value={repoCount} />
-    <StatCard label="Activos" value={activeTotal} />
-    <StatCard label="Releases" value={releases} />
-  </dl>
-  <p><a href={href('/status')}>Ver estado →</a></p>
+  {labEntries.length > 0 && (
+    <Fragment>
+      <h2 class="section-title">Laboratorio</h2>
+      <div class="split">
+        <p class="lead">Lo que todavía está en prueba: prototipos, hardware sin validar y tecnologías en evaluación.</p>
+        <div>
+          <ul class="rows">
+            {labEntries.slice(0, 4).map(({ project, name }) => (
+              <li>
+                <a class="meta" href={href(`/projects/${project.slug}`)}>{project.name}</a>
+                <span class="text block">{name}</span>
+              </li>
+            ))}
+          </ul>
+          <p><a href={href('/lab')}>Entrar al laboratorio →</a></p>
+        </div>
+      </div>
+    </Fragment>
+  )}
+
+  <h2 class="section-title">Cómo se desarrolla</h2>
+  <ul class="principles">
+    {PRINCIPLES.map(([name, text]) => (
+      <li>
+        <h3>{name}</h3>
+        <p class="text">{text}</p>
+      </li>
+    ))}
+  </ul>
 </Layout>
 
 <style>
-  .hero { padding-block: clamp(1.5rem, 6vw, 4rem) var(--space-4); }
-  h1 { font-size: var(--step-hero); line-height: 1.12; letter-spacing: -0.03em; max-width: 52rem; }
-  h1 span { color: var(--accent); }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-5) 0 0; }
-  .main { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); column-gap: 2.5rem; }
+  .hero { padding-block: clamp(1.5rem, 8vw, 6rem) var(--space-5); }
+  h1 { font-size: var(--step-hero); line-height: 1.05; letter-spacing: -0.04em; max-width: 60rem; margin-bottom: var(--space-4); }
+  h1 span { display: block; color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 0; }
+  .statement { border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); }
+  .statement p { margin: 0; }
+  .statement p + p { font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); line-height: 1.35; letter-spacing: -0.02em; }
+  .rest { margin-top: var(--space-3); }
+  h3 { margin: 0 0 var(--space-1); font-size: 1.1rem; }
+  h3 a { color: inherit; }
+  .text { margin: 0; color: var(--text-secondary); }
+  .block { display: block; }
+  .tags { align-content: center; }
+  .tags a { color: inherit; text-decoration: none; display: inline-block; padding-block: 0.15rem; }
+  .tags a:hover { color: var(--accent); }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--space-5) var(--space-4); list-style: none; padding: 0; margin: 0; }
+  .principles li { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
 </style>

@@ -1,0 +1,23 @@
+{
+    "code":  "CM-04",
+    "repository":  "Capsule-Chip8",
+    "tagline":  "Convierte una ROM CHIP-8 en un juego autocontenido que guarda su estado.",
+    "features":  [
+                     {
+                         "name":  "Emulador, ROM y partida en un único ejecutable",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Escritura a prueba de cierres con dos instantáneas y CRC32",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Controles configurables",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Sonido del temporizador CHIP-8",
+                         "status":  "done"
+                     }
+                 ]
+}

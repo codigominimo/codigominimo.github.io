@@ -1,0 +1,38 @@
+---
+import type { Project } from '../lib/types.ts';
+import { href } from '../lib/url.ts';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+
+const { project, eager } = Astro.props;
+
+// Sin imagen, una retícula determinista a partir del slug: no representa ningún dato.
+let seed = [...project.slug].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+const cells = Array.from({ length: 60 }, (_, i) => {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return { x: (i % 12) * 26 + 6, y: Math.floor(i / 12) * 26 + 6, kind: seed >>> 28 };
+});
+---
+
+<div class="visual">
+  {project.cover ? (
+    <img src={href(project.cover.src)} alt={project.cover.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <svg viewBox="0 0 320 136" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {cells.map(({ x, y, kind }) =>
+        kind < 5 && <rect x={x} y={y} width="20" height="20" class={kind === 0 ? 'hot' : kind < 3 ? 'solid' : 'line'} />,
+      )}
+    </svg>
+  )}
+</div>
+
+<style>
+  .visual { aspect-ratio: 320 / 136; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-s); overflow: hidden; }
+  img, svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hot { fill: var(--accent); }
+  .solid { fill: var(--border-subtle); }
+  .line { fill: none; stroke: var(--text-muted); }
+</style>

@@ -49,6 +49,12 @@ import Layout from '../layouts/Layout.astro';
     empty.hidden = visible > 0;
   }
 
+  // Enlaces directos desde las áreas: /projects/?category=tools
+  for (const [name, value] of new URLSearchParams(location.search)) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof HTMLSelectElement || field instanceof HTMLInputElement) field.value = value;
+  }
+
   form.addEventListener('input', apply);
   form.addEventListener('submit', (event) => event.preventDefault());
   form.hidden = false;

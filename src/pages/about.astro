@@ -1,27 +1,20 @@
 ---
+import { PRINCIPLES } from '../principles.ts';
 import Layout from '../layouts/Layout.astro';
-
-const principles = [
-  ['Minimalismo', 'Solo lo necesario: menos dependencias, menos superficie, menos que mantener.'],
-  ['Transparencia', 'El estado de cada proyecto se declara; lo que no se sabe, se indica.'],
-  ['Eficiencia', 'Software que respeta los recursos de la máquina donde se ejecuta.'],
-  ['Independencia', 'Desarrollo propio y abierto.'],
-  ['Experimentación', 'Probar ideas es parte del trabajo, aunque no todas lleguen a producto.'],
-];
 ---
 
 <Layout title="Acerca de" description="Filosofía y principios de Código Mínimo.">
   <p class="eyebrow">Manifiesto</p>
-  <h1>Acerca de</h1>
+  <h1>Tecnología propia,<br />hecha con lo justo.</h1>
   <p class="lead">
-    Código Mínimo es un espacio de desarrollo independiente. Este sitio reúne sus proyectos
-    públicos y muestra para qué sirven y cómo evolucionan.
+    Código Mínimo es un desarrollador independiente que investiga y construye software: sistemas
+    operativos, herramientas y aplicaciones. Aquí se ve qué hace cada proyecto, qué funciona hoy y
+    qué no.
   </p>
   <h2 class="section-title">Principios</h2>
-  <ul class="grid">
-    {principles.map(([name, text], i) => (
-      <li class="card">
-        <span class="meta" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+  <ul class="rows">
+    {PRINCIPLES.map(([name, text]) => (
+      <li class="split">
         <h3>{name}</h3>
         <p>{text}</p>
       </li>
@@ -30,6 +23,6 @@ const principles = [
 </Layout>
 
 <style>
-  h3 { font-size: var(--step-card); margin: var(--space-2) 0; }
-  p:not(.eyebrow, .lead) { margin: 0; color: var(--text-secondary); }
+  h3 { margin: 0; font-size: var(--step-card); text-transform: uppercase; }
+  li p { margin: 0; color: var(--text-secondary); }
 </style>

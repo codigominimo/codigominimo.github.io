@@ -17,7 +17,7 @@ const options = (values: string[], labels?: Record<string, string>) =>
 const filters = [
   { name: 'status', label: 'Estado', options: options(projects.map((p) => p.status), STATUSES) },
   { name: 'category', label: 'Categoría', options: options(projects.map((p) => p.category), CATEGORIES) },
-  { name: 'language', label: 'Tecnología', options: options(projects.flatMap((p) => p.languages)) },
+  { name: 'language', label: 'Tecnología', options: options(projects.flatMap((p) => p.technologies)) },
 ];
 ---
 

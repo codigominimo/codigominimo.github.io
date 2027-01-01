@@ -1,0 +1,59 @@
+{
+    "code":  "CM-10",
+    "repository":  "Nano-Drive",
+    "name":  "Nano Drive",
+    "category":  "software",
+    "tagline":  "Telemetría y diagnóstico de vehículos, local y de solo lectura.",
+    "description":  "Primera base de la aplicación, en Rust y Android. Muestra telemetría y averías de un simulador ELM327; todavía no se conecta a ningún adaptador real.",
+    "documentation":  "https://github.com/codigominimo/Nano-Drive/tree/HEAD/docs",
+    "sections":  [
+                     {
+                         "title":  "Automoción",
+                         "text":  "Solo lectura por construcción: las peticiones OBD se limitan a los modos 01, 02, 03, 07, 09 y 0A, y no hay forma pública de enviar bytes arbitrarios al vehículo.",
+                         "items":  [
+
+                                   ]
+                     },
+                     {
+                         "title":  "Conectividad y protocolos",
+                         "items":  [
+                                       "Transporte previsto: RFCOMM, BLE, simulador y reproducción de capturas",
+                                       "ELM327: probado solo contra un simulador",
+                                       "DataPlug (propietario): parcialmente identificado y sin probar"
+                                   ]
+                     },
+                     {
+                         "title":  "Aplicación Android",
+                         "text":  "Interfaz en Rust con CPUI; la lógica no vive en Java.",
+                         "items":  [
+                                       "Búsqueda Bluetooth probada en emulador, sin dispositivos reales",
+                                       "Sin permiso de Internet"
+                                   ]
+                     }
+                 ],
+    "architecture":  {
+                         "description":  "Implementados core, transport, protocols y app con simulador; el resto es propuesta.",
+                         "diagram":  "nanodrive-app (interfaz y puente Android)\n   |\nnanodrive-core  +  nanodrive-storage (SQLite)\n   |\nnanodrive-protocols (OBD-II, ELM327, DataPlug)\n   |\ntrait Transport (RFCOMM, BLE, simulador)",
+                         "components":  [
+
+                                        ]
+                     },
+    "features":  [
+                     {
+                         "name":  "Telemetría y averías de un simulador ELM327",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Pantalla que busca dispositivos Bluetooth",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Conexión a un adaptador real",
+                         "status":  "planned"
+                     },
+                     {
+                         "name":  "Firmware para la CYD (ESP32), sin probar en placa",
+                         "status":  "experimental"
+                     }
+                 ]
+}

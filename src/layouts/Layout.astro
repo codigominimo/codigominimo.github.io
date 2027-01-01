@@ -10,11 +10,14 @@ interface Props {
   description: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  /** Ruta en public/ de la imagen para compartir. */
+  image?: string;
 }
 
-const { title, description, noindex, jsonLd } = Astro.props;
+const { title, description, noindex, jsonLd, image } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : null;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Project Lab`;
+const social = image && Astro.site ? new URL(href(image), Astro.site).href : null;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — ${SITE.motto}`;
 ---
 
 <!doctype html>
@@ -36,7 +39,12 @@ const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Project
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_ES" />
-    <meta name="theme-color" content="#0b0f0a" />
+    <meta name="twitter:card" content={social ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {social && <meta property="og:image" content={social} />}
+    {social && <meta name="twitter:image" content={social} />}
+    <meta name="theme-color" content="#111820" />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
   </head>
   <body>

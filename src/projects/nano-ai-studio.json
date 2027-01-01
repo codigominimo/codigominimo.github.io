@@ -1,0 +1,28 @@
+{
+    "code":  "CM-09",
+    "repository":  "Nano-AI-Studio",
+    "tagline":  "Chat con modelos de IA en tu propio ordenador, sin GPU ni cuenta.",
+    "specifications":  {
+                           "Plataforma":  "Windows 64 bits (ejecutable sin instalador)",
+                           "Inferencia":  "Motor propio en Rust, sobre CPU",
+                           "Interfaz":  "CPUI, en español"
+                       },
+    "features":  [
+                     {
+                         "name":  "Conversaciones: crear, abrir y borrar",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Buscar y descargar modelos GGUF de Hugging Face",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Ajustes por conversación",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Herramientas para modelos Qwen2 y Qwen3",
+                         "status":  "experimental"
+                     }
+                 ]
+}

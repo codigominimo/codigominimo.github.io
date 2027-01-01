@@ -79,3 +79,19 @@ Categorías necesarias con el inventario actual: `operating-system`, `virtualiza
 - **Dependencias nuevas mínimas:** un parser YAML y un renderizador/sanitizador de Markdown, solo en tiempo de build.
 - **JavaScript en el navegador** solo para los filtros de `/projects`.
 - **CSP:** si el hosting es GitHub Pages no permite cabeceras propias; iría en `<meta>`. El hosting está por decidir.
+
+## Rediseño «industrial technical minimalism» (2027-01)
+
+**Estado de partida:** Astro 7 estático, TypeScript, CSS nativo, sin framework de interfaz; datos recopilados de GitHub en el build y desplegados en Pages. Compatible con Pages y sin peticiones desde el navegador: se conserva.
+
+**Problemas**
+- La identidad (terminal verde) no es la buscada.
+- Completar una ficha exige tocar cada repositorio: no hay datos editables en este.
+- Faltan licencia, sitio web, CI, características por estado, hitos, especificaciones y arquitectura.
+- Sin navegación anterior/siguiente ni relacionados; sin laboratorio; tarjetas sin imagen; sin Twitter Cards.
+
+**Estrategia**
+1. Una ficha JSON por proyecto en `src/projects/`, con prioridad sobre `project.yml` y GitHub. Mismo validador.
+2. Ampliar el recopilador (licencia, web, último workflow) sin dependencias nuevas.
+3. Nuevos tokens y componentes; portada visual en SVG generado cuando no hay imagen.
+4. Inicio, catálogo, ficha común, laboratorio y páginas existentes.

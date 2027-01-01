@@ -1,0 +1,32 @@
+{
+    "code":  "CM-06",
+    "repository":  "PicoWatch",
+    "category":  "tools",
+    "tagline":  "Monitor de sistema muy ligero para Windows y Linux.",
+    "description":  "Sin argumentos abre un panel interactivo con gráficas en el terminal; también ofrece comandos con salida en texto y JSON.",
+    "features":  [
+                     {
+                         "name":  "Métricas de CPU, memoria, disco, red y procesos",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Panel interactivo en terminal",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Salida en texto y JSON",
+                         "status":  "done"
+                     }
+                 ],
+    "milestones":  [
+                       {
+                           "name":  "Fase 9 completada",
+                           "status":  "done"
+                       }
+                   ],
+    "specifications":  {
+                           "Sistemas":  "Windows y Linux",
+                           "Arquitecturas":  "x86 y ARM",
+                           "Limitación":  "Sin sensores térmicos en Windows"
+                       }
+}

@@ -3,7 +3,7 @@ name: Código Mínimo — Project Lab
 description: Portal estático que reúne los proyectos de software de Código Mínimo a partir de GitHub.
 status: active
 phase: development
-category: other
+category: software
 goals:
   - Mostrar cada proyecto con su estado, sus descargas y sus repositorios
   - Actualizarse solo desde GitHub, sin servidor

@@ -1,25 +1,82 @@
-import type { CATEGORIES, PHASES, STATUSES } from '../config.ts';
+import type { CATEGORIES, PHASES, PROGRESS, STATUSES } from '../config.ts';
 
 export type Status = keyof typeof STATUSES;
 export type Phase = keyof typeof PHASES;
 export type Category = keyof typeof CATEGORIES;
+export type Progress = keyof typeof PROGRESS;
 
-/** Contenido validado de .github/project.yml. Todo es opcional. */
+export interface Image {
+  /** Ruta dentro de public/. */
+  src: string;
+  alt: string;
+}
+
+export interface Feature {
+  name: string;
+  status: Progress;
+  description?: string;
+}
+
+export interface Milestone {
+  name: string;
+  status: Progress;
+  date?: string;
+  description?: string;
+}
+
+export interface Link {
+  label: string;
+  url: string;
+}
+
+export interface Architecture {
+  description?: string;
+  diagram?: string;
+  image?: Image;
+  components: { name: string; description?: string }[];
+}
+
+export interface Section {
+  title: string;
+  text?: string;
+  items: string[];
+}
+
+/** Datos declarados en src/projects/*.json o en .github/project.yml. Todo es opcional. */
 export interface Metadata {
   /** Identificador del proyecto: los repositorios que lo comparten se agrupan. */
   id?: string;
+  slug?: string;
   name?: string;
+  code?: string;
+  tagline?: string;
   description?: string;
   status?: Exclude<Status, 'unknown'>;
   phase?: Phase;
   category?: Exclude<Category, 'unclassified'>;
+  technologies?: string[];
+  /** Nombre del repositorio principal. */
+  repository?: string;
+  /** Otros repositorios que forman parte de este proyecto. */
+  repositories?: string[];
+  website?: string;
+  documentation?: string;
+  license?: string;
   featured?: boolean;
   /** Orden de presentación: menor primero. */
   order?: number;
-  goals?: string[];
-  roadmap?: { current?: string; next?: string };
-  /** Otros repositorios que forman parte de este proyecto. */
-  repositories?: string[];
+  cover?: Image;
+  gallery?: Image[];
+  objectives?: string[];
+  features?: Feature[];
+  architecture?: Architecture;
+  milestones?: Milestone[];
+  specifications?: Record<string, string>;
+  resources?: Link[];
+  sections?: Section[];
+  /** Slugs de proyectos relacionados. */
+  related?: string[];
+  lastUpdated?: string;
 }
 
 export interface Commit {
@@ -45,6 +102,12 @@ export interface Asset {
   size: number;
 }
 
+export interface Workflow {
+  name: string;
+  conclusion: string;
+  url: string;
+}
+
 /** Datos de un repositorio tal como los entrega el recopilador. No confiables. */
 export interface RepoData {
   name: string;
@@ -64,6 +127,9 @@ export interface RepoData {
   /** Rutas bajo docs/. Ausente en instantáneas antiguas. */
   docs?: string[];
   metadataSource: string | null;
+  license?: string | null;
+  website?: string | null;
+  workflow?: Workflow | null;
 }
 
 export interface Snapshot {
@@ -81,26 +147,38 @@ export interface Repository {
   lastActivity: string;
 }
 
-/** Un proyecto agrupa uno o varios repositorios. Es lo que muestran las páginas. */
+/** Un proyecto agrupa cero o más repositorios. Es lo que muestran las páginas. */
 export interface Project {
   slug: string;
   name: string;
-  /** Repositorio principal. */
-  url: string;
+  code: string | null;
+  tagline: string | null;
   description: string | null;
+  /** Repositorio principal. */
+  url: string | null;
   status: Status;
   phase: Phase | null;
   category: Category;
   featured: boolean;
   order: number | null;
-  goals: string[];
-  roadmap: { current?: string; next?: string };
+  technologies: string[];
+  website: string | null;
+  documentation: string | null;
+  license: string | null;
+  cover: Image | null;
+  gallery: Image[];
+  objectives: string[];
+  features: Feature[];
+  architecture: Architecture | null;
+  milestones: Milestone[];
+  specifications: Record<string, string>;
+  resources: Link[];
+  sections: Section[];
+  related: string[];
   repositories: Repository[];
-  /** Ordenados por bytes, de mayor a menor. */
-  languages: string[];
-  openIssues: number;
-  createdAt: string;
-  lastActivity: string;
+  createdAt: string | null;
+  lastActivity: string | null;
+  workflow: Workflow | null;
   releases: Release[];
-  docs: { label: string; url: string }[];
+  docs: Link[];
 }

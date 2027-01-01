@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseMetadata } from '../src/lib/metadata.ts';
 import { toProjects } from '../src/lib/project.ts';
@@ -40,8 +41,7 @@ test('agrupa por lista declarada, sin duplicar', () => {
   assert.equal(projects.length, 2);
   const [web] = projects;
   assert.deepEqual(web!.repositories.map((r) => r.name), ['web', 'core']);
-  assert.deepEqual(web!.languages, ['Rust', 'CSS']);
-  assert.equal(web!.openIssues, 2);
+  assert.deepEqual(web!.technologies, ['Rust', 'CSS']);
   assert.equal(web!.createdAt, '2026-01-01');
 });
 
@@ -69,12 +69,33 @@ test('descarta valores no válidos y conserva los demás', () => {
   assert.equal(metadata.phase, undefined);
   assert.equal(metadata.category, undefined);
   assert.equal(metadata.id, undefined);
-  assert.deepEqual(metadata.goals, ['uno']);
+  assert.deepEqual(metadata.objectives, ['uno']);
   assert.equal(warnings.length, 7);
 });
 
 test('YAML hostil o roto no rompe el build', () => {
   for (const source of [': :', '- lista', 'a: &x 1\nb: *x', 'x'.repeat(20_000)]) {
     assert.equal(parseMetadata(source).warnings.length, 1, source.slice(0, 20));
+  }
+});
+
+test('la ficha local manda sobre project.yml, cambia la URL y admite proyectos sin repositorio', () => {
+  const [a, idea] = toProjects(
+    [repo('CapsuleOS', 'status: active\nphase: testing')],
+    [
+      { slug: 'capsule-os', metadata: { repository: 'CapsuleOS', status: 'experimental' } },
+      { slug: 'idea', metadata: { name: 'Idea' } },
+    ],
+  );
+  assert.equal(a!.slug, 'capsule-os');
+  assert.equal(a!.status, 'experimental');
+  assert.equal(a!.phase, 'testing');
+  assert.equal(idea!.url, null);
+  assert.equal(idea!.lastActivity, null);
+});
+
+test('todas las fichas de src/projects son válidas', () => {
+  for (const file of readdirSync('src/projects')) {
+    assert.deepEqual(parseMetadata(readFileSync(`src/projects/${file}`, 'utf8')).warnings, [], file);
   }
 });

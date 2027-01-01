@@ -3,10 +3,11 @@ import ActivityCard from '../../components/ActivityCard.astro';
 import PhaseBadge from '../../components/PhaseBadge.astro';
 import RepositoryList from '../../components/RepositoryList.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
-import { CATEGORIES } from '../../config.ts';
+import Visual from '../../components/Visual.astro';
+import { CATEGORIES, PROGRESS } from '../../config.ts';
 import { activity, projects } from '../../lib/data.ts';
 import { formatDate, formatSize } from '../../lib/format.ts';
-import type { Project } from '../../lib/types.ts';
+import type { Progress, Project } from '../../lib/types.ts';
 import { href } from '../../lib/url.ts';
 import Layout from '../../layouts/Layout.astro';
 
@@ -19,98 +20,257 @@ interface Props {
 }
 
 const { project: p } = Astro.props;
-const events = activity.find((group) => group.project.slug === p.slug)!;
+const events = activity.find((group) => group.project.slug === p.slug);
 
 // La última estable; si solo hay preliminares, la más reciente.
 const release = p.releases.find((r) => !r.prerelease) ?? p.releases[0];
+
+const features = (Object.keys(PROGRESS) as Progress[])
+  .map((status) => ({ status, items: p.features.filter((f) => f.status === status) }))
+  .filter((group) => group.items.length > 0);
+
+// Hitos declarados y releases publicadas; sin fecha, al final.
+const timeline = [
+  ...p.milestones,
+  ...p.releases.map((r) => ({ name: r.name ?? r.tag, status: 'done' as const, date: r.publishedAt, description: undefined })),
+].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
+
+const resources = [
+  ...p.repositories.slice(0, 1).map((r) => ({ label: 'Repositorio en GitHub', url: r.url })),
+  ...(p.documentation ? [{ label: 'Documentación', url: p.documentation }] : []),
+  // La propia ficha no cuenta como página oficial.
+  ...(p.website && !p.website.endsWith(`/projects/${p.slug}/`) ? [{ label: 'Página oficial', url: p.website }] : []),
+  ...p.resources,
+];
+
+const index = projects.findIndex((other) => other.slug === p.slug);
+const previous = projects[index - 1];
+const next = projects[index + 1];
+const related = projects
+  .filter(
+    (other) =>
+      other.slug !== p.slug &&
+      (p.related.includes(other.slug) || (p.category !== 'unclassified' && other.category === p.category)),
+  )
+  .slice(0, 3);
+
+const specifications = Object.entries(p.specifications);
+const summary = p.tagline ?? p.description;
 ---
 
 <Layout
   title={p.name}
-  description={p.description ?? `Proyecto ${p.name} de Código Mínimo.`}
+  description={summary?.slice(0, 160) ?? `Proyecto ${p.name} de Código Mínimo.`}
+  image={p.cover?.src}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareSourceCode',
     name: p.name,
-    description: p.description ?? undefined,
-    codeRepository: p.url,
-    programmingLanguage: p.languages,
-    dateCreated: p.createdAt,
-    dateModified: p.lastActivity,
+    description: summary ?? undefined,
+    codeRepository: p.url ?? undefined,
+    programmingLanguage: p.technologies,
+    license: p.license ? `https://spdx.org/licenses/${p.license}.html` : undefined,
+    dateCreated: p.createdAt ?? undefined,
+    dateModified: p.lastActivity ?? undefined,
   }}
 >
-  <p class="meta"><a href={href('/projects')}>← Proyectos</a></p>
+  <p class="meta"><a href={href('/projects')}>← Catálogo</a></p>
   <header>
-    <p class="eyebrow">{CATEGORIES[p.category]}</p>
-    <div class="title">
-      <h1>{p.name}</h1>
+    <p class="eyebrow">{p.code && `${p.code} / `}{CATEGORIES[p.category]}</p>
+    <h1>{p.name}</h1>
+    {p.tagline && <p class="lead">{p.tagline}</p>}
+    <p class="badges">
       <StatusBadge status={p.status} />
       <PhaseBadge phase={p.phase} />
-    </div>
-    <p class="lead">{p.description ?? 'Este proyecto todavía no tiene descripción.'}</p>
+      {p.license && <span class="meta">Licencia {p.license}</span>}
+      {p.lastActivity && <span class="meta">Actualizado <time datetime={p.lastActivity}>{formatDate(p.lastActivity)}</time></span>}
+      {p.workflow && (
+        <a class="meta" href={p.workflow.url}>CI: {p.workflow.conclusion === 'success' ? 'correcto' : p.workflow.conclusion}</a>
+      )}
+    </p>
+    <ul class="tags" aria-label="Tecnologías">
+      {p.technologies.map((name) => <li>{name}</li>)}
+    </ul>
     <p class="actions">
       {release && <a class="btn btn-primary" href={release.url}>Descargar {release.tag}</a>}
-      <a class="btn btn-alt" href={p.url}>Ver repositorio ↗</a>
+      {p.url && <a class="btn" href={p.url}>Ver repositorio ↗</a>}
     </p>
-    <p class="meta">
-      {p.languages.length > 0 && <>{p.languages.join(', ')} · </>}
-      Última actividad: <time datetime={p.lastActivity}>{formatDate(p.lastActivity)}</time>
-    </p>
+    <Visual project={p} eager />
   </header>
 
-  <h2 class="section-title">Descargas</h2>
-  {release ? (
-    <Fragment>
-      <p class="meta">
-        {release.name ?? release.tag} · {formatDate(release.publishedAt)}{release.prerelease && ' · preliminar'}
-      </p>
-      <ul class="rows">
-        {(release.assets ?? []).map((asset) => (
-          <li><a href={asset.url}>{asset.name}</a> <span class="meta">{formatSize(asset.size)}</span></li>
-        ))}
-      </ul>
-      <p><a href={release.url}>Notas de la versión y código fuente →</a></p>
-    </Fragment>
-  ) : (
-    <p class="meta">Todavía no hay descargas publicadas.</p>
+  {p.description && (
+    <section>
+      <h2 class="section-title">Descripción</h2>
+      <p class="lead">{p.description}</p>
+    </section>
   )}
 
-  {p.goals.length > 0 && (
-    <Fragment>
+  {p.sections.length > 0 && (
+    <div class="own">
+      {p.sections.map((s) => (
+        <section class="card">
+          <h2>{s.title}</h2>
+          {s.text && <p>{s.text}</p>}
+          {s.items.length > 0 && <ul class="rows">{s.items.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+    </div>
+  )}
+
+  {p.objectives.length > 0 && (
+    <section>
       <h2 class="section-title">Objetivos</h2>
-      <ul>{p.goals.map((goal) => <li>{goal}</li>)}</ul>
-    </Fragment>
+      <ul class="rows">{p.objectives.map((goal) => <li>{goal}</li>)}</ul>
+    </section>
   )}
 
-  {(p.roadmap.current || p.roadmap.next) && (
-    <Fragment>
-      <h2 class="section-title">Hoja de ruta</h2>
-      {p.roadmap.current && <p><strong>Actual:</strong> {p.roadmap.current}</p>}
-      {p.roadmap.next && <p><strong>Siguiente:</strong> {p.roadmap.next}</p>}
-    </Fragment>
+  {features.length > 0 && (
+    <section>
+      <h2 class="section-title">Características</h2>
+      <div class="grid columns">
+        {features.map(({ status, items }) => (
+          <div data-progress={status}>
+            <h3>{PROGRESS[status]}</h3>
+            <ul class="rows">
+              {items.map((f) => <li>{f.name}{f.description && <span class="block">{f.description}</span>}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
   )}
 
-  <h2 class="section-title">Repositorios</h2>
-  <RepositoryList repositories={p.repositories} />
-
-  {p.docs.length > 0 && (
-    <Fragment>
-      <h2 class="section-title">Documentación</h2>
-      <details>
-        <summary>{p.docs.length} documentos en GitHub</summary>
-        <ul>{p.docs.map((doc) => <li><a href={doc.url}>{doc.label}</a></li>)}</ul>
-      </details>
-    </Fragment>
+  {p.architecture && (
+    <section>
+      <h2 class="section-title">Arquitectura</h2>
+      {p.architecture.description && <p class="lead">{p.architecture.description}</p>}
+      {p.architecture.diagram && <pre tabindex="0">{p.architecture.diagram}</pre>}
+      {p.architecture.image && <img src={href(p.architecture.image.src)} alt={p.architecture.image.alt} loading="lazy" />}
+      <dl class="table">
+        {p.architecture.components.map((c) => (
+          <div><dt>{c.name}</dt><dd>{c.description}</dd></div>
+        ))}
+      </dl>
+    </section>
   )}
 
-  <h2 class="section-title">Actividad reciente</h2>
-  <ActivityCard group={events} limit={5} />
+  {p.technologies.length > 0 && (
+    <section>
+      <h2 class="section-title">Tecnologías</h2>
+      <ul class="tags">{p.technologies.map((name) => <li>{name}</li>)}</ul>
+    </section>
+  )}
+
+  {specifications.length > 0 && (
+    <section>
+      <h2 class="section-title">Especificaciones</h2>
+      <dl class="table">
+        {specifications.map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {timeline.length > 0 && (
+    <section>
+      <h2 class="section-title">Evolución</h2>
+      <ol class="timeline">
+        {timeline.map((m) => (
+          <li data-progress={m.status}>
+            <span class="meta">
+              {m.date && <><time datetime={m.date}>{formatDate(m.date)}</time> · </>}{PROGRESS[m.status]}
+            </span>
+            <strong>{m.name}</strong>
+            {m.description && <span class="block">{m.description}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {(resources.length > 0 || release || p.docs.length > 0) && (
+    <section>
+      <h2 class="section-title">Recursos</h2>
+      <ul class="rows">
+        {resources.map((r) => <li><a href={r.url}>{r.label} ↗</a></li>)}
+      </ul>
+      {release && (
+        <Fragment>
+          <h3>Descargas</h3>
+          <p class="meta">
+            {release.name ?? release.tag} · {formatDate(release.publishedAt)}{release.prerelease && ' · preliminar'}
+            {' · '}{p.releases.length} {p.releases.length === 1 ? 'release' : 'releases'}
+          </p>
+          <ul class="rows">
+            {(release.assets ?? []).map((asset) => (
+              <li><a href={asset.url}>{asset.name}</a> <span class="meta">{formatSize(asset.size)}</span></li>
+            ))}
+          </ul>
+          <p><a href={release.url}>Notas de la versión →</a></p>
+        </Fragment>
+      )}
+      {p.docs.length > 0 && (
+        <details>
+          <summary>{p.docs.length} documentos en GitHub</summary>
+          <ul>{p.docs.map((doc) => <li><a href={doc.url}>{doc.label}</a></li>)}</ul>
+        </details>
+      )}
+    </section>
+  )}
+
+  {p.gallery.length > 0 && (
+    <section>
+      <h2 class="section-title">Galería</h2>
+      <ul class="grid">{p.gallery.map((g) => <li><img src={href(g.src)} alt={g.alt} loading="lazy" decoding="async" /></li>)}</ul>
+    </section>
+  )}
+
+  {events && (
+    <section>
+      <h2 class="section-title">Actividad reciente</h2>
+      {p.repositories.length > 1 && <RepositoryList repositories={p.repositories} />}
+      <ActivityCard group={events} limit={5} />
+    </section>
+  )}
+
+  <nav class="pager" aria-label="Entre proyectos">
+    {previous && <a rel="prev" href={href(`/projects/${previous.slug}`)}><span class="meta">← Anterior</span>{previous.name}</a>}
+    {next && <a class="next" rel="next" href={href(`/projects/${next.slug}`)}><span class="meta">Siguiente →</span>{next.name}</a>}
+  </nav>
+  {related.length > 0 && (
+    <p class="meta">
+      Relacionados: {related.map((r, i) => <>{i > 0 && ' · '}<a href={href(`/projects/${r.slug}`)}>{r.name}</a></>)}
+    </p>
+  )}
 </Layout>
 
 <style>
-  header { padding-block: var(--space-4); }
-  .title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-  .title h1 { margin: 0; font-size: var(--step-hero); }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  summary { cursor: pointer; }
+  header { padding-top: var(--space-3); }
+  h1 { font-size: var(--step-hero); line-height: 1.05; }
+  h3 { font-size: 1rem; margin: var(--space-4) 0 var(--space-2); }
+  .badges, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .actions { margin-block: var(--space-4); }
+  .columns { align-items: start; }
+  [data-progress='done'] h3 { color: var(--state-completed); }
+  [data-progress='in-progress'] h3 { color: var(--state-paused); }
+  [data-progress='experimental'] h3 { color: var(--state-maintenance); }
+  .block { display: block; color: var(--text-secondary); }
+  pre { overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-subtle); padding: var(--space-4); font: 0.85rem var(--font-mono); }
+  .table { margin: 0; }
+  .table div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  dt { font: var(--step-meta) var(--font-mono); text-transform: uppercase; color: var(--text-muted); }
+  dd { margin: 0; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 var(--space-4); border-left: 1px solid var(--border-subtle); }
+  .timeline li { position: relative; display: grid; padding-bottom: var(--space-4); }
+  .timeline li::before { content: ''; position: absolute; left: calc(-1 * var(--space-4) - 0.35rem); top: 0.3rem; width: 0.65rem; height: 0.65rem; background: var(--bg-primary); border: 1px solid var(--accent); }
+  .timeline li[data-progress='done']::before { background: var(--accent); }
+  .own { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--space-3); margin-top: var(--space-5); }
+  .own h2 { margin: 0 0 var(--space-3); font-size: var(--step-card); }
+  .own p { color: var(--text-secondary); }
+  summary { cursor: pointer; padding-block: var(--space-2); }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-block: 1px solid var(--border-subtle); padding-block: var(--space-4); margin-top: var(--space-5); }
+  .pager a { display: grid; text-decoration: none; font: 700 1.2rem var(--font-display); color: var(--text-primary); }
+  .pager a:hover { color: var(--accent); }
+  .next { margin-left: auto; text-align: right; }
 </style>

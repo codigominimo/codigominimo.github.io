@@ -1,0 +1,42 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { PROGRESS } from '../config.ts';
+import { experiments, labEntries } from '../lib/data.ts';
+import { href } from '../lib/url.ts';
+import Layout from '../layouts/Layout.astro';
+
+const groups = (['experimental', 'in-progress'] as const)
+  .map((status) => ({ status, items: labEntries.filter((e) => e.status === status) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Layout title="Laboratorio" description="Experimentos, prototipos e investigación de Código Mínimo.">
+  <p class="eyebrow">Investigación</p>
+  <h1>Laboratorio</h1>
+  <p class="lead">Experimentos, prototipos y pruebas. Nada de lo que aparece aquí debe darse por terminado.</p>
+
+  {experiments.length > 0 && (
+    <section>
+      <h2 class="section-title">Proyectos experimentales</h2>
+      <ul class="grid">
+        {experiments.map((project) => <li><ProjectCard project={project} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  {groups.map(({ status, items }) => (
+    <section>
+      <h2 class="section-title">{PROGRESS[status]}</h2>
+      <ul class="rows">
+        {items.map(({ project, name }) => (
+          <li class="split">
+            <a class="meta" href={href(`/projects/${project.slug}`)}>{project.code && `${project.code} / `}{project.name}</a>
+            <span>{name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  {experiments.length === 0 && groups.length === 0 && <p class="meta">Ahora mismo no hay nada en pruebas.</p>}
+</Layout>

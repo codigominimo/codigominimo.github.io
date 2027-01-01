@@ -1,0 +1,36 @@
+{
+    "code":  "CM-05",
+    "repository":  "NanoDNS",
+    "category":  "software",
+    "tagline":  "Servidor DNS modular y de consumo mínimo escrito en Rust.",
+    "description":  "Separa protocolo, resolución, caché, filtrado e integraciones opcionales. Todo se compila y un archivo JSON decide qué se activa.",
+    "features":  [
+                     {
+                         "name":  "Servidor UDP/TCP, DoT y DoH",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Resolución por reenvío y recursiva, con validación DNSSEC",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Caché en memoria y bloqueo por listas",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "API REST y panel web",
+                         "status":  "done"
+                     }
+                 ],
+    "milestones":  [
+                       {
+                           "name":  "Fase 13 completada",
+                           "status":  "done"
+                       }
+                   ],
+    "specifications":  {
+                           "Rust mínimo":  "1.90",
+                           "Configuración":  "JSON",
+                           "Persistencia":  "SQLite"
+                       }
+}

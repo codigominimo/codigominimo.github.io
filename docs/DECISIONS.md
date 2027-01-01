@@ -26,7 +26,7 @@ description: >
   Qué es el proyecto.
 status: active             # planning | active | experimental | paused | maintenance | completed | archived
 phase: implementation      # concept | architecture | foundation | development | implementation | testing | stable
-category: operating-system # ver src/config.ts
+category: operating-system # ver README, «Añadir un proyecto»
 featured: true
 order: 1                   # menor aparece antes
 goals:
@@ -120,3 +120,24 @@ Puesta en marcha: Settings → Pages → Source: **GitHub Actions**, y después 
 
 - Medir con Lighthouse sobre el sitio publicado.
 - Sin imagen para Open Graph.
+
+## Rediseño industrial (2027-01)
+
+Sustituye al apartado de diseño «terminal sobria».
+
+- **Fichas JSON locales** con prioridad sobre `project.yml` y GitHub; un solo validador (JSON es YAML).
+- **Identidad:** grafito, acero, marfil, naranja y gris técnico; fuentes del sistema (sin descargas).
+- **Sin imagen** se genera una retícula SVG a partir del slug; es decorativa.
+- **GitHub solo en el build:** licencia, web y último workflow; el visitante no hace peticiones a la API.
+- **Agrupación:** `Nano-OS-SDK` y `Nano-OS-Repository` van dentro de Nano OS porque su descripción lo dice.
+- **Códigos `CM-nn`:** identificadores editoriales asignados en las fichas.
+
+## Rediseño «dark modern developer editorial»
+
+Sustituye la identidad industrial anterior.
+
+- **Tipografías:** Inter y JetBrains Mono, alojadas en el sitio (`@fontsource-variable`, solo subconjunto latino, unos 89 KB).
+- **Contraste:** el gris secundario pasa de `#8996a3` a `#93a0ad` para cumplir AA sobre `#26333e`.
+- **Fichas con composición propia:** las `sections` y la arquitectura de cada JSON.
+- **Laboratorio:** proyectos experimentales más las características `experimental` e `in-progress`.
+- **Portada:** la actividad sale del inicio y sigue en `/activity`.

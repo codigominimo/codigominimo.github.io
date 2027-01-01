@@ -22,13 +22,13 @@ export interface Query {
 
 export const toEntry = (p: Project): CatalogEntry => ({
   name: p.name,
-  description: p.description ?? '',
+  description: p.tagline ?? p.description ?? '',
   status: p.status,
   category: p.category,
-  languages: p.languages,
+  languages: p.technologies,
   featured: p.featured,
   order: p.order,
-  activity: p.lastActivity,
+  activity: p.lastActivity ?? '',
 });
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

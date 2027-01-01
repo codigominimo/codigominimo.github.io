@@ -1,39 +1,41 @@
 /*
- * Sistema de diseño: terminal sobria, en la línea de darkderte.github.io.
- * Puntos de corte (las media queries no admiten variables): 40rem y 64rem.
+ * Identidad: dark modern developer editorial.
+ * Puntos de corte (las media queries no admiten variables): 40rem, 48rem y 64rem.
  */
 :root {
   color-scheme: dark;
 
-  --bg-primary: #0b0f0a;
-  --bg-secondary: #0e130c;
-  --bg-card: #11170f;
-  --bg-card-hover: #151d12;
+  --bg-primary: #111820;
+  --bg-secondary: #202b35;
+  --bg-card: #1a232c;
+  --bg-card-hover: #26333e;
 
-  --text-primary: #e8f0e3;
-  --text-secondary: #b7c3ad;
-  --text-muted: #8b9782;
+  --text-primary: #f3f4f0;
+  --text-secondary: #c2c9cf;
+  /* Aclarado desde #8996a3 para cumplir AA sobre las superficies. */
+  --text-muted: #93a0ad;
 
-  --accent: #a3e635;
-  --accent-hover: #bef264;
-  --accent-alt: #22d3ee;
-  --accent-warm: #fbbf24;
+  /* Verde con moderación: acciones, enlaces y estados activos. */
+  --accent: #9bd66c;
+  --accent-hover: #b3e38b;
 
   --state-planning: #9fb3c8;
-  --state-paused: #fbbf24;
-  --state-maintenance: #6ea8fe;
-  --state-completed: #34d399;
-  --state-archived: #98a2b3;
+  --state-paused: #d9b26a;
+  --state-maintenance: #8fb4e8;
+  --state-completed: #7fc7c0;
+  --state-archived: #93a0ad;
 
-  --border-subtle: #22301c;
-  --border-accent: rgb(163 230 53 / 0.55);
+  --border-subtle: #34414b;
+  --border-accent: #9bd66c;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  /* Fuentes variables alojadas en el propio sitio (subconjunto latino). */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
-  --step-hero: clamp(2rem, 1.2rem + 3.6vw, 3.4rem);
-  --step-title: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
-  --step-card: 1.1rem;
+  --step-hero: clamp(2.2rem, 1rem + 5.6vw, 4.8rem);
+  --step-title: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+  --step-card: 1.3rem;
   --step-body: 1rem;
   --step-meta: 0.75rem;
 
@@ -41,10 +43,10 @@
   --space-2: 0.6rem;
   --space-3: 1rem;
   --space-4: 1.25rem;
-  --space-5: clamp(2.5rem, 1.5rem + 3vw, 3.5rem);
+  --space-5: clamp(3rem, 1.5rem + 5vw, 6rem);
 
-  --radius-s: 8px;
-  --radius: 12px;
+  --radius-s: 6px;
+  --radius: 10px;
 
   --transition: 150ms ease;
 }

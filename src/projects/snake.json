@@ -1,0 +1,24 @@
+{
+    "code":  "CM-08",
+    "repository":  "Snake",
+    "category":  "software",
+    "tagline":  "Snake 2D en Rust con Macroquad.",
+    "features":  [
+                     {
+                         "name":  "Ventana gráfica propia",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Sin asignaciones en el heap durante la partida",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Puntuación y récord",
+                         "status":  "done"
+                     }
+                 ],
+    "specifications":  {
+                           "Ventana":  "600 × 640 px",
+                           "Dependencias directas":  "1 (macroquad)"
+                       }
+}

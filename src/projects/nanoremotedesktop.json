@@ -1,0 +1,24 @@
+{
+    "code":  "CM-07",
+    "repository":  "NanoRemoteDesktop",
+    "category":  "tools",
+    "tagline":  "Panel web ligero para administrar equipos y servicios.",
+    "features":  [
+                     {
+                         "name":  "Estado e historial de los servicios",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Iniciar, detener y desplegar servicios",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Escritorio remoto y terminal web",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Acceso con usuario y contraseña",
+                         "status":  "done"
+                     }
+                 ]
+}

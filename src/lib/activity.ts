@@ -19,6 +19,7 @@ export function buildActivity(projects: Project[], repos: RepoData[]): ProjectAc
   const byName = new Map(repos.map((r) => [r.name, r]));
 
   return projects
+    .filter((project) => project.repositories.length > 0)
     .map((project) => ({
       project,
       items: project.repositories

@@ -1,0 +1,36 @@
+{
+    "code":  "CM-02",
+    "repository":  "NanoOS",
+    "category":  "operating-system",
+    "phase":  "development",
+    "tagline":  "Sistema operativo mínimo y modular en Rust, cargado con Limine.",
+    "description":  "Arranca sobre el hardware sin Linux, libc ni entorno alojado. Está en desarrollo, hoy se prueba solo en QEMU y no está listo para hardware real.",
+    "features":  [
+                     {
+                         "name":  "Planificador round-robin, paginación y heap del kernel",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Programas ELF en modo usuario con protección W^X",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Sistema de archivos en memoria y almacén de instantáneas en disco",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Escritorio con ventanas (solo edición Modern)",
+                         "status":  "done"
+                     },
+                     {
+                         "name":  "Módulos cargables según el hardware (solo edición Modern)",
+                         "status":  "done"
+                     }
+                 ],
+    "specifications":  {
+                           "Ediciones":  "Legacy (i686) y Modern (x86-64)",
+                           "Arranque":  "Legacy: BIOS; Modern: BIOS y UEFI",
+                           "Llamadas al sistema":  "54",
+                           "Dependencias":  "Sin crates de terceros; solo binarios de Limine"
+                       }
+}
